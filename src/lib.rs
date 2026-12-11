@@ -1,4 +1,4 @@
-//! Smartloop — orchestration framework for local AI agents.
+//! Lantern: orchestration framework for building local AI agents.
 //! Port of the `smartloop` Python package; the module tree mirrors
 //! `smartloop/` one-to-one.
 
@@ -12,6 +12,7 @@ pub mod constants;
 pub mod conversation_store;
 pub mod db;
 pub mod document_processor;
+pub mod embed;
 pub mod feedback_store;
 pub mod llms;
 pub mod loader;

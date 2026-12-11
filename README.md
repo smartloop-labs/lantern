@@ -1,53 +1,51 @@
-<p align="center">
-  <a href="https://smartloop.ai">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="img/logo.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="img/logo-light.svg" />
-      <img width="149" height="28" alt="Smartloop" src="img/logo.svg" />
-    </picture>
-  </a>
-</p>
-<p align="center"><b>Lantern</b>: the orchestration framework for building local AI agents. Plan, retrieve, call tools and run models on your device</p>
-<p align="center">
+# Lantern
+
+**A local AI agent you can run as is, or build your own on.** Lantern plans each turn, searches your documents, calls tools and runs models on your device, and serves it all over an OpenAI-style HTTP API.
+
+<p>
   <a href="https://github.com/smartloop-labs/lantern/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/smartloop-labs/lantern/build.yml?branch=main&label=build"/></a>
   <a href="https://github.com/smartloop-labs/lantern/releases"><img alt="Release" src="https://img.shields.io/github/v/release/smartloop-labs/lantern"/></a>
   <a href="LICENSE"><img alt="License: BUSL-1.1" src="https://img.shields.io/badge/license-BUSL--1.1-blue.svg"/></a>
 </p>
 
-Lantern is the engine behind an AI agent, so you can build your own. Your app owns the experience: the interface, and the tools it runs on the user's machine. Lantern does the rest of each turn. It plans the turn, searches the user's documents, picks a local or hosted model, calls MCP tools, keeps the conversation and streams the answer back over an OpenAI-compatible API.
+Lantern comes two ways:
 
-[Docent](https://github.com/smartloop-labs/docent), the local-first coding agent for the terminal, is built this way. Docent draws the terminal UI and runs `bash` and file edits; Lantern does the thinking:
+- **`slp`**, a ready-to-run agent. Install it, start it, and talk to it from `curl`, a script or your own app. Nothing to build.
+- **`lantern`**, the Rust crate `slp` is built from. Ship the agent inside your own app, as [Docent](https://github.com/smartloop-labs/docent) does: your app owns the interface and the tools it runs on the user's machine, and Lantern does the rest.
 
-<img width="822" alt="Docent, a coding agent built on Lantern: a reply editing two files, each shown as a diff, the status line and the prompt" src="img/docent.png" />
-
-Lantern ships as a Rust crate, `lantern`, and as `slp`, the agent built from it.
-
-## What Lantern does for your agent
-
-- **Plans each turn.** A small orchestrator model classifies the request and decides what the turn needs: an answer, a document search, a tool call, code.
-- **Routes between models.** Each step goes to the model that suits it (a small local model for routing, a vision model for images, a larger local or hosted model for code), within what the machine can hold in memory.
-- **Runs models locally.** llama.cpp is built in, with Metal on macOS and Vulkan or CUDA on Linux and Windows. Models download through the API and stay on disk.
-- **Retrieves from documents.** Add files to a project; Lantern indexes them with a local embedding model and cites the pages an answer used.
-- **Calls tools.** It connects to MCP servers and has web search and web fetch built in. It also streams calls to *your* tools back to you to run, and continues the turn when you send the results.
-- **Keeps the conversation.** Sessions, history, compaction when the context fills up, and token usage per turn.
-- **Serves it all over HTTP.** An OpenAI-compatible `/v1/chat/completions`, plus endpoints for projects, documents, MCP servers, skills and models. The full reference is at `/docs` on a running agent.
-
-## Quick start
-
-Install and start the agent:
-
-```bash
-curl -fsSL https://smartloop.ai/install | bash   # macOS / Linux
-slp agent start                                  # API on http://127.0.0.1:38540
+```
+ your app / script / curl
+          │  HTTP + Server-Sent Events, 127.0.0.1:38540
+          ▼
+ ┌──────────────────────────── Lantern ────────────────────────────┐
+ │ plan the turn → search documents → call tools → pick a model    │
+ │ sessions & history · projects · MCP servers · skills            │
+ │ llama.cpp on Metal / Vulkan / CUDA, or a hosted model           │
+ └─────────────────────────────────────────────────────────────────┘
 ```
 
-On first run, set Lantern up. This creates a default project and downloads the small orchestrator model, streaming progress as Server-Sent Events:
+## Use it out of the box
+
+### 1. Install and start
+
+```bash
+curl -fsSL https://smartloop.ai/install | bash      # macOS / Linux
+# Windows (PowerShell): irm https://smartloop.ai/install.ps1 | iex
+
+slp agent start                                     # API on http://127.0.0.1:38540
+```
+
+The agent keeps running in the background and restarts itself if it crashes. `slp agent status`, `slp agent stop` and `slp agent restart` manage it.
+
+### 2. Set it up (first run only)
+
+This creates a default project and downloads the small model that plans each turn. Progress streams back as it goes:
 
 ```bash
 curl -N -X POST http://127.0.0.1:38540/v1/bootstrap
 ```
 
-Then ask it something:
+### 3. Ask it something
 
 ```bash
 curl -N http://127.0.0.1:38540/v1/chat/completions \
@@ -56,11 +54,53 @@ curl -N http://127.0.0.1:38540/v1/chat/completions \
        "messages": [{"role": "user", "content": "What can you do?"}]}'
 ```
 
-`model` names the entry point; Lantern's router picks the model that answers.
+Send the same `session_id` on the next request and Lantern remembers the conversation. `model` is only where the turn starts: Lantern picks the model that answers.
 
-## Build your own Docent
+The answer streams as OpenAI `chat.completion.chunk` frames, with Lantern's progress, citations and token usage in between ([what each frame carries](#5-read-the-stream)).
 
-An agent on Lantern is a client with three jobs: start the agent, send each turn, and run the tools it owns. You can talk to a separately installed `slp` over HTTP from any language. Or, as Docent does, you can ship Lantern inside your own binary so users install one thing.
+### 4. Give it your documents
+
+Add a file, folder or URL to the default project. Lantern indexes it locally and cites the pages an answer used:
+
+```bash
+PROJECT=$(curl -s http://127.0.0.1:38540/v1/projects | jq -r '.projects[0].id')
+
+curl -X POST http://127.0.0.1:38540/v1/projects/$PROJECT/documents \
+  -H 'content-type: application/json' \
+  -d '{"source": "/path/to/handbook.pdf"}'
+```
+
+Then ask about it the same way as step 3.
+
+### 5. Connect tools
+
+Web search and web fetch are built in. Add any MCP server, local or remote:
+
+```bash
+curl -X POST http://127.0.0.1:38540/v1/projects/$PROJECT/mcp/register \
+  -H 'content-type: application/json' \
+  -d '{"server_type": "local", "command": "npx",
+       "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/folder"]}'
+```
+
+A remote server is `{"server_type": "remote", "server_url": "https://..."}`. If it needs sign-in, the answer carries an `auth_url` to open.
+
+### 6. Explore the API
+
+Open http://127.0.0.1:38540/docs for every endpoint: projects, documents, MCP servers, skills, models and sessions. The OpenAPI document is at `/openapi.json`.
+
+## What Lantern does for your agent
+
+- **Plans each turn.** A small orchestrator model classifies the request and decides what the turn needs: an answer, a document search, a tool call, code.
+- **Routes between models.** Each step goes to the model that suits it (a small local model for routing, a vision model for images, a larger local or hosted model for code), within what the machine can hold in memory.
+- **Runs models locally.** llama.cpp is built in, with Metal on macOS and Vulkan or CUDA on Linux and Windows. Models download through the API and stay on disk.
+- **Retrieves from documents.** Lantern indexes a project's files with a local embedding model and cites the pages an answer used.
+- **Calls tools.** It connects to MCP servers and has web search and web fetch built in. It also streams calls to *your* tools back to you to run, and continues the turn when you send the results.
+- **Keeps the conversation.** Sessions, history, compaction when the context fills up, and token usage per turn.
+
+## Build your own agent
+
+An agent on Lantern is a client with three jobs: start the agent, send each turn, and run the tools it owns. The simplest way is to talk to an installed `slp` over HTTP from any language, exactly as in [Use it out of the box](#use-it-out-of-the-box). To ship one thing to your users instead, put Lantern inside your own binary, as Docent does.
 
 ### 1. Add the crate
 
@@ -88,59 +128,32 @@ With no backend feature, llama.cpp runs on the CPU. Building needs CMake, libcla
 
 ### 2. Run the agent from your binary
 
-The agent is several processes: a supervisor serving the API, one process per project, and a model host that keeps models loaded. Lantern starts each of them as `<current exe> <hidden subcommand>`, so your binary must hand those subcommands back to Lantern before parsing its own arguments:
+The agent is several processes: a supervisor serving the API, one process per project, and a model host that keeps models loaded. Lantern starts each of them as your own executable with its own arguments, so hand those back to it before parsing yours:
 
 ```rust
 fn main() -> anyhow::Result<()> {
     let argv: Vec<String> = std::env::args().collect();
 
-    // Lantern's worker processes are this same executable.
-    if let Some(module) = argv.get(1).and_then(|a| lantern_module(a)) {
-        return run_module(module, argv[2..].to_vec());
-    }
-    if argv.get(1).map(String::as_str) == Some("__agent-serve") {
-        // The agent in the foreground: supervised, restarted on a crash.
-        let settings = lantern::config::AppSettings::new();
-        std::fs::create_dir_all(settings.home_dir())?;
-        return lantern::server::start_server("127.0.0.1", settings.api_port, false, true, true);
+    // Lantern runs its worker processes as this same executable.
+    if let Some(result) = lantern::embed::run_worker(&argv) {
+        return result;
     }
 
-    // ... your own CLI or UI. Start the agent once, detached, with
-    // `<current exe> __agent-serve`, then talk to it over HTTP.
-    Ok(())
-}
-
-fn lantern_module(arg: &str) -> Option<&'static str> {
-    match arg {
-        "__project-agent" => Some("smartloop.api.project_agent"),
-        "__model-host" => Some("smartloop.model_host"),
-        "__api-server" => Some("smartloop.api.main"),
-        _ => None,
-    }
-}
-
-fn run_module(module: &str, args: Vec<String>) -> anyhow::Result<()> {
-    use clap::Parser;
-    use lantern::api::project_agent::{self, ProjectAgentArgs};
-    use lantern::model_host::entry::{self, ModelHostArgs};
-
-    let argv = std::iter::once(module.to_string()).chain(args);
-    match module {
-        "smartloop.api.project_agent" => project_agent::main(ProjectAgentArgs::parse_from(argv)),
-        "smartloop.model_host" => entry::run(ModelHostArgs::parse_from(argv)),
-        _ => {
-            lantern::api::run_server();
-            Ok(())
-        }
+    match argv.get(1).map(String::as_str) {
+        // The agent in the foreground. Your app starts it once, detached,
+        // then talks to it over HTTP on 127.0.0.1:38540.
+        Some("serve") => lantern::embed::serve("127.0.0.1", lantern::embed::default_port()),
+        // ... your own CLI or UI
+        _ => Ok(()),
     }
 }
 ```
 
-The module names keep their `smartloop.` prefix: they are the protocol between the agent's processes, not crate paths. This is [`examples/embed_agent.rs`](examples/embed_agent.rs), which builds with the crate. Docent's [`src/agent.rs`](https://github.com/smartloop-labs/docent/blob/main/src/agent.rs) is the complete version, including `-m <module>` spawns, the model probe subcommand and the process set-up `slp` does first in `main`.
+This is [`examples/embed_agent.rs`](examples/embed_agent.rs) (`cargo run --example embed_agent -- serve`).
 
 ### 3. Set up on first run
 
-Check `GET /health`, then `GET /v1/projects`. With no project yet, `POST /v1/bootstrap` creates one and downloads the orchestrator model. Show its progress to the user: each SSE frame carries a `status` and a `message`, and the stream ends with a `complete`, `error` or `cancelled` event. `POST /v1/init` downloads further models, and `GET /v1/models` lists what is available for this machine.
+Check `GET /health`, then `GET /v1/projects`. With no project yet, `POST /v1/bootstrap` creates one and downloads the orchestrator model, as in the quick start. Show its progress to the user: each SSE frame carries a `status` and a `message`, and the stream ends with a `complete`, `error` or `cancelled` event. `POST /v1/init` downloads further models, and `GET /v1/models` lists what is available for this machine.
 
 ### 4. Send turns
 
@@ -185,8 +198,6 @@ When a turn ends with `finish_reason: "tool_calls"`, run the calls, then send th
 The OpenAPI document is at `/openapi.json` and a browsable reference at `/docs` on a running agent.
 
 ## Installation
-
-To run the agent on its own as `slp`:
 
 **macOS / Linux:**
 
@@ -293,7 +304,7 @@ Lantern was developed as [smartloop-labs/smartloop](https://github.com/smartloop
 - depend on `lantern` instead of `smartloop` (same registry), and forward features to `lantern/metal`, `lantern/vulkan` and `lantern/cuda`;
 - replace `smartloop::` with `lantern::` in your code.
 
-Nothing else changes: the `slp` binary, the HTTP API, the `~/.smartloop` home and the worker module names are the same.
+Nothing else changes: the `slp` binary, the HTTP API and the `~/.smartloop` home are the same. If your binary dispatched Lantern's worker processes by hand, replace that code with `lantern::embed::run_worker` (see step 2 above).
 
 ## Contributing
 

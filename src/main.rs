@@ -269,42 +269,6 @@ fn cmd_agent(agent_command: Option<&AgentCommand>, host: &str, port: u16) -> any
     Ok(())
 }
 
-/// Run an internal module entry point, Python's `slp -m <module> [args...]`
-/// (the model host, agent children and workers
-/// are spawned as `<current_exe> -m <module> ...`).  Checked on the raw argv
-/// before clap parsing, as `main.py` did.
-fn run_module(module: &str, args: Vec<String>) -> anyhow::Result<()> {
-    use lantern::api::project_agent::{self, ProjectAgentArgs};
-    use lantern::model_host::bench::{self, BenchArgs};
-    use lantern::model_host::entry::{self, ModelHostArgs};
-
-    // `sys.argv = [argv0, *rest]`: the module's own parser sees its name as
-    // the program and the remaining arguments.
-    let argv = std::iter::once(module.to_string()).chain(args);
-    match module {
-        "smartloop.api.project_agent" => project_agent::main(ProjectAgentArgs::parse_from(argv)),
-        "smartloop.model_host" | "smartloop.model_host.__main__" => entry::run(ModelHostArgs::parse_from(argv)),
-        "smartloop.model_host.bench" => bench::run(BenchArgs::parse_from(argv)),
-        "smartloop.api.main" => {
-            lantern::api::run_server();
-            Ok(())
-        }
-        other => anyhow::bail!("No module named {other}"),
-    }
-}
-
-/// The hidden `__*` subcommand a Rust spawn site used, mapped to the module
-/// it stands for.
-fn hidden_subcommand_module(name: &str) -> Option<&'static str> {
-    match name {
-        "__project-agent" => Some("smartloop.api.project_agent"),
-        "__model-host" => Some("smartloop.model_host"),
-        "__model-host-bench" => Some("smartloop.model_host.bench"),
-        "__api-server" => Some("smartloop.api.main"),
-        _ => None,
-    }
-}
-
 fn main() -> anyhow::Result<()> {
     // Platform environment fixes (console code page, bundled Vulkan ICD) must
     // run before anything else, while the process is still single-threaded.
@@ -319,20 +283,10 @@ fn main() -> anyhow::Result<()> {
 
     let argv: Vec<String> = std::env::args().collect();
 
-    // In a packaged build the `slp` binary is the only executable there is,
-    // so internal processes are spawned as `<slp> -m <module>`; honour that
-    // the way `python -m` would.
-    if argv.len() >= 3 && argv[1] == "-m" {
-        return run_module(&argv[2], argv[3..].to_vec());
-    }
-    if argv.len() >= 2 {
-        if argv[1] == lantern::llms::llm_factory::PROBE_SUBCOMMAND {
-            let config = argv.get(2).cloned().unwrap_or_default();
-            std::process::exit(lantern::llms::llm_factory::LlmFactory::run_probe(&config));
-        }
-        if let Some(module) = hidden_subcommand_module(&argv[1]) {
-            return run_module(module, argv[2..].to_vec());
-        }
+    // Lantern starts its own worker processes as this same executable
+    // (`<slp> -m <module>`, `<slp> __project-agent`, the model probe).
+    if let Some(result) = lantern::embed::run_worker(&argv) {
+        return result;
     }
 
     let cli = Cli::parse();
@@ -376,9 +330,4 @@ mod tests {
         assert_eq!(format_bytes(Some(3.0 * 1024.0 * 1024.0 * 1024.0)), "3.0 GB");
     }
 
-    #[test]
-    fn hidden_subcommands_map_to_modules() {
-        assert_eq!(hidden_subcommand_module("__project-agent"), Some("smartloop.api.project_agent"));
-        assert_eq!(hidden_subcommand_module("agent"), None);
-    }
 }

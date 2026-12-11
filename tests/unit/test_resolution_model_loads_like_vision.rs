@@ -28,11 +28,11 @@ use std::sync::Arc;
 
 use parking_lot::{Mutex, RwLock};
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
-use smartloop::model::model_manager::Model;
-use smartloop::types::ModelCapability;
-use smartloop::workspace::workspace::{Workspace, WorkspaceModel};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
+use lantern::model::model_manager::Model;
+use lantern::types::ModelCapability;
+use lantern::workspace::workspace::{Workspace, WorkspaceModel};
 
 /// A loaded model stand-in (`MagicMock`).
 struct FakeLlm(&'static str);

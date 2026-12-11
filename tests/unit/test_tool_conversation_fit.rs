@@ -15,10 +15,10 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 
-use smartloop::agents::mcp::tool_loop::{turn_max_tokens, TURN_MAX_TOKENS};
-use smartloop::llms::base_llm::{BaseLLM, CallOptions};
-use smartloop::llms::llama_cpp::{ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken};
-use smartloop::llms::tool_calls::with_tools_and_messages;
+use lantern::agents::mcp::tool_loop::{turn_max_tokens, TURN_MAX_TOKENS};
+use lantern::llms::base_llm::{BaseLLM, CallOptions};
+use lantern::llms::llama_cpp::{ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken};
+use lantern::llms::tool_calls::with_tools_and_messages;
 
 const N_CTX: usize = 21248;
 

@@ -7,15 +7,15 @@ use md5::{Digest, Md5};
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 use serial_test::serial;
-use smartloop::auth::credential_store;
-use smartloop::model::downloader::artifact_downloader::{
+use lantern::auth::credential_store;
+use lantern::model::downloader::artifact_downloader::{
     DownloadError, Headers, SLPArtifactDownloader, StaleDownloadURLError, aggregate_error, classified,
     is_retryable_error, is_transient_error,
 };
-use smartloop::model::downloader::artifact_source::{ArtifactMap, ArtifactSource, BootstrapArtifactSource};
-use smartloop::model::downloader::inflight::{self, is_downloading};
-use smartloop::model::downloader::slp_downloader::SLPDownloader;
-use smartloop::platform::ModelAccessError;
+use lantern::model::downloader::artifact_source::{ArtifactMap, ArtifactSource, BootstrapArtifactSource};
+use lantern::model::downloader::inflight::{self, is_downloading};
+use lantern::model::downloader::slp_downloader::SLPDownloader;
+use lantern::platform::ModelAccessError;
 
 use crate::shared::model_fakes::{connect_error, read_timeout, status_error, test_logger};
 
@@ -479,7 +479,7 @@ mod test_the_transfer_marks_itself_in_flight {
 
     /// A `_download_artifacts` stand-in that records whether the directory
     /// was marked while it ran.
-    fn recording(seen: Arc<Mutex<Option<bool>>>) -> smartloop::model::downloader::artifact_downloader::DownloadArtifactsHook {
+    fn recording(seen: Arc<Mutex<Option<bool>>>) -> lantern::model::downloader::artifact_downloader::DownloadArtifactsHook {
         Arc::new(move |_artifacts: &ArtifactMap, local_dir: &Path| {
             *seen.lock() = Some(is_downloading(local_dir));
             Ok(local_dir.to_path_buf())

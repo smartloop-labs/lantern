@@ -6,9 +6,9 @@
 //! factory always builds an `IndexStore` regardless of the `store_type`
 //! argument, which is retained only for call-site compatibility.
 
-use smartloop::db::sqlite_store::IndexStore;
-use smartloop::db::store::VectorStore;
-use smartloop::db::store_factory::{resolve_default_store_type, StoreFactory, StoreType};
+use lantern::db::sqlite_store::IndexStore;
+use lantern::db::store::VectorStore;
+use lantern::db::store_factory::{resolve_default_store_type, StoreFactory, StoreType};
 
 fn project_dir() -> tempfile::TempDir {
     tempfile::tempdir().expect("tempdir")

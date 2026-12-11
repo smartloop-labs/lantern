@@ -5,9 +5,9 @@
 use std::fs;
 
 use serde_json::json;
-use smartloop::api::model::chat::ChatCompletionRequest;
-use smartloop::api::routers::chat::request_cwd;
-use smartloop::paths::{bindable_dir, dir_within, reachable_dir};
+use lantern::api::model::chat::ChatCompletionRequest;
+use lantern::api::routers::chat::request_cwd;
+use lantern::paths::{bindable_dir, dir_within, reachable_dir};
 
 use crate::shared::api_chat::FakeChatService;
 

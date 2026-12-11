@@ -8,8 +8,8 @@ use std::sync::Arc;
 
 use serde_json::Value;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::workspace::{Project, Skill};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::workspace::{Project, Skill};
 
 use crate::shared::model_service_b::{FakeLLM, service_with_workspace};
 

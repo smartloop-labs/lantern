@@ -5,7 +5,7 @@
 //! to back each took n_ctx=65536.  A query over 402 documents then fanned out
 //! 210 extractions and the agent was killed for memory.
 
-use smartloop::config::app_settings::AppSettings;
+use lantern::config::app_settings::AppSettings;
 
 #[test]
 fn test_large_n_ctx_cap_defaults_to_16k() {

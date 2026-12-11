@@ -9,10 +9,10 @@
 //! server lists its tools and looks healthy — and then every call to one of
 //! those tools went out with no Authorization header and came back 401.
 
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::api::routers::mcp_servers;
-use smartloop::api::services::model_service::ModelService;
-use smartloop::workspace::workspace::{MCPOAuthCredentials, MCPServer, RemoteMCPServerConfig};
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::api::routers::mcp_servers;
+use lantern::api::services::model_service::ModelService;
+use lantern::workspace::workspace::{MCPOAuthCredentials, MCPServer, RemoteMCPServerConfig};
 use serial_test::serial;
 use std::sync::{Arc, Mutex};
 

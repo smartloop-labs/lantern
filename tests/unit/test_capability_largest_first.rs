@@ -16,12 +16,12 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks, RankedModel};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::llms::cloud_llm::local_only_scope;
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::types::ModelKind;
-use smartloop::workspace::{Workspace, WorkspaceModel};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks, RankedModel};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::llms::cloud_llm::local_only_scope;
+use lantern::model::spec::MODEL_SPECS;
+use lantern::types::ModelKind;
+use lantern::workspace::{Workspace, WorkspaceModel};
 
 use crate::shared::model_service_a::{FakeLLM, attach_workspace, bare_service, same};
 
@@ -268,7 +268,7 @@ fn test_a_similar_remote_model_ranks_after_a_local_one() {
 /// capability does the step even though the bootstrap model fits.
 #[test]
 fn test_the_bootstrap_model_ranks_after_remote_models() {
-    let bootstrap = smartloop::api::config::api_settings().default_model;
+    let bootstrap = lantern::api::config::api_settings().default_model;
     let kimi = FakeLLM::named("kimi");
     let mut loads = HashMap::new();
     loads.insert("kimi-k2", (kimi.clone(), Fit::AsIs));

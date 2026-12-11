@@ -10,7 +10,7 @@
 //! the user to chase.  The Developer ID build (no sandbox in the environment)
 //! keeps the raw first line.
 
-use smartloop::api::services::model_service::ModelService;
+use lantern::api::services::model_service::ModelService;
 
 use serial_test::serial;
 

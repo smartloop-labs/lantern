@@ -22,7 +22,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use parking_lot::Mutex;
-use smartloop::utils::logging_setup::{
+use lantern::utils::logging_setup::{
     current_listener, get_log_queue, get_logger, make_log_queue, reset_log_queue,
     root_queue_handler_count, setup_root_logging, shutdown_logging, start_listener,
     truncate_log_file, Formatter, Handler, ListenerOptions, LogQueue, QueueListener,
@@ -186,8 +186,8 @@ fn test_start_listener_creates_rotating_file_handler() {
 
 /// Set api_settings.log_level, install centralized logging, return listener.
 fn run_install_with_log_level(tmp: &Path, level: &str) -> Arc<QueueListener> {
-    use smartloop::api::config::API_SETTINGS;
-    use smartloop::api::main::{install_centralized_logging, APP_SETTINGS, LOG_LISTENER};
+    use lantern::api::config::API_SETTINGS;
+    use lantern::api::main::{install_centralized_logging, APP_SETTINGS, LOG_LISTENER};
 
     // main.rs clamps smartloop to WARNING; restore that baseline before
     // install_centralized_logging so each case starts from the same state.
@@ -505,5 +505,5 @@ fn test_a_checkout_build_is_not_frozen() {
     if option_env!("SLP_PACKAGED_BUILD").is_some_and(|v| !v.is_empty() && v != "0") {
         return;
     }
-    assert!(!smartloop::utils::logging_setup::is_packaged_build());
+    assert!(!lantern::utils::logging_setup::is_packaged_build());
 }

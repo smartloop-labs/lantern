@@ -23,10 +23,10 @@ use std::time::{Duration, Instant};
 use parking_lot::{Mutex, RwLock};
 use serial_test::serial;
 
-use smartloop::api::services::model_service::ModelService;
-use smartloop::tasks::base_task::TaskStatus;
-use smartloop::workspace::Workspace;
-use smartloop::workspace::context::{delegate_projects, pin_project};
+use lantern::api::services::model_service::ModelService;
+use lantern::tasks::base_task::TaskStatus;
+use lantern::workspace::Workspace;
+use lantern::workspace::context::{delegate_projects, pin_project};
 
 use crate::shared::model_service_a::{ScratchConfig, bare_service, capture_logs};
 

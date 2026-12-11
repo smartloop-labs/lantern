@@ -14,7 +14,7 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serial_test::serial;
 
-use smartloop::llms::base_llm::CancelEvent;
+use lantern::llms::base_llm::CancelEvent;
 
 use crate::shared::api_chat::{chunk, ChunkIter};
 use crate::test_stream_opening_buffer::{content, request, run, service};

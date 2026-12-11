@@ -12,11 +12,11 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 
-use smartloop::agents::agent::SharedLLM;
-use smartloop::agents::nodes::{AgentNode, NodeCategory, NodeKind};
-use smartloop::agents::orchestrator::{SLPOrchestrator, SLPOrchestratorOptions};
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
-use smartloop::workspace::workspace::{MCPServer, MCPServerType, MCPToolDefinition, RemoteMCPServerConfig};
+use lantern::agents::agent::SharedLLM;
+use lantern::agents::nodes::{AgentNode, NodeCategory, NodeKind};
+use lantern::agents::orchestrator::{SLPOrchestrator, SLPOrchestratorOptions};
+use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
+use lantern::workspace::workspace::{MCPServer, MCPServerType, MCPToolDefinition, RemoteMCPServerConfig};
 
 /// What the fake answers for a prompt: `Ok(reply)`, or `Err(message)` for a
 /// failing model (Python `side_effect = RuntimeError(message)`).
@@ -308,7 +308,7 @@ pub fn capture_logs<R>(f: impl FnOnce() -> R) -> (R, String) {
 /// The hosted web search, stubbed at its seams for a whole test: a workspace
 /// on disk whose current project has web search on, a signed-in account whose
 /// status endpoint says yes, a search endpoint answering `links`, and every
-/// [`smartloop::agents::fetch_agent::FetchAgent`] fetch answering `page`.
+/// [`lantern::agents::fetch_agent::FetchAgent`] fetch answering `page`.
 /// Everything is restored on drop; tests using it must be `#[serial]`.
 pub struct WebSearchStub {
     _tmp: tempfile::TempDir,
@@ -316,15 +316,15 @@ pub struct WebSearchStub {
 
 struct StubSearchClient(Vec<String>);
 
-impl smartloop::search::providers::WebSearchClient for StubSearchClient {
+impl lantern::search::providers::WebSearchClient for StubSearchClient {
     fn web_search(
         &self,
         _query: &str,
         _count: usize,
-    ) -> Result<Vec<String>, smartloop::search::providers::WebSearchCallError> {
+    ) -> Result<Vec<String>, lantern::search::providers::WebSearchCallError> {
         Ok(self.0.clone())
     }
-    fn web_search_status(&self) -> Result<bool, smartloop::search::providers::WebSearchCallError> {
+    fn web_search_status(&self) -> Result<bool, lantern::search::providers::WebSearchCallError> {
         Ok(true)
     }
 }
@@ -332,8 +332,8 @@ impl smartloop::search::providers::WebSearchClient for StubSearchClient {
 impl WebSearchStub {
     /// Install the stubs.
     pub fn new(links: &[&str], page: &str) -> Self {
-        use smartloop::search::providers;
-        use smartloop::workspace::workspace::Workspace;
+        use lantern::search::providers;
+        use lantern::workspace::workspace::Workspace;
 
         let tmp = tempfile::tempdir().expect("temp dir");
         let dir = tmp.path().to_string_lossy().to_string();
@@ -362,7 +362,7 @@ impl WebSearchStub {
         })));
 
         let page = page.to_string();
-        smartloop::agents::fetch_agent::set_fetch_override(Some(Arc::new(move |_url, max_length, start, _raw| {
+        lantern::agents::fetch_agent::set_fetch_override(Some(Arc::new(move |_url, max_length, start, _raw| {
             page.chars().skip(start).take(max_length).collect()
         })));
         Self { _tmp: tmp }
@@ -371,10 +371,10 @@ impl WebSearchStub {
 
 impl Drop for WebSearchStub {
     fn drop(&mut self) {
-        use smartloop::search::providers;
-        use smartloop::workspace::workspace::Workspace;
+        use lantern::search::providers;
+        use lantern::workspace::workspace::Workspace;
 
-        smartloop::agents::fetch_agent::set_fetch_override(None);
+        lantern::agents::fetch_agent::set_fetch_override(None);
         providers::set_credentials_check(None);
         providers::set_platform_client_factory(None);
         providers::reset_status_cache();
@@ -383,9 +383,9 @@ impl Drop for WebSearchStub {
     }
 }
 
-/// A [`smartloop::mcp::MCPToolCallResult`] carrying `text`.
-pub fn text_result(text: &str) -> smartloop::mcp::MCPToolCallResult {
-    smartloop::mcp::MCPToolCallResult {
+/// A [`lantern::mcp::MCPToolCallResult`] carrying `text`.
+pub fn text_result(text: &str) -> lantern::mcp::MCPToolCallResult {
+    lantern::mcp::MCPToolCallResult {
         success: true,
         content: Some(vec![json!({"type": "text", "text": text})]),
         is_error: false,
@@ -394,9 +394,9 @@ pub fn text_result(text: &str) -> smartloop::mcp::MCPToolCallResult {
     }
 }
 
-/// A failed [`smartloop::mcp::MCPToolCallResult`].
-pub fn failed_result(error: &str) -> smartloop::mcp::MCPToolCallResult {
-    smartloop::mcp::MCPToolCallResult {
+/// A failed [`lantern::mcp::MCPToolCallResult`].
+pub fn failed_result(error: &str) -> lantern::mcp::MCPToolCallResult {
+    lantern::mcp::MCPToolCallResult {
         success: false,
         content: None,
         is_error: false,
@@ -412,7 +412,7 @@ pub struct EmitSink(pub Arc<Mutex<Vec<(String, String, String)>>>);
 
 impl EmitSink {
     /// The progress callback appending to this sink.
-    pub fn callback(&self) -> smartloop::agents::orchestration::model_router::ProgressCallback {
+    pub fn callback(&self) -> lantern::agents::orchestration::model_router::ProgressCallback {
         let events = Arc::clone(&self.0);
         Arc::new(move |step: &str, status: &str, message: &str| {
             events.lock().push((step.to_string(), status.to_string(), message.to_string()));

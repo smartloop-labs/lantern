@@ -9,13 +9,13 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use parking_lot::Mutex;
-use smartloop::model::downloader::artifact_downloader::{
+use lantern::model::downloader::artifact_downloader::{
     DownloadHttp, HeadResponse, Headers, HttpError, SLPArtifactDownloader, StreamResponse, StreamTimeout,
     TransportErrorKind,
 };
-use smartloop::model::downloader::cancellation::CancelToken;
-use smartloop::model::downloader::slp_downloader::SharedLogger;
-use smartloop::utils::log_utils::LoggerLike;
+use lantern::model::downloader::cancellation::CancelToken;
+use lantern::model::downloader::slp_downloader::SharedLogger;
+use lantern::utils::log_utils::LoggerLike;
 
 /// `logging.getLogger("test")`: messages go to stderr (captured by the test
 /// harness), nothing else.
@@ -179,7 +179,7 @@ impl StreamResponse for FakeResp {
     }
 
     fn header(&self, name: &str) -> Option<String> {
-        smartloop::model::downloader::artifact_downloader::header_get(&self.headers, name).map(str::to_string)
+        lantern::model::downloader::artifact_downloader::header_get(&self.headers, name).map(str::to_string)
     }
 }
 
@@ -305,8 +305,8 @@ impl RangeServer {
     }
 
     /// What a HEAD would report.
-    pub fn info(&self) -> smartloop::model::downloader::artifact_downloader::RemoteFileInfo {
-        smartloop::model::downloader::artifact_downloader::RemoteFileInfo {
+    pub fn info(&self) -> lantern::model::downloader::artifact_downloader::RemoteFileInfo {
+        lantern::model::downloader::artifact_downloader::RemoteFileInfo {
             size: self.data.len() as u64,
             accept_ranges: true,
             etag: Some(self.etag.lock().clone()),

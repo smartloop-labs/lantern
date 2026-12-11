@@ -18,9 +18,9 @@ use futures::StreamExt;
 use parking_lot::Mutex;
 use serial_test::serial;
 
-use smartloop::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
-use smartloop::api::routers::chat::{stream_chunks, ChatService, OrchestrateOutcome};
-use smartloop::llms::base_llm::CancelEvent;
+use lantern::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
+use lantern::api::routers::chat::{stream_chunks, ChatService, OrchestrateOutcome};
+use lantern::llms::base_llm::CancelEvent;
 
 pub use crate::shared::api_chat::content;
 use crate::shared::api_chat::{chunk, ChunkIter, FakeChatService};

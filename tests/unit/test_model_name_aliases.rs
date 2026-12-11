@@ -10,8 +10,8 @@
 
 use serial_test::serial;
 
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::constants::{
+use lantern::model::spec::MODEL_SPECS;
+use lantern::constants::{
     BOOTSTRAP_MODEL, canonical_model_name, display_model_name, platform_model_name,
 };
 
@@ -121,7 +121,7 @@ mod display_name {
 mod app_settings {
     use super::*;
 
-    use smartloop::config::AppSettings;
+    use lantern::config::AppSettings;
 
     #[test]
     #[serial]
@@ -149,7 +149,7 @@ mod workspace_model_records {
     use super::*;
 
     use serde_json::json;
-    use smartloop::workspace::{Workspace, WorkspaceModel};
+    use lantern::workspace::{Workspace, WorkspaceModel};
 
     fn legacy_workspace(models: Vec<WorkspaceModel>) -> Workspace {
         Workspace::new("ws")
@@ -215,12 +215,12 @@ mod download_uses_the_published_name {
 
     use parking_lot::Mutex;
     use serde_json::{Value, json};
-    use smartloop::model::downloader::artifact_downloader::SLPArtifactDownloader;
-    use smartloop::model::downloader::artifact_source::{
+    use lantern::model::downloader::artifact_downloader::SLPArtifactDownloader;
+    use lantern::model::downloader::artifact_source::{
         ArtifactMap, ArtifactSource, BootstrapArtifactSource,
     };
-    use smartloop::model::downloader::slp_downloader::SLPDownloader;
-    use smartloop::utils::log_utils::ConsoleLogger;
+    use lantern::model::downloader::slp_downloader::SLPDownloader;
+    use lantern::utils::log_utils::ConsoleLogger;
 
     struct FakeSource {
         asked: Arc<Mutex<Vec<String>>>,

@@ -20,18 +20,18 @@ use std::sync::Arc;
 use parking_lot::{Mutex, RwLock};
 use serde_json::{Map, Value, json};
 
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::explorer::{
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::explorer::{
     ConversationTurn, DocumentGroups, Explorer, ExplorerSearchService, ProgressCallback, SearchContext, ToolResolver,
     WebSearcher,
 };
-use smartloop::agents::mcp::mcp_agent::ResolvedCall;
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
-use smartloop::mcp::client::MCPToolCallResult;
-use smartloop::parsers::DocumentChunk;
-use smartloop::workspace::workspace::{MCPServer, MCPToolDefinition};
+use lantern::agents::mcp::mcp_agent::ResolvedCall;
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
+use lantern::mcp::client::MCPToolCallResult;
+use lantern::parsers::DocumentChunk;
+use lantern::workspace::workspace::{MCPServer, MCPToolDefinition};
 
 // ---------------------------------------------------------------- fakes
 
@@ -332,11 +332,11 @@ mod mcp_alongside_no_search {
 /// return everything — so unrelated stored Q&A landed in the prompt and the
 /// model answered from it.
 mod feedback_relevance_floor {
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::db::feedback_indexer::FeedbackIndexer;
-    use smartloop::db::store::{Chunk, ChunkResult, VectorStore};
-    use smartloop::model::model_manager::Model;
-    use smartloop::workspace::workspace::{Project, Workspace};
+    use lantern::api::services::model_service::ModelService;
+    use lantern::db::feedback_indexer::FeedbackIndexer;
+    use lantern::db::store::{Chunk, ChunkResult, VectorStore};
+    use lantern::model::model_manager::Model;
+    use lantern::workspace::workspace::{Project, Workspace};
 
     use super::*;
 
@@ -432,7 +432,7 @@ mod feedback_relevance_floor {
 /// must never suppress a search it cannot verify.
 mod hosted_status_cache {
     use serial_test::serial;
-    use smartloop::search::providers::{self, WebSearchCallError, WebSearchClient};
+    use lantern::search::providers::{self, WebSearchCallError, WebSearchClient};
 
     use super::*;
 
@@ -540,7 +540,7 @@ mod hosted_status_cache {
 /// the translation from the client's errors to the agent's skip signals.
 mod hosted_search_provider {
     use serial_test::serial;
-    use smartloop::search::providers::{self, HostedSearchProvider, SearchProviderError, WebSearchCallError, WebSearchClient};
+    use lantern::search::providers::{self, HostedSearchProvider, SearchProviderError, WebSearchCallError, WebSearchClient};
 
     use super::hosted_status_cache::{Reset, signed_in};
     use super::*;

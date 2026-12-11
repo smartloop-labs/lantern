@@ -1,7 +1,7 @@
 //! `available_memory_gb` counts memory macOS can hand back, not just the
 //! free pages `sysinfo` reports.
 
-use smartloop::utils::device_utils::available_memory_gb;
+use lantern::utils::device_utils::available_memory_gb;
 
 #[test]
 fn test_available_is_never_less_than_the_free_pages() {

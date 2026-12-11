@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
 
 use crate::shared::model_service_a::bare_service;
 

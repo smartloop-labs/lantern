@@ -14,10 +14,10 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_tool_caller::reset_refresh_state;
-use smartloop::api::routers::mcp_servers::{OAuthCallbackQuery, OAuthCallbackResponse};
-use smartloop::mcp::client::{HttpTransportOverride, MCPConnectResult};
-use smartloop::workspace::workspace::{
+use lantern::agents::mcp::mcp_tool_caller::reset_refresh_state;
+use lantern::api::routers::mcp_servers::{OAuthCallbackQuery, OAuthCallbackResponse};
+use lantern::mcp::client::{HttpTransportOverride, MCPConnectResult};
+use lantern::workspace::workspace::{
     MCPAuthType, MCPOAuthCredentials, MCPServer, MCPServerType, RemoteMCPServerConfig,
 };
 

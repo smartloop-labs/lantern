@@ -14,7 +14,7 @@
 
 use std::path::Path;
 
-use smartloop::api::routers::init::gguf_exists;
+use lantern::api::routers::init::gguf_exists;
 use tempfile::TempDir;
 
 const WEIGHTS: &str = "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf";

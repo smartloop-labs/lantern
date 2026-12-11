@@ -26,11 +26,11 @@ use serial_test::serial;
 use wiremock::matchers::method;
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::mcp_tool_caller::{reset_refresh_state, MCPToolCaller, PersistFn, ServerChange};
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::agents::orchestration::step_executor::StepExecutor;
-use smartloop::workspace::workspace::{
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::mcp_tool_caller::{reset_refresh_state, MCPToolCaller, PersistFn, ServerChange};
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::agents::orchestration::step_executor::StepExecutor;
+use lantern::workspace::workspace::{
     MCPAuthType, MCPOAuthCredentials, MCPServer, MCPServerStatus, MCPServerType, MCPToolDefinition,
     RemoteMCPServerConfig,
 };

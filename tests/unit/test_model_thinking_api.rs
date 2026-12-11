@@ -10,8 +10,8 @@
 use std::sync::Arc;
 
 use parking_lot::{Mutex, RwLock};
-use smartloop::api::routers::models::{update_workspace_model, UpdateWorkspaceModelRequest, WorkspaceModelHost};
-use smartloop::workspace::workspace::{Project, SharedWorkspace, Workspace, WorkspaceModel};
+use lantern::api::routers::models::{update_workspace_model, UpdateWorkspaceModelRequest, WorkspaceModelHost};
+use lantern::workspace::workspace::{Project, SharedWorkspace, Workspace, WorkspaceModel};
 
 fn workspace() -> SharedWorkspace {
     let mut ws = Workspace::new("ws1");

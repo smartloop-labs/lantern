@@ -9,9 +9,9 @@
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::workspace::workspace::ProjectModel;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::workspace::workspace::ProjectModel;
 
 use crate::shared::model_service_b::{FakeLLM, default_model, project, same, service_with_workspace, ws_model};
 

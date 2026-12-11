@@ -14,9 +14,9 @@ use std::path::Path;
 use serde_json::{Value, json};
 use serial_test::serial;
 
-use smartloop::workspace::context::{delegate_projects, own_project, pin_project};
-use smartloop::workspace::migrations::{self, MONOLITH_BACKUP_SUFFIX, SplitResult, split_project_state};
-use smartloop::workspace::workspace::{
+use lantern::workspace::context::{delegate_projects, own_project, pin_project};
+use lantern::workspace::migrations::{self, MONOLITH_BACKUP_SUFFIX, SplitResult, split_project_state};
+use lantern::workspace::workspace::{
     MCPServer, Project, Workspace, project_state_path, read_project_state,
 };
 

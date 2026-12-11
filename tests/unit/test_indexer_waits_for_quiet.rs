@@ -13,11 +13,11 @@ use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use parking_lot::{Mutex, RwLock};
-use smartloop::db::workspace_indexer::IndexStats;
-use smartloop::tasks::base_task::{TaskLogger, TaskOptions};
-use smartloop::tasks::indexer_task::{IndexerTask, WorkspaceIndex};
-use smartloop::utils::log_utils::LoggerLike;
-use smartloop::workspace::workspace::{Project, Workspace};
+use lantern::db::workspace_indexer::IndexStats;
+use lantern::tasks::base_task::{TaskLogger, TaskOptions};
+use lantern::tasks::indexer_task::{IndexerTask, WorkspaceIndex};
+use lantern::utils::log_utils::LoggerLike;
+use lantern::workspace::workspace::{Project, Workspace};
 
 /// Stand-in for the `MagicMock()` logger: swallows everything.
 struct NullLogger;
@@ -154,11 +154,11 @@ mod test_the_idle_reading_comes_from_the_right_process {
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     use serial_test::serial;
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::db::embeddings;
-    use smartloop::model_host::client::set_device_owner;
-    use smartloop::model_host::pb;
-    use smartloop::model_host::pb::model_host_server::{ModelHost, ModelHostServer};
+    use lantern::api::services::model_service::ModelService;
+    use lantern::db::embeddings;
+    use lantern::model_host::client::set_device_owner;
+    use lantern::model_host::pb;
+    use lantern::model_host::pb::model_host_server::{ModelHost, ModelHostServer};
     use tonic::{Request, Response, Status};
 
     use super::*;

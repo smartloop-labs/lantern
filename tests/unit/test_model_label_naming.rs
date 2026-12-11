@@ -8,10 +8,10 @@
 //! metadata, so it has to be mapped back to the short name the user selected
 //! models by.
 
-use smartloop::agents::orchestration::model_router::ModelRouter;
-use smartloop::api::services::model_service::ModelService;
-use smartloop::constants::display_model_label;
-use smartloop::llms::BaseLLM;
+use lantern::agents::orchestration::model_router::ModelRouter;
+use lantern::api::services::model_service::ModelService;
+use lantern::constants::display_model_label;
+use lantern::llms::BaseLLM;
 
 use crate::shared::orch_steps::MetadataLlm;
 

@@ -17,13 +17,13 @@ use parking_lot::{Condvar, Mutex, RwLock};
 use serde_json::{Map, Value};
 use serial_test::serial;
 
-use smartloop::api::services::storage_service::{
+use lantern::api::services::storage_service::{
     self, CleanupOptions, InferencePermits, Row, StorageError, StorageModelService,
 };
-use smartloop::config::app_settings::AppSettings;
-use smartloop::model::downloader::inflight::downloading;
-use smartloop::workspace::workspace::{self as ws_mod, ProjectModel, SharedWorkspace};
-use smartloop::workspace::{Project, Workspace, WorkspaceModel};
+use lantern::config::app_settings::AppSettings;
+use lantern::model::downloader::inflight::downloading;
+use lantern::workspace::workspace::{self as ws_mod, ProjectModel, SharedWorkspace};
+use lantern::workspace::{Project, Workspace, WorkspaceModel};
 
 // Mirrors the real config: only the bootstrap orchestrator is is_active, while
 // the models the user picked carry enabled=True.  Keying the keep-rule on

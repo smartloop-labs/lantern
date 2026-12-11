@@ -9,7 +9,7 @@
 use std::sync::Arc;
 
 use serde_json::{json, Value};
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
 
 use crate::shared::agents_mcp_args::ScriptedLLM;
 

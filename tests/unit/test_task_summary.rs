@@ -4,11 +4,11 @@
 //! which go to the client as a `chat.summary` event.  The record is capped
 //! before the model reads it.
 
-use smartloop::agents::context_tools::{
+use lantern::agents::context_tools::{
     task_record, MAX_COMMANDS, OUTPUT_MAX_CHARS, REPLY_MAX_CHARS, SUMMARIZE,
 };
-use smartloop::api::model::{TaskCheck, TaskCommand, TaskFile, TaskSummaryRequest};
-use smartloop::api::routers::chat::{run_context_tool, ContextToolTurn};
+use lantern::api::model::{TaskCheck, TaskCommand, TaskFile, TaskSummaryRequest};
+use lantern::api::routers::chat::{run_context_tool, ContextToolTurn};
 
 use crate::shared::api_chat::FakeChatService;
 

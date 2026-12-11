@@ -14,7 +14,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::api::routers::mcp_servers::{self as m, HtmlPage, OAuthSession};
+use lantern::api::routers::mcp_servers::{self as m, HtmlPage, OAuthSession};
 
 /// The `_clean_state` fixture: these are process globals — don't let one test
 /// leak into the next.

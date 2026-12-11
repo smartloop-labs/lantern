@@ -19,9 +19,9 @@ use parking_lot::Mutex;
 use serde_json::json;
 use serial_test::serial;
 
-use smartloop::api::config::api_settings;
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::workspace::workspace::{
+use lantern::api::config::api_settings;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::workspace::workspace::{
     MCPServer, MCPServerConfig, MCPServerStatus, MCPServerType, MCPToolDefinition, Project, Workspace,
     set_settings_home_dir,
 };

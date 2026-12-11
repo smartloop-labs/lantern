@@ -4,7 +4,7 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use serde_json::Value;
-use smartloop::api::openapi;
+use lantern::api::openapi;
 use tower::ServiceExt;
 
 async fn get(uri: &str) -> (StatusCode, Vec<u8>) {
@@ -21,7 +21,7 @@ async fn serves_the_openapi_document() {
     let (status, body) = get(openapi::OPENAPI_PATH).await;
     assert_eq!(status, StatusCode::OK);
     let doc: Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(doc["info"]["version"], smartloop::VERSION);
+    assert_eq!(doc["info"]["version"], lantern::VERSION);
     assert_eq!(doc["servers"][0]["url"], "http://127.0.0.1:8001");
     let paths = doc["paths"].as_object().unwrap();
     for path in ["/v1/chat/completions", "/v1/projects", "/v1/projects/{project_id}/mcp/{server_id}", "/health"] {

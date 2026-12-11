@@ -11,10 +11,10 @@ use std::sync::Arc;
 
 use serial_test::serial;
 
-use smartloop::api::config::API_SETTINGS;
-use smartloop::api::main::adopt_bound_port_with;
-use smartloop::api::routers::mcp_servers::default_callback_url;
-use smartloop::supervisor::service::Supervisor;
+use lantern::api::config::API_SETTINGS;
+use lantern::api::main::adopt_bound_port_with;
+use lantern::api::routers::mcp_servers::default_callback_url;
+use lantern::supervisor::service::Supervisor;
 
 /// `_restore_port`: `SLP_API_PORT=0` and `api_settings.api_port = 0` for the
 /// test, both restored afterwards.

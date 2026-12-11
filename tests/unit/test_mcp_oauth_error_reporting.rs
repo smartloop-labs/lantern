@@ -13,9 +13,9 @@
 use serde_json::json;
 use serial_test::serial;
 
-use smartloop::api::routers::mcp_servers::{mcp_oauth_callback, OAuthCallbackQuery};
-use smartloop::api::services::model_service::ModelService;
-use smartloop::mcp::oauth::{token_error, TokenExchangeError};
+use lantern::api::routers::mcp_servers::{mcp_oauth_callback, OAuthCallbackQuery};
+use lantern::api::services::model_service::ModelService;
+use lantern::mcp::oauth::{token_error, TokenExchangeError};
 
 use crate::shared::mcp::{block_on, capture_logs, reset_router_state};
 

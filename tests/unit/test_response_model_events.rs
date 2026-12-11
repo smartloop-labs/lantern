@@ -11,15 +11,15 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 
-use smartloop::agents::orchestration::model_router::{CapabilitySkipReason, ProgressCallback};
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::types::ModelCapability;
-use smartloop::workspace::WorkspaceModel;
+use lantern::agents::orchestration::model_router::{CapabilitySkipReason, ProgressCallback};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::types::ModelCapability;
+use lantern::workspace::WorkspaceModel;
 
 use crate::shared::model_service_b::{FakeLLM, default_model, project, same, service_with_workspace, ws_model};
 
-const ANSWER: &str = smartloop::types::ANSWER_TIER;
+const ANSWER: &str = lantern::types::ANSWER_TIER;
 
 fn llm(name: &str) -> Arc<dyn BaseLLM> {
     FakeLLM::named(name).dyn_llm()

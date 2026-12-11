@@ -10,13 +10,13 @@ use std::time::Duration;
 
 use md5::{Digest, Md5};
 use parking_lot::Mutex;
-use smartloop::model::downloader::artifact_downloader::{
+use lantern::model::downloader::artifact_downloader::{
     self as ad, DownloadError, HttpError, MAX_DOWNLOAD_ATTEMPTS, STREAM_TIMEOUT, StaleDownloadURLError, TransportErrorKind,
     backoff_delay, is_retryable_error,
 };
-use smartloop::model::downloader::slp_downloader::ProgressCallback;
+use lantern::model::downloader::slp_downloader::ProgressCallback;
 
-use smartloop::model::downloader::artifact_downloader::RemoteFileInfo;
+use lantern::model::downloader::artifact_downloader::RemoteFileInfo;
 
 use crate::shared::model_fakes::{
     FakeResp, ScriptedHttp, connect_error, downloader, range_header, read_error, read_timeout, remote_protocol_error,
@@ -149,7 +149,7 @@ mod test_run_with_retries {
 /// A failure after real progress does not use up the retry budget.
 mod test_progress_resets_the_budget {
     use super::*;
-    use smartloop::model::downloader::artifact_downloader::PROGRESS_RESETS_RETRIES;
+    use lantern::model::downloader::artifact_downloader::PROGRESS_RESETS_RETRIES;
     use std::cell::Cell;
 
     #[test]
@@ -352,7 +352,7 @@ mod test_chunk_resume {
 /// A range response is used only when it is exactly the bytes asked for.
 mod test_range_responses_are_checked {
     use super::*;
-    use smartloop::model::downloader::artifact_downloader::{SourceChanged, is_transient_error, parse_content_range};
+    use lantern::model::downloader::artifact_downloader::{SourceChanged, is_transient_error, parse_content_range};
 
     fn preallocated(dir: &std::path::Path) -> std::path::PathBuf {
         let dest = dir.join("big.bin");
@@ -466,7 +466,7 @@ mod test_range_responses_are_checked {
 /// ranged GET when HEAD is refused.
 mod test_the_probe {
     use super::*;
-    use smartloop::model::downloader::artifact_downloader::{HeadResponse, Headers};
+    use lantern::model::downloader::artifact_downloader::{HeadResponse, Headers};
 
     fn head_with(status_code: u16, pairs: &[(&str, &str)]) -> HeadResponse {
         let mut headers = Headers::new();
@@ -494,7 +494,7 @@ mod test_the_probe {
             info,
             RemoteFileInfo {
                 size: 18_556_688_288,
-                digest: Some(smartloop::model::downloader::digest::RemoteDigest::Multipart {
+                digest: Some(lantern::model::downloader::digest::RemoteDigest::Multipart {
                     md5: "0123456789abcdef0123456789abcdef".to_string(),
                     parts: 2213,
                 }),
@@ -569,7 +569,7 @@ mod test_verify_and_atomic_publish {
         // one stream call per verification attempt.
         let info = RemoteFileInfo {
             size: 8,
-            digest: remote_md5.map(|m| smartloop::model::downloader::digest::RemoteDigest::Md5(m.to_string())),
+            digest: remote_md5.map(|m| lantern::model::downloader::digest::RemoteDigest::Md5(m.to_string())),
             ..RemoteFileInfo::default()
         };
         let result = dl.download_file("model.gguf", "http://x/f", dir, &info, None);
@@ -676,7 +676,7 @@ mod test_chunked_failure_keeps_its_kind {
 /// the last slice alone.
 mod test_ranges_keep_every_connection_busy {
     use super::*;
-    use smartloop::model::downloader::artifact_downloader::{segments, SEGMENT_SIZE};
+    use lantern::model::downloader::artifact_downloader::{segments, SEGMENT_SIZE};
 
     #[test]
     fn test_a_large_file_is_cut_into_segment_sized_ranges() {

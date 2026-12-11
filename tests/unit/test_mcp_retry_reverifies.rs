@@ -26,12 +26,12 @@ use std::time::Duration;
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_tool_caller::reset_refresh_state;
-use smartloop::mcp::client::{
+use lantern::agents::mcp::mcp_tool_caller::reset_refresh_state;
+use lantern::mcp::client::{
     HttpBody, HttpResponse, HttpTransport, HttpTransportOverride, MCPAuthExpiredError, MCPClient, MCPClientError,
 };
-use smartloop::workspace::workspace::MCPServerStatus;
-use smartloop::workspace::{MCPServer, MCPToolDefinition};
+use lantern::workspace::workspace::MCPServerStatus;
+use lantern::workspace::{MCPServer, MCPToolDefinition};
 
 use crate::shared::mcp::{ok_json, oauth_server, tool, wait_for, FakeHttp, ServiceEnv};
 
@@ -241,7 +241,7 @@ fn test_the_provisioning_pass_preserves_that_message() {
 // ------------------------------------------- the connect result carries the auth failure
 
 /// Decided from the status, as the tool-call path already does.
-fn result_for(transport: Arc<dyn HttpTransport>) -> smartloop::mcp::client::MCPConnectResult {
+fn result_for(transport: Arc<dyn HttpTransport>) -> lantern::mcp::client::MCPConnectResult {
     let mut client = MCPClient::with_transport(transport);
     client.connect_and_discover_tools("https://mcp.example.com/mcp", None, "Bearer")
 }

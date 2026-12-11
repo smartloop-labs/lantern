@@ -15,8 +15,8 @@ pub mod core_support {
     use once_cell::sync::Lazy;
     use parking_lot::{Mutex, MutexGuard};
     use serde_json::Value;
-    use smartloop::platform::client::{JsonObject, PlatformResult};
-    use smartloop::platform::{set_platform_service_override, PlatformApi, PlatformError, PlatformService, WorkspaceDB};
+    use lantern::platform::client::{JsonObject, PlatformResult};
+    use lantern::platform::{set_platform_service_override, PlatformApi, PlatformError, PlatformService, WorkspaceDB};
     use tower::ServiceExt;
 
     use crate::shared::core_support::{isolate_credential_store, CredentialStoreGuard};
@@ -203,7 +203,7 @@ pub mod core_support {
                 .unwrap(),
             None => builder.body(Body::empty()).unwrap(),
         };
-        let response = smartloop::api::app().oneshot(request).await.expect("the app answers");
+        let response = lantern::api::app().oneshot(request).await.expect("the app answers");
         let status = response.status();
         let bytes = response.into_body().collect().await.expect("a readable body").to_bytes();
         let body = serde_json::from_slice(&bytes)
@@ -243,12 +243,12 @@ pub mod workspace_api {
     use serde_json::Value;
     use tower::ServiceExt;
 
-    use smartloop::model::downloader::slp_downloader::{
+    use lantern::model::downloader::slp_downloader::{
         DownloadStubCall, DownloadStubs, set_download_stubs,
     };
-    use smartloop::platform::client::PlatformApi;
-    use smartloop::platform::service::PlatformService;
-    use smartloop::platform::set_platform_service_override;
+    use lantern::platform::client::PlatformApi;
+    use lantern::platform::service::PlatformService;
+    use lantern::platform::set_platform_service_override;
 
     /// Files a real download leaves behind, complete or interrupted.
     const WEIGHT_SUFFIXES: &[&str] = &["gguf", "part"];
@@ -374,7 +374,7 @@ pub mod workspace_api {
 
     impl TestClient {
         pub fn new() -> Self {
-            Self { router: smartloop::api::main::app() }
+            Self { router: lantern::api::main::app() }
         }
 
         pub async fn request(&self, method: Method, uri: &str, body: Option<&Value>) -> TestResponse {
@@ -435,8 +435,8 @@ pub mod model_support {
     use std::sync::Arc;
 
     use parking_lot::Mutex;
-    use smartloop::model::downloader::artifact_source::ArtifactMap;
-    use smartloop::model::downloader::slp_downloader::{
+    use lantern::model::downloader::artifact_source::ArtifactMap;
+    use lantern::model::downloader::slp_downloader::{
         DownloadStubCall, DownloadStubFn, DownloadStubs, ResolveStubFn, set_download_stubs,
     };
 
@@ -584,7 +584,7 @@ pub mod api_core {
     //! overriding the model service does not stop them — and `/v1/init` hands
     //! the transfer to a blocking worker that outlives the response.  So the
     //! download methods are stubbed process-wide (see
-    //! `smartloop::model::downloader::slp_downloader::set_download_stubs`), at
+    //! `lantern::model::downloader::slp_downloader::set_download_stubs`), at
     //! every downloader rather than at any one call site, and the guard proves
     //! afterwards that no weights were written.
 
@@ -598,11 +598,11 @@ pub mod api_core {
     use serde_json::Value;
     use tower::ServiceExt;
 
-    use smartloop::api::services::{set_model_service_override, ModelService};
-    use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
-    use smartloop::model::downloader::slp_downloader::{set_download_stubs, DownloadStubCall, DownloadStubs};
-    use smartloop::platform::client::{JsonObject, PlatformResult};
-    use smartloop::platform::{set_platform_service_override, PlatformApi, PlatformService};
+    use lantern::api::services::{set_model_service_override, ModelService};
+    use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
+    use lantern::model::downloader::slp_downloader::{set_download_stubs, DownloadStubCall, DownloadStubs};
+    use lantern::platform::client::{JsonObject, PlatformResult};
+    use lantern::platform::{set_platform_service_override, PlatformApi, PlatformService};
 
     /// Files a real download leaves behind, complete or interrupted.
     pub const WEIGHT_SUFFIXES: &[&str] = &["gguf", "part"];
@@ -694,8 +694,8 @@ pub mod api_core {
         /// router's downloader with a mock whose `resolve_artifacts` returns a
         /// signed-URL map).
         pub fn resolve_artifacts_with(&self, artifacts: &[(&str, &str)]) {
-            let mut stubs = smartloop::model::downloader::slp_downloader::download_stubs().unwrap_or_default();
-            let map: smartloop::model::downloader::artifact_source::ArtifactMap =
+            let mut stubs = lantern::model::downloader::slp_downloader::download_stubs().unwrap_or_default();
+            let map: lantern::model::downloader::artifact_source::ArtifactMap =
                 artifacts.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
             stubs.resolve_artifacts = Some(Arc::new(move |_model_id: &str| Ok(map.clone())));
             set_download_stubs(Some(stubs));
@@ -758,7 +758,7 @@ pub mod api_core {
         }
 
         /// `platform_service.list_models.side_effect = exc`.
-        pub fn fail_list_models(&self, error: smartloop::platform::PlatformError) {
+        pub fn fail_list_models(&self, error: lantern::platform::PlatformError) {
             *self.list_models.lock() = Some(Err(error));
         }
     }
@@ -871,7 +871,7 @@ pub mod api_core {
                 }
                 None => Body::empty(),
             };
-            let response = smartloop::api::main::app()
+            let response = lantern::api::main::app()
                 .oneshot(builder.body(body).expect("request"))
                 .await
                 .expect("infallible service");

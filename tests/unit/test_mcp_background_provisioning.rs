@@ -21,14 +21,14 @@ use parking_lot::Mutex;
 use serde_json::{Value, json};
 use serial_test::serial;
 
-use smartloop::api::config::api_settings;
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::mcp::client::{MCPConnectResult, MCPDiscoveryError};
-use smartloop::tasks::base_task::{BaseTask, TaskOptions};
-use smartloop::tasks::mcp_task::MCPTask;
-use smartloop::utils::log_utils::LoggerLike;
-use smartloop::workspace::context::{delegate_projects, pin_project};
-use smartloop::workspace::{
+use lantern::api::config::api_settings;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::mcp::client::{MCPConnectResult, MCPDiscoveryError};
+use lantern::tasks::base_task::{BaseTask, TaskOptions};
+use lantern::tasks::mcp_task::MCPTask;
+use lantern::utils::log_utils::LoggerLike;
+use lantern::workspace::context::{delegate_projects, pin_project};
+use lantern::workspace::{
     MCPServer, MCPServerStatus, MCPServerType, MCPToolDefinition, Project, RemoteMCPServerConfig, Workspace,
 };
 

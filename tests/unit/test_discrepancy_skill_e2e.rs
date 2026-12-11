@@ -12,7 +12,7 @@
 
 use serde_json::{json, Value};
 
-use smartloop::agents::orchestration::response_builder::ResponseBuilder;
+use lantern::agents::orchestration::response_builder::ResponseBuilder;
 
 /// `ResponseBuilder.format_ready_context(combined, skill_instruction=None,
 /// citations=..., cwd="/tmp", has_tool_results=...)`.

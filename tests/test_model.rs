@@ -5,10 +5,10 @@
 mod shared;
 
 use serial_test::serial;
-use smartloop::config::model_config::ModelConfig;
-use smartloop::model::model_manager::ModelManager;
-use smartloop::model_host::client::{ModelHostError, RemoteModelClient};
-use smartloop::workspace::workspace::{Project, Workspace};
+use lantern::config::model_config::ModelConfig;
+use lantern::model::model_manager::ModelManager;
+use lantern::model_host::client::{ModelHostError, RemoteModelClient};
+use lantern::workspace::workspace::{Project, Workspace};
 
 use crate::shared::model_fakes::TestLogger;
 

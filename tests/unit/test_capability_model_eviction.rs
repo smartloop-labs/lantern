@@ -14,8 +14,8 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 
-use smartloop::api::services::model_service::{CachedLlm, GPU_FAULTED, ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
+use lantern::api::services::model_service::{CachedLlm, GPU_FAULTED, ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
 
 use crate::shared::model_service_a::{FakeLLM, bare_service, same};
 
@@ -221,7 +221,7 @@ fn test_idle_unload_never_fires_while_a_generation_runs() {
 
 #[test]
 fn test_keep_alive_durations_parse() {
-    use smartloop::config::app_settings::parse_duration_secs;
+    use lantern::config::app_settings::parse_duration_secs;
     assert_eq!(parse_duration_secs("300"), Some(300));
     assert_eq!(parse_duration_secs("30s"), Some(30));
     assert_eq!(parse_duration_secs("5m"), Some(300));

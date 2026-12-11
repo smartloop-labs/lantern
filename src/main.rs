@@ -16,15 +16,15 @@ use std::time::Duration;
 use clap::{Args, CommandFactory, Parser, Subcommand};
 use serde_json::Value;
 
-use smartloop::config::AppSettings;
-use smartloop::constants::SLP_PRIMARY;
-use smartloop::server::{get_status, is_server_running, start_server, stop_server};
+use lantern::config::AppSettings;
+use lantern::constants::SLP_PRIMARY;
+use lantern::server::{get_status, is_server_running, start_server, stop_server};
 
 /// Top-level parser.
 #[derive(Debug, Parser)]
 #[command(
     name = "slp",
-    version = smartloop::VERSION,
+    version = lantern::VERSION,
     about = "Orchestration framework for local AI agents"
 )]
 pub struct Cli {
@@ -274,9 +274,9 @@ fn cmd_agent(agent_command: Option<&AgentCommand>, host: &str, port: u16) -> any
 /// are spawned as `<current_exe> -m <module> ...`).  Checked on the raw argv
 /// before clap parsing, as `main.py` did.
 fn run_module(module: &str, args: Vec<String>) -> anyhow::Result<()> {
-    use smartloop::api::project_agent::{self, ProjectAgentArgs};
-    use smartloop::model_host::bench::{self, BenchArgs};
-    use smartloop::model_host::entry::{self, ModelHostArgs};
+    use lantern::api::project_agent::{self, ProjectAgentArgs};
+    use lantern::model_host::bench::{self, BenchArgs};
+    use lantern::model_host::entry::{self, ModelHostArgs};
 
     // `sys.argv = [argv0, *rest]`: the module's own parser sees its name as
     // the program and the remaining arguments.
@@ -286,7 +286,7 @@ fn run_module(module: &str, args: Vec<String>) -> anyhow::Result<()> {
         "smartloop.model_host" | "smartloop.model_host.__main__" => entry::run(ModelHostArgs::parse_from(argv)),
         "smartloop.model_host.bench" => bench::run(BenchArgs::parse_from(argv)),
         "smartloop.api.main" => {
-            smartloop::api::run_server();
+            lantern::api::run_server();
             Ok(())
         }
         other => anyhow::bail!("No module named {other}"),
@@ -308,13 +308,13 @@ fn hidden_subcommand_module(name: &str) -> Option<&'static str> {
 fn main() -> anyhow::Result<()> {
     // Platform environment fixes (console code page, bundled Vulkan ICD) must
     // run before anything else, while the process is still single-threaded.
-    smartloop::utils::runtime_env::apply_runtime_env();
-    smartloop::init_process_env();
+    lantern::utils::runtime_env::apply_runtime_env();
+    lantern::init_process_env();
     // main.py: `logging.getLogger("httpx"/"httpcore").setLevel(WARNING)`.  The
     // Rust HTTP/gRPC stack logs through these crates instead; at DEBUG they
     // would bury the orchestration trace under connection-pool chatter.
     for name in ["reqwest", "hyper", "hyper_util", "h2", "rustls", "tonic", "tower", "want", "mio"] {
-        smartloop::utils::logging_setup::get_logger(name).set_level("WARNING");
+        lantern::utils::logging_setup::get_logger(name).set_level("WARNING");
     }
 
     let argv: Vec<String> = std::env::args().collect();
@@ -326,9 +326,9 @@ fn main() -> anyhow::Result<()> {
         return run_module(&argv[2], argv[3..].to_vec());
     }
     if argv.len() >= 2 {
-        if argv[1] == smartloop::llms::llm_factory::PROBE_SUBCOMMAND {
+        if argv[1] == lantern::llms::llm_factory::PROBE_SUBCOMMAND {
             let config = argv.get(2).cloned().unwrap_or_default();
-            std::process::exit(smartloop::llms::llm_factory::LlmFactory::run_probe(&config));
+            std::process::exit(lantern::llms::llm_factory::LlmFactory::run_probe(&config));
         }
         if let Some(module) = hidden_subcommand_module(&argv[1]) {
             return run_module(module, argv[2..].to_vec());

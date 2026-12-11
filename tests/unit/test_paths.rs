@@ -16,7 +16,7 @@
 use std::ffi::OsString;
 
 use serial_test::serial;
-use smartloop::paths::{expand_home, expand_home_with, expanduser, real_home};
+use lantern::paths::{expand_home, expand_home_with, expanduser, real_home};
 
 /// `monkeypatch` for environment variables: every change is undone on drop.
 struct Env {
@@ -68,7 +68,7 @@ impl Drop for Env {
 
 /// The `passwd_home` fixture: `pwd.getpwuid(os.getuid()).pw_dir`.
 fn passwd_home() -> String {
-    smartloop::paths::passwd_home().expect("a passwd record for the current uid")
+    lantern::paths::passwd_home().expect("a passwd record for the current uid")
 }
 
 mod test_real_home {

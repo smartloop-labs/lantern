@@ -15,11 +15,11 @@ use std::time::Duration;
 use parking_lot::RwLock;
 use serial_test::serial;
 
-use smartloop::workspace::context::{
+use lantern::workspace::context::{
     ProjectBoundExecutor, ProjectContext, active_project_id, bind, pin_project, pinned_project_id,
     use_project,
 };
-use smartloop::workspace::workspace::{Project, Workspace};
+use lantern::workspace::workspace::{Project, Workspace};
 
 use crate::shared::workspace_support::{LogCapture, ProcessScopeReset};
 
@@ -282,7 +282,7 @@ mod carrying_the_binding_into_threads {
             submit(&pool)
         };
 
-        let collect = |futures: Vec<smartloop::workspace::context::PoolFuture<String>>| {
+        let collect = |futures: Vec<lantern::workspace::context::PoolFuture<String>>| {
             futures
                 .into_iter()
                 .map(|f| f.result_timeout(Duration::from_secs(10)).expect("in time").unwrap())
@@ -339,17 +339,17 @@ mod adding_a_document_binds_rather_than_flipping {
     use std::collections::HashMap;
 
     use parking_lot::Mutex;
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::api::config::api_settings;
-    use smartloop::llms::base_llm::BaseLLM;
-    use smartloop::model::downloader::slp_downloader::{SharedLogger, SharedWorkspace};
-    use smartloop::model::model_manager::Model;
-    use smartloop::model::slp_model::{
+    use lantern::api::services::model_service::ModelService;
+    use lantern::api::config::api_settings;
+    use lantern::llms::base_llm::BaseLLM;
+    use lantern::model::downloader::slp_downloader::{SharedLogger, SharedWorkspace};
+    use lantern::model::model_manager::Model;
+    use lantern::model::slp_model::{
         DocumentProgressCallback, DocumentSource, SLPModel, TrainProgressCallback,
     };
-    use smartloop::types::ModelType;
-    use smartloop::utils::log_utils::LoggerLike;
-    use smartloop::workspace::types::Document;
+    use lantern::types::ModelType;
+    use lantern::utils::log_utils::LoggerLike;
+    use lantern::workspace::types::Document;
 
     use crate::shared::workspace_support::EnvGuard;
 

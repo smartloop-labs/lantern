@@ -25,10 +25,10 @@ use std::sync::atomic::Ordering;
 
 use parking_lot::Mutex;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::types::ANSWER_TIER;
-use smartloop::workspace::WorkspaceModel;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::types::ANSWER_TIER;
+use lantern::workspace::WorkspaceModel;
 
 use crate::shared::model_service_b::{FakeLLM, default_model, project, same, service_with_workspace, ws_model};
 
@@ -370,7 +370,7 @@ fn service_whose_model_does_not_fit() -> Pin {
 #[test]
 fn test_a_selected_model_that_does_not_fit_is_said_so() {
     let pin = service_whose_model_does_not_fit();
-    let _local = smartloop::llms::cloud_llm::local_only_scope(true);
+    let _local = lantern::llms::cloud_llm::local_only_scope(true);
     *pin.svc.last_fit_shortfall.lock() = Some((18.2, 9.1));
     let why = pin.svc.selected_model_unavailable().expect("a model that doesn't fit is reported");
     assert!(why.contains(BIG_DOC_MODEL) && why.contains("doesn't fit"), "{why}");
@@ -395,6 +395,6 @@ fn test_several_selected_models_are_not_reported() {
 #[test]
 fn test_a_selected_model_not_downloaded_yet_is_not_reported() {
     let pin = service_with(vec![model(BIG_DOC_MODEL, true, true)], false);
-    let _local = smartloop::llms::cloud_llm::local_only_scope(true);
+    let _local = lantern::llms::cloud_llm::local_only_scope(true);
     assert_eq!(pin.svc.selected_model_unavailable(), None);
 }

@@ -15,12 +15,12 @@ use std::collections::HashMap;
 
 use serde_json::{json, Value};
 
-use smartloop::agents::mcp::explorer::SearchContext;
-use smartloop::agents::orchestration::response_builder::ResponseBuilder;
-use smartloop::agents::orchestrator::{
+use lantern::agents::mcp::explorer::SearchContext;
+use lantern::agents::orchestration::response_builder::ResponseBuilder;
+use lantern::agents::orchestrator::{
     ExecuteOptions, MCPExecutionResult, SLPOrchestrator, SharedCell, SharedOrchestratorContext,
 };
-use smartloop::agents::sanitize::DOCUMENT_FENCE_OPEN;
+use lantern::agents::sanitize::DOCUMENT_FENCE_OPEN;
 
 use crate::shared::agents_core::{llm_8k, orchestrator_over};
 

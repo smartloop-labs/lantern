@@ -18,10 +18,10 @@
 use chrono::NaiveDate;
 use serde_json::json;
 
-use smartloop::agents::orchestration::response_builder::ResponseBuilder;
-use smartloop::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
-use smartloop::api::routers::chat::{format_messages_to_prompt, request_current_date};
-use smartloop::constants::{resolve_current_date, CURRENT_DATE_FORMAT};
+use lantern::agents::orchestration::response_builder::ResponseBuilder;
+use lantern::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
+use lantern::api::routers::chat::{format_messages_to_prompt, request_current_date};
+use lantern::constants::{resolve_current_date, CURRENT_DATE_FORMAT};
 
 /// `date.today().strftime(fmt)` — the server's local calendar day.
 fn today(fmt: &str) -> String {

@@ -6,8 +6,8 @@
 use std::any::Any;
 use std::sync::Arc;
 
-use smartloop::agents::mcp::explorer::{Explorer, SkillDict};
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
+use lantern::agents::mcp::explorer::{Explorer, SkillDict};
+use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
 
 /// A model that always answers "1", under `label`.
 struct AlwaysOne {

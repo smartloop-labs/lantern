@@ -9,10 +9,10 @@ use serial_test::serial;
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
 
-use smartloop::api::services::model_service::ModelService;
-use smartloop::llms::cloud_llm::{CloudLLM, DEFAULT_REASONING_BUDGET_TOKENS};
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::workspace::Workspace;
+use lantern::api::services::model_service::ModelService;
+use lantern::llms::cloud_llm::{CloudLLM, DEFAULT_REASONING_BUDGET_TOKENS};
+use lantern::model::spec::MODEL_SPECS;
+use lantern::workspace::Workspace;
 
 use crate::shared::model_service_a::{attach_workspace, bare_service};
 use crate::shared::workspace_support::EnvGuard;
@@ -117,7 +117,7 @@ fn test_a_much_larger_remote_model_answers_image_questions() {
 fn test_a_local_only_resolution_never_reaches_a_remote_vision_model() {
     publish_cloud_vision("vision-cloud-only", 230.0);
     let svc = svc_with(None, "vision-cloud-only");
-    let _scope = smartloop::llms::cloud_llm::local_only_scope(true);
+    let _scope = lantern::llms::cloud_llm::local_only_scope(true);
 
     assert!(svc.get_vision_answer_llm(None).is_none());
     assert!(svc.get_vision_llm(None).is_none());

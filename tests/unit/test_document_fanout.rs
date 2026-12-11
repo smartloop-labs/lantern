@@ -13,12 +13,12 @@ use std::sync::Arc;
 
 use serde_json::{json, Map, Value};
 
-use smartloop::agents::mcp::explorer::SearchContext;
-use smartloop::agents::nodes::{NodeResult, RouteNode};
-use smartloop::agents::orchestration::context as octx;
-use smartloop::agents::orchestration::document_fanout::{DocumentFanoutStep, BATCH_GROUP_SIZE};
-use smartloop::agents::orchestration::step::{Step, StepNodes};
-use smartloop::agents::orchestrator::{
+use lantern::agents::mcp::explorer::SearchContext;
+use lantern::agents::nodes::{NodeResult, RouteNode};
+use lantern::agents::orchestration::context as octx;
+use lantern::agents::orchestration::document_fanout::{DocumentFanoutStep, BATCH_GROUP_SIZE};
+use lantern::agents::orchestration::step::{Step, StepNodes};
+use lantern::agents::orchestrator::{
     CapabilityLlmProvider, ExecuteOptions, SLPOrchestrator, SLPOrchestratorOptions, SharedCell, SharedSearchContext,
 };
 
@@ -33,7 +33,7 @@ fn make_orchestrator() -> (SLPOrchestrator, Arc<FakeLlm>) {
 fn test_frame_web_results_instructs_model_not_to_disclaim() {
     let (orch, _llm) = make_orchestrator();
     let _ = orch.response();
-    let framed = smartloop::agents::orchestration::response_builder::ResponseBuilder::frame_web_results(
+    let framed = lantern::agents::orchestration::response_builder::ResponseBuilder::frame_web_results(
         "## [1] https://canyon.com\n\nSome bikes",
     );
     assert!(framed.contains("live web search was just performed"));
@@ -104,8 +104,8 @@ mod route_fanout {
     use super::*;
 
     use parking_lot::Mutex;
-    use smartloop::agents::mcp::explorer::EnrichedContext;
-    use smartloop::agents::nodes::{AgentNode, CollectNode, SkillMatchNode};
+    use lantern::agents::mcp::explorer::EnrichedContext;
+    use lantern::agents::nodes::{AgentNode, CollectNode, SkillMatchNode};
 
     use crate::shared::agents_core::class_name;
 
@@ -344,7 +344,7 @@ mod fanout_handlers {
         let dp_llm = llm_8k("DP EXTRACT");
         let provider_llm = dp_llm.shared();
         let provider: CapabilityLlmProvider = Arc::new(move |capability: &str| {
-            Ok(if capability == smartloop::types::ANSWER_TIER { Some(Arc::clone(&provider_llm)) } else { None })
+            Ok(if capability == lantern::types::ANSWER_TIER { Some(Arc::clone(&provider_llm)) } else { None })
         });
         let orch = SLPOrchestrator::new(
             llm.shared(),
@@ -555,7 +555,7 @@ mod fanout_integration {
 /// time, in prompt order.
 #[test]
 fn test_invoke_batch_defaults_to_one_at_a_time_in_order() {
-    use smartloop::llms::base_llm::{BaseLLM, BatchPrompt};
+    use lantern::llms::base_llm::{BaseLLM, BatchPrompt};
     let llm = llm_8k("unused");
     llm.set_responder(|p| Ok(format!("echo:{}", p.chars().last().unwrap_or(' '))));
     let prompts: Vec<BatchPrompt> = ["a", "b", "c"].iter().map(|p| BatchPrompt::new(*p, None)).collect();
@@ -567,7 +567,7 @@ fn test_invoke_batch_defaults_to_one_at_a_time_in_order() {
 /// back empty.
 #[test]
 fn test_invoke_batch_stops_once_cancelled() {
-    use smartloop::llms::base_llm::{BaseLLM, BatchPrompt};
+    use lantern::llms::base_llm::{BaseLLM, BatchPrompt};
     use std::sync::atomic::AtomicBool;
     let llm = llm_8k("unused");
     let cancelled = Arc::new(AtomicBool::new(false));
@@ -592,7 +592,7 @@ fn test_fanout_node_skips_work_after_cancel() {
     c.write().cancelled = Some(Arc::new(AtomicBool::new(true)));
     let sctx = SearchContext { documents: docs(3, 100), ..Default::default() };
     let shared: SharedSearchContext = Arc::new(parking_lot::Mutex::new(sctx));
-    let built = orch.doc_fanout().build(&c, Some(&shared), &smartloop::agents::nodes::AgentNode::default());
+    let built = orch.doc_fanout().build(&c, Some(&shared), &lantern::agents::nodes::AgentNode::default());
     for (node, handler) in &built.pairs {
         if node.is_llm_decision() {
             let result = handler(HashMap::new()).unwrap();

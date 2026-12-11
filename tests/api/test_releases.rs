@@ -12,8 +12,8 @@
 use std::sync::Arc;
 
 use serde_json::{json, Value};
-use smartloop::platform::client::JsonObject;
-use smartloop::platform::WorkspaceDB;
+use lantern::platform::client::JsonObject;
+use lantern::platform::WorkspaceDB;
 
 use crate::common::core_support::{obj, platform_service_with_db, PlatformFixture};
 
@@ -65,7 +65,7 @@ fn with_fresh_cache(channel: &str, cached: Value) -> (tempfile::TempDir, Platfor
 
 mod test_latest_release {
     use serial_test::serial;
-    use smartloop::platform::PlatformError;
+    use lantern::platform::PlatformError;
 
     use super::*;
     use crate::common::core_support::{get, platform_service};

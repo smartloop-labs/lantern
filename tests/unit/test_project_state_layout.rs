@@ -14,8 +14,8 @@ use std::path::Path;
 
 use serial_test::serial;
 
-use smartloop::workspace::migrations::migrate_project_state;
-use smartloop::workspace::workspace::{Project, Workspace};
+use lantern::workspace::migrations::migrate_project_state;
+use lantern::workspace::workspace::{Project, Workspace};
 
 use crate::shared::workspace_support::{EnvGuard, ProcessScopeReset};
 
@@ -283,11 +283,11 @@ mod test_document_ingest_destination {
     use std::sync::Arc;
 
     use parking_lot::RwLock;
-    use smartloop::model::downloader::slp_downloader::{ProgressCallback, SLPDownloader, SharedWorkspace};
-    use smartloop::model::generic::GenericModel;
-    use smartloop::model::slp_model::{DocumentSource, SLPModel};
-    use smartloop::model::spec::ModelSpec;
-    use smartloop::utils::log_utils::LoggerLike;
+    use lantern::model::downloader::slp_downloader::{ProgressCallback, SLPDownloader, SharedWorkspace};
+    use lantern::model::generic::GenericModel;
+    use lantern::model::slp_model::{DocumentSource, SLPModel};
+    use lantern::model::spec::ModelSpec;
+    use lantern::utils::log_utils::LoggerLike;
 
     /// `m.logger = MagicMock()`.
     struct NullLogger;
@@ -398,7 +398,7 @@ mod test_relocatable_framework {
     use super::*;
 
     use serde_json::{Value, json};
-    use smartloop::workspace::workspace::set_settings_home_dir;
+    use lantern::workspace::workspace::set_settings_home_dir;
 
     /// Write a config.json describing one project, plus its files on disk.
     fn seed(home: &Path, doc_name: &str) -> std::path::PathBuf {
@@ -571,8 +571,8 @@ mod test_relocatable_framework {
 mod test_skills_are_read_per_project {
     use super::*;
 
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::workspace::types::Skill;
+    use lantern::api::services::model_service::ModelService;
+    use lantern::workspace::types::Skill;
 
     fn proj(tmp_path: &Path, pid: &str, names: &[&str]) -> Project {
         let p = Project {

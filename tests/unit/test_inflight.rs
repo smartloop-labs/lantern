@@ -11,7 +11,7 @@ use std::path::Path;
 use std::sync::{Arc, Barrier};
 
 use serial_test::serial;
-use smartloop::model::downloader::inflight::{self, downloading, is_downloading};
+use lantern::model::downloader::inflight::{self, downloading, is_downloading};
 
 /// No test may inherit another's marks, or a leak passes unnoticed
 /// (the `_clean_registry` autouse fixture).

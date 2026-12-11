@@ -12,7 +12,7 @@
 use std::time::Instant;
 
 #[cfg(unix)]
-use smartloop::supervisor::spawn::{
+use lantern::supervisor::spawn::{
     popen_detached_devnull, popen_detached_devnull_with, spawn_detached, DetachedProcess, WaitError,
 };
 
@@ -147,7 +147,7 @@ mod test_popen_fallback {
 #[cfg(windows)]
 mod test_windows_spawn {
     use super::*;
-    use smartloop::supervisor::spawn::popen_detached_devnull;
+    use lantern::supervisor::spawn::popen_detached_devnull;
 
     #[test]
     fn test_the_child_writes_to_its_output_file_not_ours() {

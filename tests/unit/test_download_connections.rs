@@ -4,8 +4,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use smartloop::model::downloader::artifact_downloader::{RemoteFileInfo, SEGMENT_SIZE};
-use smartloop::model::downloader::ranges::{ConnectionPermits, MAX_CONNECTIONS, starting_connections};
+use lantern::model::downloader::artifact_downloader::{RemoteFileInfo, SEGMENT_SIZE};
+use lantern::model::downloader::ranges::{ConnectionPermits, MAX_CONNECTIONS, starting_connections};
 
 use crate::shared::model_fakes::downloader;
 
@@ -76,7 +76,7 @@ mod test_shared_pool {
     use super::*;
 
     /// Run a chunked download whose ranges just record how many run at once.
-    fn peak_while(dl: &smartloop::model::downloader::artifact_downloader::SLPArtifactDownloader, files: usize) -> usize {
+    fn peak_while(dl: &lantern::model::downloader::artifact_downloader::SLPArtifactDownloader, files: usize) -> usize {
         let now = Arc::new(AtomicUsize::new(0));
         let peak = Arc::new(AtomicUsize::new(0));
         {
@@ -113,7 +113,7 @@ mod test_shared_pool {
 }
 
 /// A clock tests move by hand.
-pub fn manual_clock() -> (smartloop::model::downloader::ranges::Clock, Arc<parking_lot::Mutex<Duration>>) {
+pub fn manual_clock() -> (lantern::model::downloader::ranges::Clock, Arc<parking_lot::Mutex<Duration>>) {
     let now = Arc::new(parking_lot::Mutex::new(Duration::ZERO));
     let read = Arc::clone(&now);
     (Arc::new(move || *read.lock()), now)
@@ -122,12 +122,12 @@ pub fn manual_clock() -> (smartloop::model::downloader::ranges::Clock, Arc<parki
 /// `TransferStats` and `ConnectionMeter`
 mod test_throughput {
     use super::*;
-    use smartloop::model::downloader::ranges::{RATE_WINDOW, Slowness, TransferStats};
+    use lantern::model::downloader::ranges::{RATE_WINDOW, Slowness, TransferStats};
 
     const KB: u64 = 1024;
 
     /// Feed `meter` `rate` bytes per second for `secs` seconds.
-    fn run(meter: &mut smartloop::model::downloader::ranges::ConnectionMeter, now: &parking_lot::Mutex<Duration>, rate: u64, secs: u64) {
+    fn run(meter: &mut lantern::model::downloader::ranges::ConnectionMeter, now: &parking_lot::Mutex<Duration>, rate: u64, secs: u64) {
         for _ in 0..secs {
             *now.lock() += Duration::from_secs(1);
             meter.add(rate);
@@ -249,7 +249,7 @@ mod test_low_speed_abort {
     use super::*;
     use crate::shared::model_fakes::{FakeResp, ScriptedHttp, range_header};
     use parking_lot::Mutex;
-    use smartloop::model::downloader::artifact_downloader::{DownloadError, HttpError, TransportErrorKind, is_retryable_error};
+    use lantern::model::downloader::artifact_downloader::{DownloadError, HttpError, TransportErrorKind, is_retryable_error};
 
     #[test]
     fn test_a_stalled_connection_is_reissued_from_the_next_byte() {
@@ -287,10 +287,10 @@ mod test_low_speed_abort {
 mod test_tail_splitting {
     use super::*;
     use crate::shared::model_fakes::{RangeServer, test_logger};
-    use smartloop::model::downloader::artifact_downloader::{
+    use lantern::model::downloader::artifact_downloader::{
         DownloadHttp, HeadResponse, Headers, HttpError, SLPArtifactDownloader, StreamResponse, StreamTimeout,
     };
-    use smartloop::model::downloader::ranges::{InFlight, RangeCursor};
+    use lantern::model::downloader::ranges::{InFlight, RangeCursor};
 
     #[test]
     fn test_a_split_takes_the_upper_half_beyond_the_claim() {
@@ -482,7 +482,7 @@ mod test_tail_splitting {
 /// `ConnectionTuner`
 mod test_tuner {
     use super::*;
-    use smartloop::model::downloader::ranges::{ConnectionTuner, MIN_CONNECTIONS, PROBE_WINDOW, REGROW_AFTER, TuneStep};
+    use lantern::model::downloader::ranges::{ConnectionTuner, MIN_CONNECTIONS, PROBE_WINDOW, REGROW_AFTER, TuneStep};
 
     /// Drive a tuner from `start` connections through windows whose total
     /// rate is `rate_for(limit)`; returns the limit after each window.

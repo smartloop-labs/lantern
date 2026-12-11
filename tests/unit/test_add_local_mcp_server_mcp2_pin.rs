@@ -20,10 +20,10 @@ use parking_lot::Mutex;
 use serde_json::json;
 use serial_test::serial;
 
-use smartloop::api::config::api_settings;
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::mcp::client::{MCPClientError, MCPConnectResult, MCPDiscoveryError, MCPLaunchError};
-use smartloop::workspace::{MCPServer, MCPToolDefinition, Project, Workspace};
+use lantern::api::config::api_settings;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::mcp::client::{MCPClientError, MCPConnectResult, MCPDiscoveryError, MCPLaunchError};
+use lantern::workspace::{MCPServer, MCPToolDefinition, Project, Workspace};
 
 use crate::shared::model_service_a::{ScratchConfig, attach_workspace, bare_service};
 

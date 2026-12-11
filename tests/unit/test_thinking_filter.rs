@@ -8,8 +8,8 @@
 //! user.  So the monologue is filtered out of both the blocking reply and the
 //! token stream, including when its tags arrive split across stream chunks.
 
-use smartloop::llms::thinking::{ThinkingFilter, strip_thinking};
-use smartloop::model::spec::MODEL_SPECS;
+use lantern::llms::thinking::{ThinkingFilter, strip_thinking};
+use lantern::model::spec::MODEL_SPECS;
 
 /// Run chunks through the streaming filter, as `LlamaCpp::stream` does.
 fn stream(chunks: &[&str]) -> String {

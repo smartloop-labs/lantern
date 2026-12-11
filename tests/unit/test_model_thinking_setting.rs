@@ -7,7 +7,7 @@
 //! on the workspace model (and overridable per project) and resolved through
 //! the same project -> workspace -> default cascade the `enabled` flag uses.
 
-use smartloop::workspace::workspace::{Project, Workspace, WorkspaceModel};
+use lantern::workspace::workspace::{Project, Workspace, WorkspaceModel};
 
 /// Workspace with one reasoning-capable model and one without.
 fn make_workspace() -> Workspace {

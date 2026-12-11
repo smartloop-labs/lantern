@@ -6,8 +6,8 @@
 //! `/morning` used to reach its tools as "Run the 'morning' skill." — the
 //! name, where the skill's instructions were what the tools needed.
 
-use smartloop::api::routers::chat::resolve_requested_skill;
-use smartloop::workspace::types::Skill;
+use lantern::api::routers::chat::resolve_requested_skill;
+use lantern::workspace::types::Skill;
 
 fn skill(name: &str, content: &str) -> Skill {
     Skill {

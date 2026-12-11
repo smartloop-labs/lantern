@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use parking_lot::Mutex;
 use serial_test::serial;
-use smartloop::db::workspace_indexer::{DocumentConverter, WorkspaceIndexer, MANIFEST_FILENAME};
+use lantern::db::workspace_indexer::{DocumentConverter, WorkspaceIndexer, MANIFEST_FILENAME};
 
 use crate::shared::db::RecordingStore;
 

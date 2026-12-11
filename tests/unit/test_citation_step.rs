@@ -33,16 +33,16 @@ use ndarray::Array2;
 use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
-use smartloop::api::model::{ChatCompletionRequest, Citation, CitationSource};
-use smartloop::api::routers::chat::{
+use lantern::api::model::{ChatCompletionRequest, Citation, CitationSource};
+use lantern::api::routers::chat::{
     citation_model, complete_without_streaming, stream_chunks, ChatService, CitationDict,
     HistoryTurn, ImageAttachment, OrchestrateArgs, OrchestrateOutcome, ProgressCallback,
 };
-use smartloop::constants::OPENING_TOKENS;
-use smartloop::db::embeddings;
-use smartloop::llms::base_llm::{CancelEvent, GenerationChunk};
-use smartloop::model_host::client::{InProcessModelClient, LocalModelService, ModelClient};
-use smartloop::workspace::types::Skill;
+use lantern::constants::OPENING_TOKENS;
+use lantern::db::embeddings;
+use lantern::llms::base_llm::{CancelEvent, GenerationChunk};
+use lantern::model_host::client::{InProcessModelClient, LocalModelService, ModelClient};
+use lantern::workspace::types::Skill;
 
 const DOC: &str = "invoice-contoso.pdf";
 const CHUNK: &str = "Invoice from Contoso Ltd. to Jordan Rivera for contract work.";

@@ -23,12 +23,12 @@ All `gh` calls run as the **mehfuzh** account: prefix them with `GH_TOKEN=$(gh a
 ## Steps
 
 1. **Preflight**
-   - `gh pr list -R smartloop-ai/smartloop --base main --state open` — if a `release/v*` PR is already open, report it and stop (don't open a duplicate).
-   - Read the current version from `main` (`gh api repos/smartloop-ai/smartloop/contents/Cargo.toml -q .content | base64 -d | grep -m1 '^version'`) and state the version this release will produce.
+   - `gh pr list -R smartloop-labs/lantern --base main --state open` — if a `release/v*` PR is already open, report it and stop (don't open a duplicate).
+   - Read the current version from `main` (`gh api repos/smartloop-labs/lantern/contents/Cargo.toml -q .content | base64 -d | grep -m1 '^version'`) and state the version this release will produce.
    - Make sure what's being shipped is on `main`: `git log v<current>..origin/main --oneline --no-merges`. If nothing, tell the user and stop.
 
 2. **Dispatch the bump**
-   - `gh workflow run release.yml -R smartloop-ai/smartloop -f bump=<bump>`
+   - `gh workflow run release.yml -R smartloop-labs/lantern -f bump=<bump>`
    - Wait for the `workflow_dispatch` run of `release.yml` to complete (`gh run list --workflow release.yml --event workflow_dispatch -L1`), then find the new PR.
 
 3. **Review and merge the release PR**

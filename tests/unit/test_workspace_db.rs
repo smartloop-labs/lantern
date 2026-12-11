@@ -5,8 +5,8 @@
 
 use serde_json::{json, Value};
 use serial_test::serial;
-use smartloop::platform::client::JsonObject;
-use smartloop::platform::workspace_db::WorkspaceDB;
+use lantern::platform::client::JsonObject;
+use lantern::platform::workspace_db::WorkspaceDB;
 
 use crate::shared::platform_support::obj;
 
@@ -589,8 +589,8 @@ mod test_reads {
 
 mod test_shared_handle {
     use super::*;
-    use smartloop::platform::{get_platform_service, workspace_db_at};
-    use smartloop::workspace::workspace::Workspace;
+    use lantern::platform::{get_platform_service, workspace_db_at};
+    use lantern::workspace::workspace::Workspace;
 
     use crate::shared::workspace_support::TempHome;
 
@@ -626,7 +626,7 @@ mod test_shared_handle {
 mod test_migrations {
     use super::*;
     use rusqlite::Connection;
-    use smartloop::platform::workspace_db::apply_migrations;
+    use lantern::platform::workspace_db::apply_migrations;
 
     const STEPS: &[&str] = &["CREATE TABLE one (id TEXT)", "CREATE TABLE two (id TEXT)"];
 

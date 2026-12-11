@@ -8,11 +8,11 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::api::routers::storage::{self, StorageRouteHooks};
-use smartloop::api::services::storage_service::{
+use lantern::api::routers::storage::{self, StorageRouteHooks};
+use lantern::api::services::storage_service::{
     CleanupOptions, Row, StorageError, StorageModelService,
 };
-use smartloop::workspace::workspace::SharedWorkspace;
+use lantern::workspace::workspace::SharedWorkspace;
 
 use crate::common::misc_client::{get, post_json};
 

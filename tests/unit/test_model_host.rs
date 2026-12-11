@@ -23,16 +23,16 @@ use ndarray::{Array2, s};
 use parking_lot::Mutex;
 use serial_test::serial;
 
-use smartloop::llms::base_llm::{CancelEvent, GenerationChunk, LlmUsage};
-use smartloop::model_host::client::{
+use lantern::llms::base_llm::{CancelEvent, GenerationChunk, LlmUsage};
+use lantern::model_host::client::{
     get_model_client, grpc_target, default_socket_path, parse_address, set_device_owner,
     set_global_encode_hook, set_has_unix_sockets, EncodeHook, InProcessModelClient,
     LocalModelService, ModelClient, ModelHostError, RemoteModelClient, ChunkStream,
     HAS_UNIX_SOCKETS,
 };
-use smartloop::model_host::host::{unlink_stale_socket, ModelHost, ModelHostServicer};
-use smartloop::model_host::pb;
-use smartloop::model_host::pb::model_host_server::ModelHost as _;
+use lantern::model_host::host::{unlink_stale_socket, ModelHost, ModelHostServicer};
+use lantern::model_host::pb;
+use lantern::model_host::pb::model_host_server::ModelHost as _;
 
 // ---------------------------------------------------------------- fakes
 
@@ -360,7 +360,7 @@ impl Drop for GlobalsGuard {
         }
         set_has_unix_sockets(HAS_UNIX_SOCKETS);
         set_global_encode_hook(None);
-        smartloop::workspace::context::pin_project(None);
+        lantern::workspace::context::pin_project(None);
     }
 }
 
@@ -887,7 +887,7 @@ fn test_the_connection_is_usable_after_a_cancellation() {
 #[test]
 #[serial]
 fn test_the_requesting_project_reaches_the_host() {
-    use smartloop::workspace::context::{active_project_id, pin_project};
+    use lantern::workspace::context::{active_project_id, pin_project};
 
     let _guard = GlobalsGuard::new();
     let hosted = Hosted::new();
@@ -911,7 +911,7 @@ fn test_the_requesting_project_reaches_the_host() {
 #[test]
 #[serial]
 fn test_two_projects_are_not_confused_for_each_other() {
-    use smartloop::workspace::context::{active_project_id, pin_project};
+    use lantern::workspace::context::{active_project_id, pin_project};
 
     let _guard = GlobalsGuard::new();
     let hosted = Hosted::new();
@@ -935,7 +935,7 @@ fn test_two_projects_are_not_confused_for_each_other() {
 #[test]
 #[serial]
 fn test_an_unpinned_caller_binds_nothing() {
-    use smartloop::workspace::context::{active_project_id, pin_project};
+    use lantern::workspace::context::{active_project_id, pin_project};
 
     let _guard = GlobalsGuard::new();
     let hosted = Hosted::new();
@@ -1135,7 +1135,7 @@ fn test_a_live_host_is_never_unlinked_from_under_its_clients() {
 /// `_get_model = pytest.fail(...)` patch.
 struct ForbiddenEmbedder;
 
-impl smartloop::db::embeddings::EmbeddingModel for ForbiddenEmbedder {
+impl lantern::db::embeddings::EmbeddingModel for ForbiddenEmbedder {
     fn encode(&self, _texts: &[String]) -> anyhow::Result<Array2<f32>> {
         panic!("the child loaded its own embedder");
     }
@@ -1145,7 +1145,7 @@ impl smartloop::db::embeddings::EmbeddingModel for ForbiddenEmbedder {
 /// `encode_local`.
 struct ZeroEmbedder;
 
-impl smartloop::db::embeddings::EmbeddingModel for ZeroEmbedder {
+impl lantern::db::embeddings::EmbeddingModel for ZeroEmbedder {
     fn encode(&self, texts: &[String]) -> anyhow::Result<Array2<f32>> {
         Ok(Array2::zeros((texts.len(), 3)))
     }
@@ -1160,17 +1160,17 @@ struct EmbeddingsGuard {
 impl EmbeddingsGuard {
     fn new() -> Self {
         let globals = GlobalsGuard::new();
-        smartloop::db::embeddings::set_encode_texts_hook(None);
-        smartloop::db::embeddings::set_model(None);
-        smartloop::db::embeddings::set_model_load_attempted(false);
+        lantern::db::embeddings::set_encode_texts_hook(None);
+        lantern::db::embeddings::set_model(None);
+        lantern::db::embeddings::set_model_load_attempted(false);
         Self { _globals: globals }
     }
 }
 
 impl Drop for EmbeddingsGuard {
     fn drop(&mut self) {
-        smartloop::db::embeddings::set_model(None);
-        smartloop::db::embeddings::set_model_load_attempted(false);
+        lantern::db::embeddings::set_model(None);
+        lantern::db::embeddings::set_model_load_attempted(false);
         set_device_owner(false);
     }
 }
@@ -1181,8 +1181,8 @@ impl Drop for EmbeddingsGuard {
 /// right for the host and wrong for the child being simulated.
 fn as_a_child() {
     set_device_owner(false);
-    smartloop::db::embeddings::set_model(Some(Arc::new(ForbiddenEmbedder)));
-    smartloop::db::embeddings::set_model_load_attempted(true);
+    lantern::db::embeddings::set_model(Some(Arc::new(ForbiddenEmbedder)));
+    lantern::db::embeddings::set_model_load_attempted(true);
 }
 
 #[test]
@@ -1193,7 +1193,7 @@ fn test_a_child_embeds_through_the_host() {
     set_env("SLP_MODEL_HOST", &hosted.host.address());
     as_a_child();
 
-    let result = smartloop::db::embeddings::encode_texts(&["a".to_string(), "b".to_string()], None, None);
+    let result = lantern::db::embeddings::encode_texts(&["a".to_string(), "b".to_string()], None, None);
 
     assert_eq!(result, Some(arange(2, 3)));
     assert!(hosted.device.calls().iter().any(|c| matches!(c, Call::EncodeTexts(..))));
@@ -1215,8 +1215,8 @@ fn test_the_host_does_not_serve_an_encode_by_asking_for_one() {
     set_global_encode_hook(Some(Arc::new(|_request, _timeout| {
         panic!("the host asked a model host to embed for it")
     })));
-    smartloop::db::embeddings::set_model(Some(Arc::new(ZeroEmbedder)));
-    smartloop::db::embeddings::set_model_load_attempted(true);
+    lantern::db::embeddings::set_model(Some(Arc::new(ZeroEmbedder)));
+    lantern::db::embeddings::set_model_load_attempted(true);
 
     let served = InProcessModelClient::new(Arc::new(FakeService::new()))
         .encode_texts(&["a".to_string(), "b".to_string()], None)
@@ -1239,10 +1239,10 @@ fn test_a_per_call_deadline_reaches_the_remote_host() {
         *recorder.lock() = Some((request.texts.clone(), request.base_dir.clone(), timeout));
         Ok(pb::EncodeTextsResponse::default())
     })));
-    smartloop::db::embeddings::set_model(Some(Arc::new(ForbiddenEmbedder)));
-    smartloop::db::embeddings::set_model_load_attempted(true);
+    lantern::db::embeddings::set_model(Some(Arc::new(ForbiddenEmbedder)));
+    lantern::db::embeddings::set_model_load_attempted(true);
 
-    smartloop::db::embeddings::encode_texts(&["a".to_string()], Some("/tmp/ws"), Some(30.0));
+    lantern::db::embeddings::encode_texts(&["a".to_string()], Some("/tmp/ws"), Some(30.0));
 
     assert_eq!(
         *received.lock(),
@@ -1258,7 +1258,7 @@ fn test_warmup_is_a_no_op_in_a_child() {
     set_env("SLP_MODEL_HOST", &hosted.host.address());
     as_a_child();
 
-    smartloop::db::embeddings::warmup(Some("/tmp/ws")); // must not raise
+    lantern::db::embeddings::warmup(Some("/tmp/ws")); // must not raise
 }
 
 /// It *is* the model; delegating would be a call to itself.
@@ -1272,10 +1272,10 @@ fn test_the_host_itself_always_embeds_locally() {
     set_global_encode_hook(Some(Arc::new(|_request, _timeout| {
         panic!("the host delegated its own embedding")
     })));
-    smartloop::db::embeddings::set_model(Some(Arc::new(ZeroEmbedder)));
-    smartloop::db::embeddings::set_model_load_attempted(true);
+    lantern::db::embeddings::set_model(Some(Arc::new(ZeroEmbedder)));
+    lantern::db::embeddings::set_model_load_attempted(true);
 
-    let result = smartloop::db::embeddings::encode_texts(&["a".to_string()], None, None);
+    let result = lantern::db::embeddings::encode_texts(&["a".to_string()], None, None);
 
     assert_eq!(result.map(|r| r.shape().to_vec()), Some(vec![1, 3]));
     assert!(!hosted.device.calls().iter().any(|c| matches!(c, Call::EncodeTexts(..))));
@@ -1290,10 +1290,10 @@ fn test_no_host_configured_embeds_locally() {
     set_global_encode_hook(Some(Arc::new(|_request, _timeout| {
         panic!("embedding was sent to a model host that was never configured")
     })));
-    smartloop::db::embeddings::set_model(Some(Arc::new(ZeroEmbedder)));
-    smartloop::db::embeddings::set_model_load_attempted(true);
+    lantern::db::embeddings::set_model(Some(Arc::new(ZeroEmbedder)));
+    lantern::db::embeddings::set_model_load_attempted(true);
 
-    let result = smartloop::db::embeddings::encode_texts(&["a".to_string()], None, None);
+    let result = lantern::db::embeddings::encode_texts(&["a".to_string()], None, None);
 
     assert_eq!(result.map(|r| r.shape().to_vec()), Some(vec![1, 3]));
 }
@@ -1306,14 +1306,14 @@ fn test_an_unreachable_host_falls_back_rather_than_raising() {
     let tmp = tempfile::tempdir().unwrap();
     set_device_owner(false);
     set_env("SLP_MODEL_HOST", &path_str(&tmp.path().join("gone.sock")));
-    assert!(smartloop::db::embeddings::encode_texts(&["a".to_string()], None, None).is_none());
+    assert!(lantern::db::embeddings::encode_texts(&["a".to_string()], None, None).is_none());
 }
 
 // -------------------------------------------------------- TestTheBenchmarkReport
 
 #[test]
 fn test_it_times_a_stream() {
-    use smartloop::model_host::bench::benchmark;
+    use lantern::model_host::bench::benchmark;
 
     let device = device();
     device.set_chunks(vec!["one".into(), "two".into(), "three".into()]);
@@ -1327,7 +1327,7 @@ fn test_it_times_a_stream() {
 
 #[test]
 fn test_it_names_the_slower_transport() {
-    use smartloop::model_host::bench::{format_report, BenchResult};
+    use lantern::model_host::bench::{format_report, BenchResult};
 
     let report = format_report(&[
         BenchResult {
@@ -1362,7 +1362,7 @@ fn test_it_names_the_slower_transport() {
 #[tokio::test]
 #[serial]
 async fn test_the_project_is_refreshed_before_it_is_bound() {
-    use smartloop::workspace::context::active_project_id;
+    use lantern::workspace::context::active_project_id;
 
     let _guard = GlobalsGuard::new();
     let seen: Arc<Mutex<Vec<(Option<String>, Option<String>)>>> = Arc::default();

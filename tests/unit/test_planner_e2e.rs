@@ -13,14 +13,14 @@ use parking_lot::Mutex;
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::agents::fetch_agent::set_fetch_override;
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::explorer::SearchContext;
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::agents::orchestrator::{ExecuteOptions, SLPOrchestrator, SharedCell, SharedSearchContext};
-use smartloop::mcp::MCPToolCallResult;
-use smartloop::workspace::workspace::MCPServer;
+use lantern::agents::fetch_agent::set_fetch_override;
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::explorer::SearchContext;
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::agents::orchestrator::{ExecuteOptions, SLPOrchestrator, SharedCell, SharedSearchContext};
+use lantern::mcp::MCPToolCallResult;
+use lantern::workspace::workspace::MCPServer;
 
 use crate::shared::agents_core::{
     failed_result, fetch_server, orchestrator_over, text_result, FakeLlm,

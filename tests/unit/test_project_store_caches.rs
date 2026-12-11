@@ -9,10 +9,10 @@
 
 use std::sync::{Arc, Barrier};
 
-use smartloop::api::services::model_service::{ModelService, ProjectCaches};
-use smartloop::db::feedback_indexer::FeedbackIndexer;
-use smartloop::db::store::VectorStore;
-use smartloop::db::workspace_indexer::WorkspaceIndexer;
+use lantern::api::services::model_service::{ModelService, ProjectCaches};
+use lantern::db::feedback_indexer::FeedbackIndexer;
+use lantern::db::store::VectorStore;
+use lantern::db::workspace_indexer::WorkspaceIndexer;
 
 use crate::shared::model_service_b::FakeStore;
 
@@ -33,7 +33,7 @@ fn label_of(store: &Arc<dyn VectorStore>) -> String {
 }
 
 fn labelled_store(label: &str) -> Arc<dyn VectorStore> {
-    let chunk = smartloop::db::store::ChunkResult { text: label.to_string(), ..Default::default() };
+    let chunk = lantern::db::store::ChunkResult { text: label.to_string(), ..Default::default() };
     FakeStore::new(label, vec![chunk])
 }
 

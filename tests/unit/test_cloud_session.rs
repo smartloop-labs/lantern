@@ -9,10 +9,10 @@ use serial_test::serial;
 use wiremock::matchers::{header, method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
 
-use smartloop::llms::base_llm::{BaseLLM, CallOptions};
-use smartloop::llms::cloud_llm::{describe_provider_failure, set_key_wait_unit_ms, CloudLLM};
-use smartloop::llms::cloud_session::{self, CloudSession};
-use smartloop::platform::client::{AuthHeadersFn, Headers};
+use lantern::llms::base_llm::{BaseLLM, CallOptions};
+use lantern::llms::cloud_llm::{describe_provider_failure, set_key_wait_unit_ms, CloudLLM};
+use lantern::llms::cloud_session::{self, CloudSession};
+use lantern::platform::client::{AuthHeadersFn, Headers};
 
 use crate::shared::workspace_support::EnvGuard;
 

@@ -18,9 +18,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::api::routers::mcp_servers::{OAuthCallbackQuery, OAuthCallbackResponse, TokenExchangeParams};
-use smartloop::mcp::client::MCPConnectResult;
-use smartloop::mcp::oauth::{MCPOAuthService, OAuthMetadata};
+use lantern::api::routers::mcp_servers::{OAuthCallbackQuery, OAuthCallbackResponse, TokenExchangeParams};
+use lantern::mcp::client::MCPConnectResult;
+use lantern::mcp::oauth::{MCPOAuthService, OAuthMetadata};
 
 use crate::shared::mcp::{ok_json, reset_router_state, run_callback, token_response, tool, FakeHttp, ServiceEnv};
 

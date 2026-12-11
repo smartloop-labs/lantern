@@ -27,9 +27,9 @@ use parking_lot::RwLock;
 use serde_json::json;
 use serial_test::serial;
 
-use smartloop::api::services::ModelService;
-use smartloop::model::model_manager::Model;
-use smartloop::workspace::workspace::{SharedWorkspace, Workspace, WorkspaceModel};
+use lantern::api::services::ModelService;
+use lantern::model::model_manager::Model;
+use lantern::workspace::workspace::{SharedWorkspace, Workspace, WorkspaceModel};
 
 use crate::common::api_core::{EnvGuard, ModelServiceOverride, NoRealDownloads, TestClient};
 

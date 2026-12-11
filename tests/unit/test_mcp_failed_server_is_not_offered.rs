@@ -20,16 +20,16 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::explorer::{Explorer, ToolResolver};
-use smartloop::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent, ResolvedCall};
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::agents::orchestration::step_executor::StepExecutor;
-use smartloop::agents::planner::mcp_connection_is_usable;
-use smartloop::llms::BaseLLM;
-use smartloop::mcp::MCPToolCallResult;
-use smartloop::workspace::workspace::{MCPServer, MCPServerStatus, MCPServerType, MCPToolDefinition};
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::explorer::{Explorer, ToolResolver};
+use lantern::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent, ResolvedCall};
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::agents::orchestration::step_executor::StepExecutor;
+use lantern::agents::planner::mcp_connection_is_usable;
+use lantern::llms::BaseLLM;
+use lantern::mcp::MCPToolCallResult;
+use lantern::workspace::workspace::{MCPServer, MCPServerStatus, MCPServerType, MCPToolDefinition};
 
 use crate::shared::agents_mcp_agent::StubLLM;
 

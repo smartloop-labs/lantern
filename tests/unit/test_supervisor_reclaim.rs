@@ -13,8 +13,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use serial_test::serial;
-use smartloop::supervisor::registry::{process_alive, AgentRegistry};
-use smartloop::supervisor::service::Supervisor;
+use lantern::supervisor::registry::{process_alive, AgentRegistry};
+use lantern::supervisor::service::Supervisor;
 
 use crate::shared::{supervisor_http_status, supervisor_reap, supervisor_spawn_stub};
 
@@ -149,7 +149,7 @@ mod test_reclaiming_strays {
     #[test]
     #[serial]
     fn test_an_agent_the_registry_already_knows_is_left_alone() {
-        use smartloop::supervisor::registry::{read_project_agent, AgentRecord};
+        use lantern::supervisor::registry::{read_project_agent, AgentRecord};
 
         let mut stray = Stray::new();
         let (supervisor, _home) = supervisor(&stray);

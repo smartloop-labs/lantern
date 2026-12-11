@@ -11,9 +11,9 @@ use std::sync::Arc;
 
 use serial_test::serial;
 
-use smartloop::api::services::model_service::{ModelServiceHooks, widened_ctx_cap};
-use smartloop::llms::base_llm::CallOptions;
-use smartloop::llms::llama_cpp::{
+use lantern::api::services::model_service::{ModelServiceHooks, widened_ctx_cap};
+use lantern::llms::base_llm::CallOptions;
+use lantern::llms::llama_cpp::{
     ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken,
 };
 

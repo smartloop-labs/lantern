@@ -7,13 +7,13 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{Value, json};
 
-use smartloop::api::model::{ChatMessage, Role};
-use smartloop::api::routers::chat::{
+use lantern::api::model::{ChatMessage, Role};
+use lantern::api::routers::chat::{
     ChatService, CitationDict, HistoryTurn, ImageAttachment, KEEP_RECENT_TOOL_RESULTS, OrchestrateArgs,
     OrchestrateOutcome, ProgressCallback, compact_tool_rounds, compact_turn, compaction_window,
 };
-use smartloop::model_host::client::ModelClient;
-use smartloop::workspace::types::Skill;
+use lantern::model_host::client::ModelClient;
+use lantern::workspace::types::Skill;
 
 /// Counts a token per four characters; summarizes on demand.
 #[derive(Default)]

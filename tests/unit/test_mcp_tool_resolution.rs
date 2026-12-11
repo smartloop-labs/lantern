@@ -21,11 +21,11 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_agent::{
+use lantern::agents::mcp::mcp_agent::{
     clear_resolution_cache, format_call, missing_required, MCPAgent, ResolvedCall, RESOLVE_MAX_TOKENS,
 };
-use smartloop::llms::llama_cpp::THINKING_MIN_BUDGET;
-use smartloop::workspace::workspace::{MCPServer, MCPToolDefinition};
+use lantern::llms::llama_cpp::THINKING_MIN_BUDGET;
+use lantern::workspace::workspace::{MCPServer, MCPToolDefinition};
 
 use crate::shared::agents_mcp_agent::StubLLM;
 

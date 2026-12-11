@@ -7,7 +7,7 @@
 //! These tests pin the direct matcher: a bare topic mention must NOT match —
 //! that judgement is left to the LLM — while an explicit invocation does.
 
-use smartloop::agents::mcp::explorer::{Explorer, SkillDict};
+use lantern::agents::mcp::explorer::{Explorer, SkillDict};
 
 fn fund_skill() -> SkillDict {
     SkillDict::from([

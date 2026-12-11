@@ -1,6 +1,6 @@
 //! Port of `tests/unit/test_semver.py`.
 
-use smartloop::platform::semver;
+use lantern::platform::semver;
 
 mod test_parse {
     use super::*;

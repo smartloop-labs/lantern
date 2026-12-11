@@ -20,10 +20,10 @@ use std::time::{Duration, Instant};
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 use serial_test::serial;
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::mcp_tool_caller::{self as module, reset_refresh_state, MCPToolCaller, PersistFn, ServerChange};
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::workspace::workspace::{
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::mcp_tool_caller::{self as module, reset_refresh_state, MCPToolCaller, PersistFn, ServerChange};
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::workspace::workspace::{
     MCPAuthType, MCPOAuthCredentials, MCPServer, MCPServerType, RemoteMCPServerConfig,
 };
 use wiremock::matchers::method;

@@ -13,7 +13,7 @@ async fn send(method: Method, uri: &str, headers: &[(&str, &str)]) -> (StatusCod
     for (name, value) in headers {
         builder = builder.header(*name, *value);
     }
-    let response = smartloop::api::app().oneshot(builder.body(Body::empty()).unwrap()).await.expect("the app answers");
+    let response = lantern::api::app().oneshot(builder.body(Body::empty()).unwrap()).await.expect("the app answers");
     let allowed = response.headers().get("access-control-allow-origin").map(|v| v.to_str().unwrap().to_string());
     (response.status(), allowed)
 }

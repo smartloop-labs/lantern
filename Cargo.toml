@@ -1,11 +1,11 @@
 [package]
-name = "smartloop"
+name = "lantern"
 version = "1.2.53"
 edition = "2024"
 rust-version = "1.85"
-description = "Orchestration framework for local AI agents"
+description = "Orchestration framework for building local AI agents"
 license-file = "LICENSE"
-repository = "https://github.com/smartloop-labs/smartloop"
+repository = "https://github.com/smartloop-labs/lantern"
 # Published only to the sparse registry at dl.smartloop.ai/crates/ (the
 # publish job in build.yml), never to crates.io.
 publish = ["smartloop"]
@@ -13,7 +13,7 @@ build = "build.rs"
 include = ["/src/**/*", "/build.rs", "/proto/**/*", "/README.md", "/LICENSE"]
 
 [lib]
-name = "smartloop"
+name = "lantern"
 path = "src/lib.rs"
 
 [[bin]]

@@ -9,10 +9,10 @@ use serial_test::serial;
 use wiremock::matchers::{header, method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
 
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, GenerationChunk, LlmUsage};
-use smartloop::llms::cloud_llm::{describe_failure, CloudLLM, DEFAULT_ANSWER_TOKENS, DEFAULT_CONTEXT_LENGTH, DEFAULT_REASONING_BUDGET_TOKENS};
-use smartloop::llms::cloud_session;
-use smartloop::platform::client::{AuthHeadersFn, Headers};
+use lantern::llms::base_llm::{BaseLLM, CallOptions, GenerationChunk, LlmUsage};
+use lantern::llms::cloud_llm::{describe_failure, CloudLLM, DEFAULT_ANSWER_TOKENS, DEFAULT_CONTEXT_LENGTH, DEFAULT_REASONING_BUDGET_TOKENS};
+use lantern::llms::cloud_session;
+use lantern::platform::client::{AuthHeadersFn, Headers};
 
 use crate::shared::workspace_support::EnvGuard;
 
@@ -648,8 +648,8 @@ async fn test_the_first_token_arrives_before_the_answer_ends() {
 #[tokio::test]
 #[serial]
 async fn test_a_tools_prompt_streams_its_text_then_the_call() {
-    use smartloop::llms::tool_calls::{parse_tool_calls, with_tools_and_messages};
-    use smartloop::model::spec::MODEL_SPECS;
+    use lantern::llms::tool_calls::{parse_tool_calls, with_tools_and_messages};
+    use lantern::model::spec::MODEL_SPECS;
 
     let Value::Object(row) = json!({"name": "ct-stream-tools", "type": "remote", "capabilities": ["text", "tools"]}) else {
         unreachable!()

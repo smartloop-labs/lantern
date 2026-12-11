@@ -12,9 +12,9 @@ use std::sync::Arc;
 
 use serde_json::json;
 
-use smartloop::llms::base_llm::{BaseLLM, CallOptions};
-use smartloop::llms::llama_cpp::{ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken};
-use smartloop::llms::tool_calls::with_tools_and_messages;
+use lantern::llms::base_llm::{BaseLLM, CallOptions};
+use lantern::llms::llama_cpp::{ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken};
+use lantern::llms::tool_calls::with_tools_and_messages;
 
 /// A model that rejects every request, as llama.cpp does a prompt past its
 /// window.

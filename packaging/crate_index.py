@@ -8,7 +8,7 @@ file per crate (one JSON line per version) and the .crate archives. This
 writes the index line for the crate `cargo package` just built, replacing any
 line for the same version so retags re-publish cleanly.
 
-    python3 packaging/crate_index.py target/package/smartloop-1.2.8.crate registry/
+    python3 packaging/crate_index.py target/package/lantern-1.3.0.crate registry/
 
 writes registry/sm/ar/smartloop and prints that path relative to registry/.
 

@@ -19,9 +19,9 @@
 
 #![cfg(unix)]
 
-use smartloop::api::services::model_service::ModelService;
-use smartloop::mcp::client::MCPClientError;
-use smartloop::mcp::local_client::{LocalMCPClient, STDERR_MAX_LINES};
+use lantern::api::services::model_service::ModelService;
+use lantern::mcp::client::MCPClientError;
+use lantern::mcp::local_client::{LocalMCPClient, STDERR_MAX_LINES};
 
 const MCP2_TAIL: &str = "ModuleNotFoundError: No module named 'mcp.server.fastmcp'";
 

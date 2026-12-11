@@ -16,13 +16,13 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::explorer::{
+use lantern::agents::mcp::explorer::{
     ConversationTurn, DocumentGroups, Explorer, ExplorerSearchService, FollowUpPlanner, SkillDict,
 };
-use smartloop::agents::mcp::mcp_agent::{clear_resolution_cache, ResolvedCall};
-use smartloop::mcp::client::MCPToolCallResult;
-use smartloop::parsers::DocumentChunk;
-use smartloop::workspace::{MCPServer, MCPToolAnnotations};
+use lantern::agents::mcp::mcp_agent::{clear_resolution_cache, ResolvedCall};
+use lantern::mcp::client::MCPToolCallResult;
+use lantern::parsers::DocumentChunk;
+use lantern::workspace::{MCPServer, MCPToolAnnotations};
 
 use crate::shared::mcp::{explorer, stub_transport, tool, tool_caller, FakeResolver, SeenCall};
 

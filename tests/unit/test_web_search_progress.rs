@@ -12,9 +12,9 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 
-use smartloop::agents::fetch_agent::UrlFetcher;
-use smartloop::agents::mcp::explorer::{ProgressCallback, SearchContext};
-use smartloop::agents::web_search_agent::{ProgressCallback as AgentProgress, WebSearchAgent};
+use lantern::agents::fetch_agent::UrlFetcher;
+use lantern::agents::mcp::explorer::{ProgressCallback, SearchContext};
+use lantern::agents::web_search_agent::{ProgressCallback as AgentProgress, WebSearchAgent};
 
 use crate::shared::explorer_fixtures::{
     bare_explorer, messages, planned, recording_sink, EmptySearch, FakeWebSearch, ProgressEvent,

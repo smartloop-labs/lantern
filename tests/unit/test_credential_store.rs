@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use serial_test::serial;
-use smartloop::auth::credential_store;
+use lantern::auth::credential_store;
 
 use crate::shared::core_support::isolate_credential_store;
 

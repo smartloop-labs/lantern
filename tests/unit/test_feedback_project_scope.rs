@@ -13,10 +13,10 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceError, ModelServiceHooks};
-use smartloop::db::feedback_indexer::FeedbackIndexer;
-use smartloop::db::store::{Chunk, VectorStore};
-use smartloop::workspace::{Project, Workspace};
+use lantern::api::services::model_service::{ModelService, ModelServiceError, ModelServiceHooks};
+use lantern::db::feedback_indexer::FeedbackIndexer;
+use lantern::db::store::{Chunk, VectorStore};
+use lantern::workspace::{Project, Workspace};
 
 use crate::shared::model_service_a::{attach_workspace, bare_service};
 

@@ -14,8 +14,8 @@ use std::sync::atomic::Ordering;
 
 use parking_lot::Mutex;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
 
 use crate::shared::model_service_b::{FakeLLM, same};
 

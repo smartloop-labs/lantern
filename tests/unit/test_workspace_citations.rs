@@ -1,8 +1,8 @@
 //! Files from the project's folder are cited like documents: one citation
 //! per file, with its path to open and the text it gave the model.
 
-use smartloop::agents::mcp::explorer::{ConversationTurn, DocumentGroups, Explorer, ExplorerSearchService};
-use smartloop::parsers::document_chunk::DocumentChunk;
+use lantern::agents::mcp::explorer::{ConversationTurn, DocumentGroups, Explorer, ExplorerSearchService};
+use lantern::parsers::document_chunk::DocumentChunk;
 
 /// A service whose folder search returns `chunks`.
 struct FolderSearch(Vec<DocumentChunk>);

@@ -3,7 +3,7 @@
 mod test_verify_apple {
     use serde_json::{json, Value};
     use serial_test::serial;
-    use smartloop::platform::PlatformError;
+    use lantern::platform::PlatformError;
 
     use crate::common::core_support::{obj, platform_service, post};
 
@@ -172,7 +172,7 @@ mod test_verify_apple {
 mod test_checkout {
     use serde_json::json;
     use serial_test::serial;
-    use smartloop::platform::PlatformError;
+    use lantern::platform::PlatformError;
 
     use crate::common::core_support::{obj, platform_service, post};
 
@@ -235,7 +235,7 @@ mod test_refresh {
 
     use serde_json::{json, Value};
     use serial_test::serial;
-    use smartloop::platform::{PlatformError, WorkspaceDB};
+    use lantern::platform::{PlatformError, WorkspaceDB};
 
     use crate::common::core_support::{obj, platform_service, platform_service_with_db, post, PlatformFixture};
 

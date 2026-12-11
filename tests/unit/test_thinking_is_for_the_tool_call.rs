@@ -22,14 +22,14 @@ use ndarray::Array2;
 use parking_lot::Mutex;
 use serial_test::serial;
 
-use smartloop::llms::base_llm::{
+use lantern::llms::base_llm::{
     BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream,
 };
-use smartloop::llms::llama_cpp::{
+use lantern::llms::llama_cpp::{
     ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken,
 };
-use smartloop::model_host::client::{ModelClient, ChunkStream};
-use smartloop::model_host::remote_llm::RemoteLLM;
+use lantern::model_host::client::{ModelClient, ChunkStream};
+use lantern::model_host::remote_llm::RemoteLLM;
 
 // ------------------------------------------------------------------- fakes
 
@@ -356,8 +356,8 @@ fn test_the_loaded_flag_does_not_decide_a_call() {
 #[test]
 #[serial]
 fn test_the_resolve_call_asks_to_reason() {
-    use smartloop::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent};
-    use smartloop::workspace::workspace::MCPServer;
+    use lantern::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent};
+    use lantern::workspace::workspace::MCPServer;
 
     clear_resolution_cache();
     let llm = RecordingLLM::new(r#"{"tool": 1, "arguments": {"q": "pitch"}}"#);
@@ -428,9 +428,9 @@ fn test_stream_carries_it() {
 #[tokio::test]
 #[serial]
 async fn test_the_host_serves_what_the_request_asked_for() {
-    use smartloop::model_host::host::ModelHostServicer;
-    use smartloop::model_host::pb;
-    use smartloop::model_host::pb::model_host_server::ModelHost as _;
+    use lantern::model_host::host::ModelHostServicer;
+    use lantern::model_host::pb;
+    use lantern::model_host::pb::model_host_server::ModelHost as _;
 
     let served = Arc::new(RecordingClient::default());
     let request = pb::GenerateRequest {
@@ -449,8 +449,8 @@ async fn test_the_host_serves_what_the_request_asked_for() {
 
 // ---------------------------------------------------- TestTheServiceForwardsIt
 
-fn service_with(llm: Arc<RecordingLLM>) -> Arc<smartloop::api::services::model_service::ModelService> {
-    let svc = smartloop::api::services::model_service::ModelService::new_bare();
+fn service_with(llm: Arc<RecordingLLM>) -> Arc<lantern::api::services::model_service::ModelService> {
+    let svc = lantern::api::services::model_service::ModelService::new_bare();
     *svc.llm.write() = Some(llm);
     svc
 }

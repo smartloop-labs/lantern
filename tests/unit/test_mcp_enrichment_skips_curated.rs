@@ -18,9 +18,9 @@ use std::sync::Arc;
 
 use serde_json::{json, Map, Value};
 
-use smartloop::api::model::mcp::MCPRegisterRequest;
-use smartloop::api::services::model_service::ModelService;
-use smartloop::workspace::workspace::{MCPServer, MCPToolDefinition};
+use lantern::api::model::mcp::MCPRegisterRequest;
+use lantern::api::services::model_service::ModelService;
+use lantern::workspace::workspace::{MCPServer, MCPToolDefinition};
 
 use crate::shared::agents_mcp_agent::StubLLM;
 

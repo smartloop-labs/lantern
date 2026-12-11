@@ -11,8 +11,8 @@ use std::sync::Arc;
 
 use serde_json::json;
 
-use smartloop::mcp::client::{HttpResponse, MCPClient};
-use smartloop::mcp::oauth::{MCPOAuthError, MCPOAuthService};
+use lantern::mcp::client::{HttpResponse, MCPClient};
+use lantern::mcp::oauth::{MCPOAuthError, MCPOAuthService};
 
 use crate::shared::mcp::{ok_json, FakeHttp};
 

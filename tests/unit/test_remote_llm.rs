@@ -17,16 +17,16 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use ndarray::Array2;
 use parking_lot::{Mutex, RwLock};
 
-use smartloop::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions, ProgressCallback};
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, LlmUsage};
-use smartloop::model::model_manager::Model;
-use smartloop::model_host::client::{
+use lantern::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions, ProgressCallback};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, LlmUsage};
+use lantern::model::model_manager::Model;
+use lantern::model_host::client::{
     InProcessModelClient, LocalModelService, ModelClient, RemoteModelClient, ChunkStream,
 };
-use smartloop::model_host::remote_llm::{DEFAULT_MAX_CONTEXT_TOKENS, RemoteLLM};
-use smartloop::types::ModelCapability;
-use smartloop::workspace::Workspace;
+use lantern::model_host::remote_llm::{DEFAULT_MAX_CONTEXT_TOKENS, RemoteLLM};
+use lantern::types::ModelCapability;
+use lantern::workspace::Workspace;
 
 use crate::shared::model_service_b::{FakeLLM, global_lock};
 

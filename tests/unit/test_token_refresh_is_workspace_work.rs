@@ -19,10 +19,10 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::json;
 use serial_test::serial;
-use smartloop::auth::credential_store;
-use smartloop::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult, SLPPlatformClient};
-use smartloop::platform::token_agent::{refresh_access_token_now, set_credential_read_observer};
-use smartloop::workspace::context::pin_project;
+use lantern::auth::credential_store;
+use lantern::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult, SLPPlatformClient};
+use lantern::platform::token_agent::{refresh_access_token_now, set_credential_read_observer};
+use lantern::workspace::context::pin_project;
 
 use crate::shared::platform_support::{autouse, obj, Conftest, StubServer};
 

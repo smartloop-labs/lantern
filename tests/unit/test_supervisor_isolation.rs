@@ -11,9 +11,9 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use serial_test::serial;
-use smartloop::supervisor::pool::{process_rss, PoolOptions};
-use smartloop::supervisor::registry::process_alive;
-use smartloop::supervisor::service::{model_host_enabled, supervision_enabled, Supervisor};
+use lantern::supervisor::pool::{process_rss, PoolOptions};
+use lantern::supervisor::registry::process_alive;
+use lantern::supervisor::service::{model_host_enabled, supervision_enabled, Supervisor};
 
 use crate::shared::supervisor_http_status;
 use crate::test_supervisor_pool::{make_pool, PoolGuard, Workspace};
@@ -214,7 +214,7 @@ mod test_the_settings {
 /// These assert the environment's effect; a pin overrides it entirely.
 mod test_the_switches {
     use super::*;
-    use smartloop::workspace::context::pin_project;
+    use lantern::workspace::context::pin_project;
 
     /// Unpinned for the test's duration (the autouse `_unpinned` fixture).
     struct Unpinned;
@@ -332,8 +332,8 @@ mod test_status_reporting {
 }
 
 mod test_per_project_logs {
-    use smartloop::api::project_agent::{install_project_logging, AGENT_LOG_FILE};
-    use smartloop::utils::logging_setup::shutdown_logging;
+    use lantern::api::project_agent::{install_project_logging, AGENT_LOG_FILE};
+    use lantern::utils::logging_setup::shutdown_logging;
     use std::time::Duration;
 
     /// One shared server.log would interleave every project's trace.

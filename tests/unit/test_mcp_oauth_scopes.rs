@@ -22,7 +22,7 @@
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::api::model::mcp::MCPRegisterRequest;
+use lantern::api::model::mcp::MCPRegisterRequest;
 
 use crate::shared::mcp::{register_via_oauth, reset_router_state, OAuthRegistration};
 

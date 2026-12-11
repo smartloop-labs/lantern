@@ -6,8 +6,8 @@ use std::sync::Arc;
 
 use serde_json::{Value, json};
 
-use smartloop::llms::base_llm::{BaseLLM, CallOptions, GenerationChunk, LlmUsage};
-use smartloop::llms::llama_cpp::{ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken};
+use lantern::llms::base_llm::{BaseLLM, CallOptions, GenerationChunk, LlmUsage};
+use lantern::llms::llama_cpp::{ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken};
 
 #[test]
 fn test_reads_openai_usage_with_cached_prompt_tokens() {

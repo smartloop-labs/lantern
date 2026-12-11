@@ -21,9 +21,9 @@ use std::time::Duration;
 use futures::StreamExt;
 use serial_test::serial;
 
-use smartloop::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
-use smartloop::api::routers::chat::{stream_chunks, ChatService};
-use smartloop::llms::base_llm::CancelEvent;
+use lantern::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
+use lantern::api::routers::chat::{stream_chunks, ChatService};
+use lantern::llms::base_llm::CancelEvent;
 
 use crate::shared::api_chat::{chunk, ChunkIter, Event, FakeChatService, OnDrop};
 

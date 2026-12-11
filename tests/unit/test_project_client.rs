@@ -2,8 +2,8 @@
 //! list only its own kind: docent makes projects out of folders of code that
 //! Studio has no use for.
 use serde_json::json;
-use smartloop::api::model::{project::CreateProjectRequest, project::ProjectResponse};
-use smartloop::workspace::workspace::{MergeById, Project};
+use lantern::api::model::{project::CreateProjectRequest, project::ProjectResponse};
+use lantern::workspace::workspace::{MergeById, Project};
 
 #[test]
 fn a_project_carries_the_client_that_made_it_to_the_api() {
@@ -46,8 +46,8 @@ mod through_the_service {
     //! The API reads projects through `project_to_dict`, so the client has
     //! to come out there: set at creation, or claimed later by an update.
     use serial_test::serial;
-    use smartloop::workspace::Workspace;
-    use smartloop::workspace::context::{delegate_projects, pin_project};
+    use lantern::workspace::Workspace;
+    use lantern::workspace::context::{delegate_projects, pin_project};
     use crate::shared::model_service_b::{global_lock, service_with_workspace};
 
     #[test]

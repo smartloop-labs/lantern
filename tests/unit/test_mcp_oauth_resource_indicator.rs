@@ -14,7 +14,7 @@ use std::sync::Arc;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::mcp::oauth::MCPOAuthService;
+use lantern::mcp::oauth::MCPOAuthService;
 
 use crate::shared::mcp::{ok_json, FakeHttp};
 
@@ -147,9 +147,9 @@ fn test_refresh_omits_resource_when_absent() {
 mod stored_server_refresh {
     use super::*;
 
-    use smartloop::agents::mcp::mcp_tool_caller::reset_refresh_state;
-    use smartloop::mcp::client::HttpTransportOverride;
-    use smartloop::workspace::workspace::{
+    use lantern::agents::mcp::mcp_tool_caller::reset_refresh_state;
+    use lantern::mcp::client::HttpTransportOverride;
+    use lantern::workspace::workspace::{
         MCPAuthType, MCPOAuthCredentials, MCPServer, MCPServerType, RemoteMCPServerConfig,
     };
 
@@ -212,7 +212,7 @@ mod stored_server_refresh {
 mod register_flow_plumbing {
     use super::*;
 
-    use smartloop::api::model::mcp::MCPRegisterRequest;
+    use lantern::api::model::mcp::MCPRegisterRequest;
 
     use crate::shared::mcp::{register_via_oauth, reset_router_state, OAuthRegistration};
 
@@ -270,9 +270,9 @@ mod register_flow_plumbing {
 mod post_auth_discovery_diagnostics {
     use super::*;
 
-    use smartloop::api::routers::mcp_servers::OAuthCallbackQuery;
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::mcp::client::MCPConnectResult;
+    use lantern::api::routers::mcp_servers::OAuthCallbackQuery;
+    use lantern::api::services::model_service::ModelService;
+    use lantern::mcp::client::MCPConnectResult;
 
     use crate::shared::mcp::{reset_router_state, run_callback, token_response};
 

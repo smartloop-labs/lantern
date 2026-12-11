@@ -17,11 +17,11 @@
 
 use std::sync::Arc;
 
-use smartloop::agents::mcp::explorer::Explorer;
-use smartloop::agents::nodes::{NodeResult, SkillMatchNode};
-use smartloop::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions};
-use smartloop::agents::orchestration::skill_processor::SkillProcessor;
-use smartloop::agents::orchestration::OrchestratorContext;
+use lantern::agents::mcp::explorer::Explorer;
+use lantern::agents::nodes::{NodeResult, SkillMatchNode};
+use lantern::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions};
+use lantern::agents::orchestration::skill_processor::SkillProcessor;
+use lantern::agents::orchestration::OrchestratorContext;
 
 use crate::shared::agents_core::{EmitSink, FakeLlm};
 

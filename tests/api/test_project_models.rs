@@ -9,10 +9,10 @@ use std::path::Path;
 use serde_json::{Value, json};
 use serial_test::serial;
 
-use smartloop::api::services::get_model_service;
-use smartloop::config::AppSettings;
-use smartloop::workspace::context::{delegate_projects, pin_project};
-use smartloop::workspace::workspace::{
+use lantern::api::services::get_model_service;
+use lantern::config::AppSettings;
+use lantern::workspace::context::{delegate_projects, pin_project};
+use lantern::workspace::workspace::{
     Project, ProjectModel, Workspace, WorkspaceModel, set_settings_home_dir,
 };
 

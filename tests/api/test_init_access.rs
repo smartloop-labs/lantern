@@ -25,19 +25,19 @@ use parking_lot::Mutex;
 use serde_json::Value;
 use serial_test::serial;
 
-use smartloop::api::routers::_errors::{status_for, HTTPException};
-use smartloop::api::routers::init::{
+use lantern::api::routers::_errors::{status_for, HTTPException};
+use lantern::api::routers::init::{
     self, model_pipeline_missing, DownloadAndStreamFn, DownloadStreamArgs, InitDownloader, InitModelService,
     InitRequest, InitSeams, ProjectServicesHost, SseStream,
 };
-use smartloop::api::services::model_service::ModelServiceHooks;
-use smartloop::api::services::ModelService;
-use smartloop::model::downloader::artifact_downloader::{aggregate_error, DownloadError};
-use smartloop::model::downloader::artifact_source::ArtifactMap;
-use smartloop::model::downloader::cancellation::CancelToken;
-use smartloop::model::downloader::slp_downloader::ProgressCallback;
-use smartloop::platform::{ModelAccessError, PlatformError};
-use smartloop::workspace::workspace::{Project, SharedWorkspace, Workspace, WorkspaceModel};
+use lantern::api::services::model_service::ModelServiceHooks;
+use lantern::api::services::ModelService;
+use lantern::model::downloader::artifact_downloader::{aggregate_error, DownloadError};
+use lantern::model::downloader::artifact_source::ArtifactMap;
+use lantern::model::downloader::cancellation::CancelToken;
+use lantern::model::downloader::slp_downloader::ProgressCallback;
+use lantern::platform::{ModelAccessError, PlatformError};
+use lantern::workspace::workspace::{Project, SharedWorkspace, Workspace, WorkspaceModel};
 
 use crate::common::api_core::PlatformServiceFixture;
 use crate::common::misc_client::sse_frames;

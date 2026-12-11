@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 
 use serial_test::serial;
 
-use smartloop::workspace::migrations::{ADOPTED_MARKER, adopt_confined_home};
+use lantern::workspace::migrations::{ADOPTED_MARKER, adopt_confined_home};
 
 use crate::shared::workspace_support::{EnvGuard, ProcessScopeReset};
 

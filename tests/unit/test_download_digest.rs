@@ -1,8 +1,8 @@
 //! Checking downloaded files against single-part and multipart ETags.
 
 use md5::{Digest, Md5};
-use smartloop::model::downloader::cancellation::CancelToken;
-use smartloop::model::downloader::digest::{RemoteDigest, Verdict, part_sizes, verify};
+use lantern::model::downloader::cancellation::CancelToken;
+use lantern::model::downloader::digest::{RemoteDigest, Verdict, part_sizes, verify};
 
 const MIB: u64 = 1024 * 1024;
 
@@ -120,7 +120,7 @@ fn test_the_aggregate_bar_passes_verifying_through() {
     use std::sync::Arc;
 
     use parking_lot::Mutex;
-    use smartloop::model::downloader::slp_downloader::{AggregateProgress, DownloadProgress};
+    use lantern::model::downloader::slp_downloader::{AggregateProgress, DownloadProgress};
 
     let seen = Arc::new(Mutex::new(Vec::new()));
     let record = Arc::clone(&seen);

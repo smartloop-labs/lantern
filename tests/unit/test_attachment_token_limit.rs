@@ -9,10 +9,10 @@ use std::sync::Arc;
 
 use serial_test::serial;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::types::ModelKind;
-use smartloop::workspace::WorkspaceModel;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::model::spec::MODEL_SPECS;
+use lantern::types::ModelKind;
+use lantern::workspace::WorkspaceModel;
 
 use crate::shared::agents_mcp_agent::StubLLM;
 use crate::shared::workspace_support::TempHome;

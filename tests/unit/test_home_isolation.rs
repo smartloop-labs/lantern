@@ -3,8 +3,8 @@
 
 use std::ffi::CStr;
 
-use smartloop::config::AppSettings;
-use smartloop::workspace::workspace::Workspace;
+use lantern::config::AppSettings;
+use lantern::workspace::workspace::Workspace;
 
 /// The home directory from the passwd database, which no env var can move.
 fn passwd_home() -> String {

@@ -5,9 +5,9 @@
 //! register under a name of their own: the spec registry is process-wide.
 
 use serde_json::json;
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::types::{ModelKind, ANSWER_TIER};
-use smartloop::workspace::workspace::{Workspace, WorkspaceModel};
+use lantern::model::spec::MODEL_SPECS;
+use lantern::types::{ModelKind, ANSWER_TIER};
+use lantern::workspace::workspace::{Workspace, WorkspaceModel};
 
 use serial_test::serial;
 
@@ -69,7 +69,7 @@ fn test_a_remote_model_without_a_url_uses_the_platform_api() {
     remote_spec("remote-no-url", json!({"capabilities": ["general"]}));
     let mut ws = workspace();
     let added = ws.add_remote_model("remote-no-url", true);
-    assert_eq!(added.url(), Some(smartloop::config::AppSettings::new().slp_api_base));
+    assert_eq!(added.url(), Some(lantern::config::AppSettings::new().slp_api_base));
 }
 
 #[test]

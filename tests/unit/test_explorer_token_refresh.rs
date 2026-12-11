@@ -24,9 +24,9 @@ use std::sync::Arc;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_tool_caller::{reset_refresh_state, MCPToolCaller};
-use smartloop::mcp::client::MCPToolCallResult;
-use smartloop::workspace::MCPServer;
+use lantern::agents::mcp::mcp_tool_caller::{reset_refresh_state, MCPToolCaller};
+use lantern::mcp::client::MCPToolCallResult;
+use lantern::workspace::MCPServer;
 
 use crate::shared::mcp::{
     explorer, in_order, oauth_server, stub_transport, text_result, token_endpoint, token_posts, tool_caller,
@@ -134,9 +134,9 @@ fn test_an_ordinary_failure_does_not_spend_a_refresh_token() {
 // ----------------------------------------------------- the collect path uses it
 
 /// The path that had no retry at all now goes through the helper.
-fn explorer_over(caller: MCPToolCaller) -> smartloop::agents::mcp::explorer::Explorer {
+fn explorer_over(caller: MCPToolCaller) -> lantern::agents::mcp::explorer::Explorer {
     let resolver = Arc::new(FakeResolver { answer: Box::new(|_| None), calls: Default::default() });
-    explorer(Arc::new(caller), resolver, Arc::new(smartloop::mcp::call_plans::follow_up_calls))
+    explorer(Arc::new(caller), resolver, Arc::new(lantern::mcp::call_plans::follow_up_calls))
 }
 
 #[test]

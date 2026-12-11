@@ -16,10 +16,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use serde_json::json;
 
-use smartloop::agents::planner::FETCH_SERVER_ID;
-use smartloop::api::config::api_settings;
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::workspace::{
+use lantern::agents::planner::FETCH_SERVER_ID;
+use lantern::api::config::api_settings;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::workspace::{
     MCPServer, MCPServerConfig, MCPServerType, MCPToolDefinition, Project, Skill, Workspace,
 };
 

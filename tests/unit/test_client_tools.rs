@@ -9,15 +9,15 @@ use futures::StreamExt;
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
+use lantern::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
 use parking_lot::Mutex;
-use smartloop::agents::{document_tools, image_tools, web_tools};
-use smartloop::api::routers::chat::{
+use lantern::agents::{document_tools, image_tools, web_tools};
+use lantern::api::routers::chat::{
     merge_citations, reply_tool_calls, split_tool_rounds, stream_chunks, streamable_end, writing_call, ChatService, CitationDict,
     DRAWING_ROUNDS, MAX_FRAMEWORK_TOOL_ROUNDS,
 };
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::llms::base_llm::{GenerationChunk, LlmUsage};
+use lantern::model::spec::MODEL_SPECS;
+use lantern::llms::base_llm::{GenerationChunk, LlmUsage};
 
 use crate::shared::api_chat::{chunk, FakeChatService};
 
@@ -754,8 +754,8 @@ async fn test_a_selected_model_that_cannot_run_ends_the_turn_with_why() {
 /// one the tools were checked against.
 #[test]
 fn test_a_turn_routed_to_the_answer_tier_is_answered_there_without_context() {
-    use smartloop::api::routers::chat::routed_response_tier;
-    use smartloop::types::ANSWER_TIER;
+    use lantern::api::routers::chat::routed_response_tier;
+    use lantern::types::ANSWER_TIER;
     assert_eq!(routed_response_tier(&None, false, Some(ANSWER_TIER)), Some(ANSWER_TIER));
     assert_eq!(routed_response_tier(&None, false, None), None);
     assert_eq!(routed_response_tier(&Some("found".to_string()), false, None), Some(ANSWER_TIER));

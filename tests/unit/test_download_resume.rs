@@ -1,6 +1,6 @@
 //! Resume state for chunked downloads: the interval set of written bytes.
 
-use smartloop::model::downloader::resume::{IntervalSet, ResumeState, state_path};
+use lantern::model::downloader::resume::{IntervalSet, ResumeState, state_path};
 
 /// `IntervalSet`
 mod test_interval_set {
@@ -131,8 +131,8 @@ mod test_chunked_resume {
     use std::sync::Arc;
 
     use md5::{Digest, Md5};
-    use smartloop::model::downloader::artifact_downloader::{RemoteFileInfo, SLPArtifactDownloader};
-    use smartloop::model::downloader::digest::RemoteDigest;
+    use lantern::model::downloader::artifact_downloader::{RemoteFileInfo, SLPArtifactDownloader};
+    use lantern::model::downloader::digest::RemoteDigest;
 
     use super::*;
     use crate::shared::model_fakes::{RangeServer, test_logger};
@@ -148,7 +148,7 @@ mod test_chunked_resume {
         dl
     }
 
-    fn fetch(server: &Arc<RangeServer>, part: &Path) -> Result<(), smartloop::model::downloader::artifact_downloader::DownloadError> {
+    fn fetch(server: &Arc<RangeServer>, part: &Path) -> Result<(), lantern::model::downloader::artifact_downloader::DownloadError> {
         downloader(server, 1).download_file_chunked("w.gguf", "https://x/w", part, &server.info(), None)
     }
 
@@ -181,7 +181,7 @@ mod test_chunked_resume {
         let server = RangeServer::new(data(40));
         let dl = downloader(&server, 1);
         let token = dl.cancel_token();
-        let progress: smartloop::model::downloader::slp_downloader::ProgressCallback =
+        let progress: lantern::model::downloader::slp_downloader::ProgressCallback =
             Arc::new(move |p| if p.downloaded >= 16 { token.interrupt() });
 
         let err = dl.download_file_chunked("w.gguf", "https://x/w", &part, &server.info(), Some(progress)).unwrap_err();
@@ -204,7 +204,7 @@ mod test_chunked_resume {
         let server = RangeServer::new(data(40));
         let dl = downloader(&server, 1);
         let token = dl.cancel_token();
-        let progress: smartloop::model::downloader::slp_downloader::ProgressCallback =
+        let progress: lantern::model::downloader::slp_downloader::ProgressCallback =
             Arc::new(move |p| if p.downloaded >= 16 { token.cancel() });
 
         assert!(dl.download_file_chunked("w.gguf", "https://x/w", &part, &server.info(), Some(progress)).is_err());
@@ -286,7 +286,7 @@ mod test_chunked_resume {
         assert_eq!(covered.spans(), vec![(16, 32), (48, 64)]);
     }
 
-    fn publish(server: &Arc<RangeServer>, dir: &Path, md5: Option<String>) -> Result<String, smartloop::model::downloader::artifact_downloader::DownloadError> {
+    fn publish(server: &Arc<RangeServer>, dir: &Path, md5: Option<String>) -> Result<String, lantern::model::downloader::artifact_downloader::DownloadError> {
         let dl = downloader(server, 2);
         dl.set_chunked_threshold(Some(1));
         let info = RemoteFileInfo { digest: md5.map(RemoteDigest::Md5), ..server.info() };
@@ -363,7 +363,7 @@ mod test_chunked_resume {
 
     #[test]
     fn test_resumable_bytes_count_only_a_matching_journal() {
-        use smartloop::model::downloader::artifact_downloader::resumable_bytes;
+        use lantern::model::downloader::artifact_downloader::resumable_bytes;
         let tmp = tempfile::tempdir().unwrap();
         let part = tmp.path().join("w.gguf.part");
         let server = RangeServer::new(data(40));
@@ -381,12 +381,12 @@ mod test_chunked_resume {
 mod test_disk_space {
     use std::sync::Arc;
 
-    use smartloop::model::downloader::artifact_downloader::{SLPArtifactDownloader, is_disk_full};
-    use smartloop::model::downloader::artifact_source::ArtifactMap;
+    use lantern::model::downloader::artifact_downloader::{SLPArtifactDownloader, is_disk_full};
+    use lantern::model::downloader::artifact_source::ArtifactMap;
 
     use crate::shared::model_fakes::{RangeServer, test_logger};
 
-    fn download(server: &Arc<RangeServer>, dir: &std::path::Path, free: u64) -> Result<std::path::PathBuf, smartloop::model::downloader::artifact_downloader::DownloadError> {
+    fn download(server: &Arc<RangeServer>, dir: &std::path::Path, free: u64) -> Result<std::path::PathBuf, lantern::model::downloader::artifact_downloader::DownloadError> {
         let dl = SLPArtifactDownloader::for_tests(None, test_logger(), None).with_http(Arc::clone(server) as _);
         dl.cancel_token().set_instant_wait(true);
         dl.set_connections(Some(2));
@@ -404,7 +404,7 @@ mod test_disk_space {
         let err = download(&server, tmp.path(), 3000).unwrap_err();
         assert!(is_disk_full(&err));
         assert!(err.to_string().contains("Not enough disk space"), "{err}");
-        assert_eq!(smartloop::api::routers::_errors::status_for(&err), 507);
+        assert_eq!(lantern::api::routers::_errors::status_for(&err), 507);
         assert!(server.ranges().is_empty());
         assert!(!tmp.path().join("w.gguf.part").exists());
     }
@@ -425,8 +425,8 @@ mod test_disk_space {
     /// next one; what it has received since starting is already on disk.
     #[test]
     fn test_space_owed_to_a_running_download_is_counted() {
-        use smartloop::model::downloader::artifact_downloader::DiskReservations;
-        use smartloop::model::downloader::ranges::{TransferStats, system_clock};
+        use lantern::model::downloader::artifact_downloader::DiskReservations;
+        use lantern::model::downloader::ranges::{TransferStats, system_clock};
 
         let reservations = DiskReservations::new();
         let other = TransferStats::new(system_clock());

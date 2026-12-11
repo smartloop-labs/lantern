@@ -17,11 +17,11 @@ use parking_lot::RwLock;
 use serde_json::Value;
 use serial_test::serial;
 
-use smartloop::api::services::model_service::ModelService;
-use smartloop::config::app_settings::AppSettings;
-use smartloop::model::model_manager::Model;
-use smartloop::workspace::context::{active_project_id, delegate_projects, pin_project, use_project};
-use smartloop::workspace::workspace::{
+use lantern::api::services::model_service::ModelService;
+use lantern::config::app_settings::AppSettings;
+use lantern::model::model_manager::Model;
+use lantern::workspace::context::{active_project_id, delegate_projects, pin_project, use_project};
+use lantern::workspace::workspace::{
     MCPServer, Project, SharedWorkspace, Workspace, read_project_state,
 };
 

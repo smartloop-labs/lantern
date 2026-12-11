@@ -7,11 +7,11 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent};
-use smartloop::agents::mcp::tool_loop::{run_tool_loop, MAX_TURNS};
-use smartloop::llms::tool_calls::split_messages;
-use smartloop::llms::tool_calls::split_tools;
-use smartloop::workspace::workspace::{MCPServer, MCPToolDefinition};
+use lantern::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent};
+use lantern::agents::mcp::tool_loop::{run_tool_loop, MAX_TURNS};
+use lantern::llms::tool_calls::split_messages;
+use lantern::llms::tool_calls::split_tools;
+use lantern::workspace::workspace::{MCPServer, MCPToolDefinition};
 
 use crate::shared::agents_mcp_agent::StubLLM;
 

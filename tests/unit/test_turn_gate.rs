@@ -5,7 +5,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use serial_test::serial;
-use smartloop::tasks::turn_gate::{begin_turn, turn_active, wait_for_turns, wait_for_turns_at_most};
+use lantern::tasks::turn_gate::{begin_turn, turn_active, wait_for_turns, wait_for_turns_at_most};
 
 #[test]
 #[serial]

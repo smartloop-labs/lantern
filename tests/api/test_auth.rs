@@ -7,12 +7,12 @@ use std::sync::Arc;
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::api::routers::auth::{
+use lantern::api::routers::auth::{
     self, AuthPlatformService, UserInfo,
 };
-use smartloop::auth::credential_store;
-use smartloop::platform::client::{JsonObject, PlatformResult};
-use smartloop::platform::PlatformError;
+use lantern::auth::credential_store;
+use lantern::platform::client::{JsonObject, PlatformResult};
+use lantern::platform::PlatformError;
 
 use crate::common::misc_client::{delete, get, post_json, with_query};
 use crate::shared::misc_isolation::IsolatedHome;
@@ -435,7 +435,7 @@ mod test_oauth_callback {
 mod test_signing_in_clears_the_search_gate {
     use std::sync::atomic::{AtomicUsize, Ordering};
 
-    use smartloop::search::providers::{self, WebSearchCallError, WebSearchClient};
+    use lantern::search::providers::{self, WebSearchCallError, WebSearchClient};
 
     use super::*;
 
@@ -519,7 +519,7 @@ mod test_device_login {
     use std::time::{Duration, Instant};
 
     use parking_lot::Mutex;
-    use smartloop::platform::client::DevicePoll;
+    use lantern::platform::client::DevicePoll;
 
     /// The platform's side of a device code sign-in: the code it hands out,
     /// then one scripted answer per poll (pending once the script runs out).

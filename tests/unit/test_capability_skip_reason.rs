@@ -11,12 +11,12 @@
 
 use std::sync::Arc;
 
-use smartloop::agents::orchestration::model_router::{
+use lantern::agents::orchestration::model_router::{
     CapabilitySkipReason, CapabilitySkipReasonFn, ModelRouter, ModelRouterOptions,
 };
-use smartloop::agents::planner::ModelTier;
-use smartloop::llms::BaseLLM;
-use smartloop::types::ModelCapability;
+use lantern::agents::planner::ModelTier;
+use lantern::llms::BaseLLM;
+use lantern::types::ModelCapability;
 
 use crate::shared::orch_steps::{MetadataLlm, ProgressRecorder};
 
@@ -145,10 +145,10 @@ mod the_reason_is_recorded_where_it_happens {
 
     use parking_lot::RwLock;
 
-    use smartloop::agents::orchestration::model_router::CapabilitySkipReason;
-    use smartloop::api::services::model_service::{CachedLlm, ModelService, GPU_FAULTED};
-    use smartloop::model::model_manager::Model;
-    use smartloop::workspace::workspace::{Workspace, WorkspaceModel};
+    use lantern::agents::orchestration::model_router::CapabilitySkipReason;
+    use lantern::api::services::model_service::{CachedLlm, ModelService, GPU_FAULTED};
+    use lantern::model::model_manager::Model;
+    use lantern::workspace::workspace::{Workspace, WorkspaceModel};
 
     use crate::shared::orch_steps::MetadataLlm;
 
@@ -224,7 +224,7 @@ mod the_reason_is_recorded_where_it_happens {
     fn test_a_resident_model_clears_a_stale_reason() {
         let svc = service(true, Some("/models/m.gguf"), false);
         *svc.capability_skip.lock() = Some(CapabilitySkipReason::new("gemma4-e2b", "memory"));
-        let resident: Arc<dyn smartloop::llms::BaseLLM> = Arc::new(MetadataLlm::named("resident", ""));
+        let resident: Arc<dyn lantern::llms::BaseLLM> = Arc::new(MetadataLlm::named("resident", ""));
         svc.cap_llms.lock().push(("gemma4-e2b".to_string(), CachedLlm::Loaded(resident)));
 
         assert!(svc.load_workspace_llm(&model(), "capability 'reasoning'", None).is_some());
@@ -291,7 +291,7 @@ mod the_shortfall_is_measured_where_it_happens {
     use std::fs::File;
     use std::sync::Arc;
 
-    use smartloop::api::services::model_service::ModelService;
+    use lantern::api::services::model_service::ModelService;
 
     const GIB: f64 = 1024.0 * 1024.0 * 1024.0;
 

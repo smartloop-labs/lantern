@@ -18,9 +18,9 @@ use std::sync::Arc;
 
 use serde_json::{json, Map, Value};
 
-use smartloop::agents::mcp::explorer::{Explorer, ProgressCallback};
-use smartloop::agents::mcp::mcp_agent::ResolvedCall;
-use smartloop::workspace::workspace::MCPServer;
+use lantern::agents::mcp::explorer::{Explorer, ProgressCallback};
+use lantern::agents::mcp::mcp_agent::ResolvedCall;
+use lantern::workspace::workspace::MCPServer;
 
 use crate::shared::explorer_fixtures::{
     bare_explorer, messages, planned, recording_sink, stubbed_caller, text_result, FakeWebSearch,

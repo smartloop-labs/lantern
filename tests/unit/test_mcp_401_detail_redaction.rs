@@ -10,7 +10,7 @@
 
 use serde_json::json;
 
-use smartloop::mcp::client::{HttpResponse, MCPClient, MCPClientError};
+use lantern::mcp::client::{HttpResponse, MCPClient, MCPClientError};
 
 use crate::shared::mcp::FakeHttp;
 

@@ -8,7 +8,7 @@
 //! list, so /v1/models 500'd instead of dropping one entry.
 
 use serde_json::json;
-use smartloop::api::routers::models::{AccessLevel, ModelEntry};
+use lantern::api::routers::models::{AccessLevel, ModelEntry};
 
 /// `ModelEntry(name=..., model_id=..., access_level=level)` — built through
 /// validation, which is where the unknown-tier tolerance lives.
@@ -59,8 +59,8 @@ fn test_free_login_is_a_known_tier() {
 
 mod test_model_kind {
     use serde_json::json;
-    use smartloop::api::routers::models::ModelEntry;
-    use smartloop::types::ModelKind;
+    use lantern::api::routers::models::ModelEntry;
+    use lantern::types::ModelKind;
 
     fn kind(row: serde_json::Value) -> ModelEntry {
         serde_json::from_value(row).expect("a catalog row must validate")
@@ -102,7 +102,7 @@ mod test_model_kind {
 
     #[test]
     fn test_workspace_and_project_entries_carry_the_remote_fields() {
-        use smartloop::api::routers::models::{ProjectModelEntry, WorkspaceModelEntry};
+        use lantern::api::routers::models::{ProjectModelEntry, WorkspaceModelEntry};
 
         let workspace = WorkspaceModelEntry {
             model_name: "kimi-k2".into(),

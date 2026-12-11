@@ -14,8 +14,8 @@
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
-use smartloop::api::model::mcp::{MCPDefinitionRequest, MCPRegisterRequest, MCPRegisterResponse};
-use smartloop::api::routers::mcp_servers::{register_mcp_from_definition_with, HTTPException};
+use lantern::api::model::mcp::{MCPDefinitionRequest, MCPRegisterRequest, MCPRegisterResponse};
+use lantern::api::routers::mcp_servers::{register_mcp_from_definition_with, HTTPException};
 
 const LOCAL: &str = r#"
 [[mcp]]

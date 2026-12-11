@@ -8,8 +8,8 @@
 //! for `slp agent status`, and for a supervisor adopting what an earlier one
 //! left.
 
-use smartloop::supervisor::parent_watch::process_started_at;
-use smartloop::supervisor::registry::{
+use lantern::supervisor::parent_watch::process_started_at;
+use lantern::supervisor::registry::{
     process_alive, read_project_agent, AgentRecord, AgentRegistry, AGENT_PID_FILE, AGENT_PORT_FILE,
 };
 

@@ -3,7 +3,7 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use smartloop::db::workspace_indexer::WorkspaceIndexer;
+use lantern::db::workspace_indexer::WorkspaceIndexer;
 
 use crate::shared::db::{capture_logs, RecordingStore};
 

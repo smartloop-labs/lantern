@@ -24,9 +24,9 @@ use std::collections::BTreeMap;
 
 use serial_test::serial;
 
-use smartloop::config::app_settings::AppSettings;
-use smartloop::workspace::context::{delegate_projects, pin_project};
-use smartloop::workspace::workspace::{Project, Workspace, WorkspaceModel};
+use lantern::config::app_settings::AppSettings;
+use lantern::workspace::context::{delegate_projects, pin_project};
+use lantern::workspace::workspace::{Project, Workspace, WorkspaceModel};
 
 use crate::shared::workspace_support::ProcessScopeReset;
 

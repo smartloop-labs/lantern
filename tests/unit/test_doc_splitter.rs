@@ -1,7 +1,7 @@
 //! Port of `tests/unit/test_doc_splitter.py`.
 
 use serde_json::json;
-use smartloop::utils::doc_splitter::{is_markdown_table, json_to_table};
+use lantern::utils::doc_splitter::{is_markdown_table, json_to_table};
 
 mod test_json_to_table {
     use super::*;

@@ -6,7 +6,7 @@ use std::sync::{Arc, Barrier};
 use std::time::{Duration, Instant};
 
 use serial_test::serial;
-use smartloop::model::downloader::cancellation::{self, CancelToken, DownloadCancelled, DownloadInProgress};
+use lantern::model::downloader::cancellation::{self, CancelToken, DownloadCancelled, DownloadInProgress};
 
 /// The `_clean_registry` autouse fixture.
 struct CleanRegistry;

@@ -22,8 +22,8 @@ use std::time::Duration;
 use parking_lot::Mutex;
 use serde_json::json;
 
-use smartloop::llms::base_llm::{BaseLLM, CallOptions};
-use smartloop::llms::llama_cpp::{
+use lantern::llms::base_llm::{BaseLLM, CallOptions};
+use lantern::llms::llama_cpp::{
     ChatCompletionOutput, ChatCompletionRequest, LlamaCpp, LlamaModel, LlamaState, LlamaToken,
 };
 

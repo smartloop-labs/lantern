@@ -17,8 +17,8 @@ use std::time::Duration;
 
 use serial_test::serial;
 
-use smartloop::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
-use smartloop::llms::base_llm::CancelEvent;
+use lantern::api::model::chat::{ChatCompletionRequest, ChatMessage, Role};
+use lantern::llms::base_llm::CancelEvent;
 
 use crate::shared::api_chat::{chunk, ChunkIter, EnvGuard, Event, FakeChatService};
 use crate::test_stream_opening_buffer::run;

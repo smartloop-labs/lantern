@@ -7,7 +7,7 @@
 //! Hawkins").  The boost reduces a document's distance by the number of
 //! distinct query keywords it contains so the more complete match ranks first.
 
-use smartloop::db::store::{
+use lantern::db::store::{
     apply_coverage_boost, discriminative_terms, keyword_coverage_boost, MAX_TERM_BOOST, PER_TERM_BOOST,
 };
 

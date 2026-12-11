@@ -28,9 +28,9 @@ use std::sync::Arc;
 use futures::StreamExt;
 use parking_lot::Mutex;
 use serial_test::serial;
-use smartloop::api::routers::init::{setup_project_services, ProjectServicesHost, SseStream};
-use smartloop::workspace::context::{delegate_projects, pin_project};
-use smartloop::workspace::workspace::Project;
+use lantern::api::routers::init::{setup_project_services, ProjectServicesHost, SseStream};
+use lantern::workspace::context::{delegate_projects, pin_project};
+use lantern::workspace::workspace::Project;
 
 /// The `_clear_process_scope` autouse fixture: the pin and the delegation flag
 /// are process-global; never leak one.

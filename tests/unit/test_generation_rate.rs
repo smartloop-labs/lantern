@@ -13,9 +13,9 @@
 
 use serial_test::serial;
 
-use smartloop::constants::OPENING_TOKENS;
-use smartloop::llms::llama_cpp::LlamaCpp;
-use smartloop::llms::llm_factory::LlmFactory;
+use lantern::constants::OPENING_TOKENS;
+use lantern::llms::llama_cpp::LlamaCpp;
+use lantern::llms::llm_factory::LlmFactory;
 
 /// `time.time()`.
 fn now() -> f64 {

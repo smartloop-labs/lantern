@@ -20,9 +20,9 @@ use futures::FutureExt as _;
 use parking_lot::Mutex;
 use serde_json::json;
 use serial_test::serial;
-use smartloop::auth::credential_store;
-use smartloop::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult};
-use smartloop::platform::token_agent::{
+use lantern::auth::credential_store;
+use lantern::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult};
+use lantern::platform::token_agent::{
     self, jwt_exp, needs_refresh, refresh_access_token_now, TokenRefreshLoopHooks, REFRESH_INTERVAL_SECONDS,
 };
 

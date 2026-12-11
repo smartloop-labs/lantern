@@ -10,8 +10,8 @@ use std::time::Duration;
 
 use parking_lot::Mutex;
 
-use smartloop::agents::dag_executor::DAGExecutor;
-use smartloop::agents::nodes::{LLMDecisionNode, NodeHandler, NodeResult, SearchNode, TransformNode, DAG};
+use lantern::agents::dag_executor::DAGExecutor;
+use lantern::agents::nodes::{LLMDecisionNode, NodeHandler, NodeResult, SearchNode, TransformNode, DAG};
 
 /// `(handler_factory, peak_getter)` tracking max simultaneous calls.
 fn concurrency_probe() -> (impl Fn() -> NodeHandler, impl Fn() -> usize) {

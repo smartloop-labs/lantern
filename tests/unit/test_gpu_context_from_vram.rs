@@ -6,8 +6,8 @@
 //! and every request that read a file failed with "Requested tokens (12337)
 //! exceed context window of 8192".
 
-use smartloop::api::services::model_service::widened_ctx_cap;
-use smartloop::llms::llm_factory::LlmFactory;
+use lantern::api::services::model_service::widened_ctx_cap;
+use lantern::llms::llm_factory::LlmFactory;
 
 #[test]
 fn test_a_27b_model_on_a_40gb_gpu_gets_a_wide_context() {

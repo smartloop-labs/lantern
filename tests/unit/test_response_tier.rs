@@ -2,8 +2,8 @@
 //! work and for anything that gathered context (the router steps up to the
 //! largest model that fits), the default model for a bare chat.
 
-use smartloop::api::routers::chat::response_tier;
-use smartloop::types::ANSWER_TIER;
+use lantern::api::routers::chat::response_tier;
+use lantern::types::ANSWER_TIER;
 
 fn context(text: &str) -> Option<String> {
     Some(text.to_string())

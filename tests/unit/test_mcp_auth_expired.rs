@@ -13,7 +13,7 @@
 //! Python patched `MCPClient._ensure_session` to raise the connection error;
 //! here the session handshake itself meets a server answering that status.
 
-use smartloop::mcp::client::{HttpResponse, MCPClient, MCPToolCallResult};
+use lantern::mcp::client::{HttpResponse, MCPClient, MCPToolCallResult};
 
 use crate::shared::mcp::FakeHttp;
 

@@ -14,12 +14,12 @@ use std::thread::ThreadId;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 
-use smartloop::api::model::mcp::MCPRegisterRequest;
-use smartloop::api::routers::mcp_servers::HTTPException;
-use smartloop::api::routers::mcp_servers::register_mcp_server;
-use smartloop::api::services::model_service::{ModelServiceError, ModelServiceHooks};
-use smartloop::api::services::ModelService;
-use smartloop::mcp::client::MCPDiscoveryError;
+use lantern::api::model::mcp::MCPRegisterRequest;
+use lantern::api::routers::mcp_servers::HTTPException;
+use lantern::api::routers::mcp_servers::register_mcp_server;
+use lantern::api::services::model_service::{ModelServiceError, ModelServiceHooks};
+use lantern::api::services::ModelService;
+use lantern::mcp::client::MCPDiscoveryError;
 
 fn result() -> Value {
     json!({

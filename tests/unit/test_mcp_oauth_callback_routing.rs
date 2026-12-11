@@ -16,9 +16,9 @@
 // hooks, shared with the other OAuth tests that also use the state "st").
 use serial_test::serial;
 
-use smartloop::api::routers::mcp_servers as module;
-use smartloop::supervisor::routing::{RequestScope, project_to_proxy};
-use smartloop::workspace::context::{delegate_projects, own_project, pin_project};
+use lantern::api::routers::mcp_servers as module;
+use lantern::supervisor::routing::{RequestScope, project_to_proxy};
+use lantern::workspace::context::{delegate_projects, own_project, pin_project};
 
 use crate::shared::workspace_support::{EnvGuard, ProcessScopeReset};
 
@@ -150,11 +150,11 @@ mod the_callback_refuses_rather_than_spend_the_code {
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     use serde_json::{Map, Value, json};
-    use smartloop::api::routers::mcp_servers::{
+    use lantern::api::routers::mcp_servers::{
         McpRouteHooks, OAuthCallbackQuery, OAuthCallbackResponse,
     };
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::mcp::oauth::MCPOAuthError;
+    use lantern::api::services::model_service::ModelService;
+    use lantern::mcp::oauth::MCPOAuthError;
 
     /// Removes the exchange hook again when the test ends.
     struct HooksReset;

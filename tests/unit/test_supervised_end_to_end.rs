@@ -18,9 +18,9 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use serde_json::{json, Value};
-use smartloop::supervisor::parent_watch::{parent_environment, process_started_at};
-use smartloop::supervisor::pool::{PoolOptions, ProjectAgentPool};
-use smartloop::supervisor::registry::{process_alive, read_project_agent, AgentRegistry};
+use lantern::supervisor::parent_watch::{parent_environment, process_started_at};
+use lantern::supervisor::pool::{PoolOptions, ProjectAgentPool};
+use lantern::supervisor::registry::{process_alive, read_project_agent, AgentRegistry};
 
 use crate::shared::{supervisor_http_get, supervisor_http_status};
 
@@ -147,7 +147,7 @@ fn kill9(pid: i64) {
         libc::kill(pid as libc::pid_t, libc::SIGKILL);
     }
     #[cfg(not(unix))]
-    smartloop::supervisor::pool::terminate_pid(pid, 0.0);
+    lantern::supervisor::pool::terminate_pid(pid, 0.0);
 }
 
 mod test_real_project_agents {
@@ -281,7 +281,7 @@ mod test_the_client_contract_is_unchanged {
     use axum::extract::Path;
     use axum::routing::get;
     use axum::{Json, Router};
-    use smartloop::supervisor::routing::{AgentPool, ProjectRoutingMiddleware};
+    use lantern::supervisor::routing::{AgentPool, ProjectRoutingMiddleware};
 
     /// A supervisor app on a real port, routing to the real children.
     async fn supervisor(pool: &E2ePool) -> (String, tokio::task::JoinHandle<()>) {
@@ -364,7 +364,7 @@ mod test_the_client_contract_is_unchanged {
 /// inherited from the OS.
 mod test_orphaned_agents {
     use super::*;
-    use smartloop::supervisor::parent_watch::{PARENT_PID_ENV, PARENT_STARTED_AT_ENV};
+    use lantern::supervisor::parent_watch::{PARENT_PID_ENV, PARENT_STARTED_AT_ENV};
 
     fn spawn_agent(home: &Home, parent_pid: i64, parent_started_at: Option<f64>) -> std::process::Child {
         let mut env = home.child_env();

@@ -13,8 +13,8 @@ use std::sync::Arc;
 
 use serial_test::serial;
 
-use smartloop::api::services::model_service::{ModelServiceHooks, n_ctx_desc};
-use smartloop::workspace::{Workspace, WorkspaceModel};
+use lantern::api::services::model_service::{ModelServiceHooks, n_ctx_desc};
+use lantern::workspace::{Workspace, WorkspaceModel};
 
 use crate::shared::model_service_a::{attach_workspace, bare_service, capture_logs};
 

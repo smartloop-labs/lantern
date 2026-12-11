@@ -13,14 +13,14 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{Map, Value, json};
 
-use smartloop::llms::llama_cpp::{
+use lantern::llms::llama_cpp::{
     ChatCompletionOutput, ChatCompletionRequest, ChatHandler, ChatHandlerRequest, LlamaCpp, LlamaModel, LlamaState,
     LlamaToken, THINKING_MIN_BUDGET,
 };
-use smartloop::llms::llm_factory::LlmFactory;
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::types::ModelCapability;
-use smartloop::workspace::workspace::WorkspaceModel;
+use lantern::llms::llm_factory::LlmFactory;
+use lantern::model::spec::MODEL_SPECS;
+use lantern::types::ModelCapability;
+use lantern::workspace::workspace::WorkspaceModel;
 
 /// Just enough of `Llama` for handler resolution.
 struct FakeLlama {
@@ -51,7 +51,7 @@ impl LlamaModel for FakeLlama {
     }
 
     fn create_chat_completion(&self, request: ChatCompletionRequest) -> anyhow::Result<ChatCompletionOutput<'_>> {
-        let handler = smartloop::llms::llama::resolve_chat_handler(self)?;
+        let handler = lantern::llms::llama::resolve_chat_handler(self)?;
         handler(ChatHandlerRequest { llama: Some(self), request, template_kwargs: Map::new() })
     }
 }

@@ -9,7 +9,7 @@
 //!   Without the slug, a 93-tool server like monday.com goes to the small model
 //!   and comes back as unparseable JSON — two inference calls spent to produce
 //!   nothing, and the curated description overwritten if it had succeeded.
-//! * [`smartloop::mcp::definitions::definition_for`] checks the slug before it
+//! * [`lantern::mcp::definitions::definition_for`] checks the slug before it
 //!   falls back to matching substrings against the server's name and URL,
 //!   which is how a deleted connection's dropped-in file is found and removed.
 //!
@@ -29,13 +29,13 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::api::model::mcp::{MCPOAuthCallbackRequest, MCPRegisterRequest};
-use smartloop::api::routers::mcp_catalog::{MCPCatalogEntry, RemoteConfig};
-use smartloop::api::routers::mcp_servers::{
+use lantern::api::model::mcp::{MCPOAuthCallbackRequest, MCPRegisterRequest};
+use lantern::api::routers::mcp_catalog::{MCPCatalogEntry, RemoteConfig};
+use lantern::api::routers::mcp_servers::{
     complete_mcp_oauth, set_hooks, McpRouteHooks, OAuthCallbackQuery, PENDING_OAUTH_SESSIONS,
 };
-use smartloop::mcp::client::{MCPConnectResult, MCPServerInfo};
-use smartloop::workspace::workspace::{MCPServer, MCPServerType, Project, RemoteMCPServerConfig, Workspace};
+use lantern::mcp::client::{MCPConnectResult, MCPServerInfo};
+use lantern::workspace::workspace::{MCPServer, MCPServerType, Project, RemoteMCPServerConfig, Workspace};
 
 use crate::shared::mcp::{
     block_on, register_via_oauth, reset_router_state, run_callback, token_response, tool, ServiceEnv,
@@ -295,10 +295,10 @@ fn test_the_slug_and_tags_come_back_after_a_save_and_reload() {
     // save() writes to the class-level config path, and load() re-resolves the
     // workspace directory against the settings' home — both are pointed at the
     // temp home rather than the real one.
-    smartloop::workspace::context::pin_project(None);
+    lantern::workspace::context::pin_project(None);
     let config_file = format!("{home}/config.json");
     Workspace::set_config_file(Some(config_file.clone()));
-    smartloop::workspace::workspace::set_settings_home_dir(Some(home.clone()));
+    lantern::workspace::workspace::set_settings_home_dir(Some(home.clone()));
     // The workspace reads SLP_HOME before the settings' home, so it has to
     // name the temp home as well.  SAFETY: this test is #[serial].
     let saved_slp_home = std::env::var_os("SLP_HOME");
@@ -312,7 +312,7 @@ fn test_the_slug_and_tags_come_back_after_a_save_and_reload() {
         }
     }
     Workspace::set_config_file(None);
-    smartloop::workspace::workspace::set_settings_home_dir(None);
+    lantern::workspace::workspace::set_settings_home_dir(None);
     saved.expect("the workspace saved");
 
     let reloaded = reloaded.expect("the workspace reloads");

@@ -15,10 +15,10 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use smartloop::api::services::model_service::{CachedLlm, ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::types::ANSWER_TIER;
-use smartloop::workspace::{Workspace, WorkspaceModel};
+use lantern::api::services::model_service::{CachedLlm, ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::types::ANSWER_TIER;
+use lantern::workspace::{Workspace, WorkspaceModel};
 
 use crate::shared::model_service_a::{FakeLLM, attach_workspace, bare_service, same};
 

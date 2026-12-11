@@ -35,7 +35,7 @@ pub mod core_support {
 
     use once_cell::sync::Lazy;
     use parking_lot::{Mutex, MutexGuard};
-    use smartloop::auth::credential_store;
+    use lantern::auth::credential_store;
 
     /// The credential store's location is process-global, so every test that
     /// redirects it runs exclusively of the others.
@@ -109,19 +109,19 @@ pub mod core_support {
 /// let _root = crate::shared::restore_root_logging();
 /// ```
 pub struct RootLoggingGuard {
-    handlers: Vec<smartloop::utils::logging_setup::RootHandler>,
+    handlers: Vec<lantern::utils::logging_setup::RootHandler>,
     level: i32,
 }
 
 /// Take a [`RootLoggingGuard`] for the current test.
 pub fn restore_root_logging() -> RootLoggingGuard {
-    use smartloop::utils::logging_setup::{get_logger, root_handlers};
+    use lantern::utils::logging_setup::{get_logger, root_handlers};
     RootLoggingGuard { handlers: root_handlers(), level: get_logger("").level() }
 }
 
 impl Drop for RootLoggingGuard {
     fn drop(&mut self) {
-        use smartloop::utils::logging_setup::{get_logger, set_root_handlers};
+        use lantern::utils::logging_setup::{get_logger, set_root_handlers};
         set_root_handlers(std::mem::take(&mut self.handlers));
         get_logger("").set_level(self.level);
     }
@@ -268,8 +268,8 @@ pub mod workspace_support {
 
     impl ProcessScopeReset {
         pub fn new() -> Self {
-            smartloop::workspace::context::pin_project(None);
-            smartloop::workspace::context::delegate_projects(false);
+            lantern::workspace::context::pin_project(None);
+            lantern::workspace::context::delegate_projects(false);
             Self
         }
     }
@@ -282,8 +282,8 @@ pub mod workspace_support {
 
     impl Drop for ProcessScopeReset {
         fn drop(&mut self) {
-            smartloop::workspace::context::pin_project(None);
-            smartloop::workspace::context::delegate_projects(false);
+            lantern::workspace::context::pin_project(None);
+            lantern::workspace::context::delegate_projects(false);
         }
     }
 
@@ -300,7 +300,7 @@ pub mod workspace_support {
 
     impl TempHome {
         pub fn new() -> Self {
-            use smartloop::workspace::workspace::{Workspace, set_settings_home_dir};
+            use lantern::workspace::workspace::{Workspace, set_settings_home_dir};
 
             let reset = ProcessScopeReset::new();
             let dir = tempfile::tempdir().expect("temp home");
@@ -334,7 +334,7 @@ pub mod workspace_support {
 
     impl Drop for TempHome {
         fn drop(&mut self) {
-            use smartloop::workspace::workspace::{Workspace, set_settings_home_dir};
+            use lantern::workspace::workspace::{Workspace, set_settings_home_dir};
 
             Workspace::set_config_file(None);
             set_settings_home_dir(None);
@@ -354,7 +354,7 @@ pub mod db {
 
     use parking_lot::Mutex;
     use serde_json::{Map, Value};
-    use smartloop::db::store::{Chunk, ChunkResult, VectorStore};
+    use lantern::db::store::{Chunk, ChunkResult, VectorStore};
 
     /// A `VectorStore` that records every call and stores nothing — the
     /// Python tests' `MagicMock()` store.
@@ -517,7 +517,7 @@ pub mod db {
 /// Fakes for the MCP transport layer.
 ///
 /// [`mcp::FakeHttp`] stands in for `httpx.Client`: installed process-wide with
-/// [`smartloop::mcp::client::HttpTransportOverride`] it is what every
+/// [`lantern::mcp::client::HttpTransportOverride`] it is what every
 /// `MCPClient` / owned `MCPOAuthService` talks to (the Python tests'
 /// `patch("httpx.Client", ...)`), and passed to `MCPOAuthService::with_transport`
 /// it is the injected client (`MCPOAuthService(http_client=fake)`).  Tests that
@@ -532,9 +532,9 @@ pub mod mcp {
     use parking_lot::Mutex;
     use serde_json::{Map, Value, json};
 
-    use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-    use smartloop::mcp::client::{HttpBody, HttpResponse, HttpTransport, MCPToolCallResult};
-    use smartloop::mcp::read_only_calls::transport_only_tool_caller;
+    use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+    use lantern::mcp::client::{HttpBody, HttpResponse, HttpTransport, MCPToolCallResult};
+    use lantern::mcp::read_only_calls::transport_only_tool_caller;
 
     /// One request the fake saw.
     #[derive(Debug, Clone)]
@@ -751,8 +751,8 @@ pub mod mcp {
     }
 
     /// A tool definition with an optional input schema.
-    pub fn tool(name: &str, schema: Option<Value>) -> smartloop::workspace::MCPToolDefinition {
-        smartloop::workspace::MCPToolDefinition {
+    pub fn tool(name: &str, schema: Option<Value>) -> lantern::workspace::MCPToolDefinition {
+        lantern::workspace::MCPToolDefinition {
             name: name.to_string(),
             description: Some(String::new()),
             input_schema: schema.and_then(|s| s.as_object().cloned()),
@@ -768,8 +768,8 @@ pub mod mcp {
         token_endpoint: Option<&str>,
         access_token: Option<&str>,
         refresh_token: Option<&str>,
-    ) -> smartloop::workspace::MCPServer {
-        use smartloop::workspace::workspace::{
+    ) -> lantern::workspace::MCPServer {
+        use lantern::workspace::workspace::{
             MCPOAuthCredentials, MCPServer, MCPServerType, RemoteMCPServerConfig,
         };
         MCPServer {
@@ -807,29 +807,29 @@ pub mod mcp {
     /// Nothing it starts reaches the network: every HTTP request made while it
     /// lives (a background provisioning pass, say) answers 404.
     pub struct ServiceEnv {
-        pub model_service: Arc<smartloop::api::services::model_service::ModelService>,
-        pub workspace: smartloop::workspace::workspace::SharedWorkspace,
+        pub model_service: Arc<lantern::api::services::model_service::ModelService>,
+        pub workspace: lantern::workspace::workspace::SharedWorkspace,
         pub home: tempfile::TempDir,
         /// What every request made while the env lives was answered by.
         pub http: Arc<FakeHttp>,
-        _http: smartloop::mcp::client::HttpTransportOverride,
+        _http: lantern::mcp::client::HttpTransportOverride,
     }
 
     impl ServiceEnv {
         pub fn new(project_id: &str) -> Self {
-            use smartloop::api::services::model_service::ModelService;
-            use smartloop::model::model_manager::Model;
-            use smartloop::workspace::workspace::{Project, Workspace};
+            use lantern::api::services::model_service::ModelService;
+            use lantern::model::model_manager::Model;
+            use lantern::workspace::workspace::{Project, Workspace};
 
             // conftest's autouse `_reset_project_pin`: an unpinned process
             // writes every project's file.
-            smartloop::workspace::context::pin_project(None);
+            lantern::workspace::context::pin_project(None);
             let fake = FakeHttp::always(HttpResponse::new(404, ""));
-            let http = smartloop::mcp::client::HttpTransportOverride::install(fake.clone());
+            let http = lantern::mcp::client::HttpTransportOverride::install(fake.clone());
             let home = tempfile::tempdir().expect("a temp home");
             let root = home.path().to_string_lossy().into_owned();
             Workspace::set_config_file(Some(format!("{root}/config.json")));
-            smartloop::workspace::workspace::set_settings_home_dir(Some(root.clone()));
+            lantern::workspace::workspace::set_settings_home_dir(Some(root.clone()));
 
             let mut workspace = Workspace::new("w1");
             workspace.workspace_dir = format!("{root}/w1");
@@ -847,12 +847,12 @@ pub mod mcp {
             // So the `_ensure_model` / `_initialize_workspace` guards see the
             // injected model as the loaded default and keep it.
             *model_service.model_name.write() =
-                Some(smartloop::api::config::api_settings().default_model);
+                Some(lantern::api::config::api_settings().default_model);
             Self { model_service, workspace, home, http: fake, _http: http }
         }
 
         /// Store `server` on the project.
-        pub fn add_server(&self, server: smartloop::workspace::MCPServer) {
+        pub fn add_server(&self, server: lantern::workspace::MCPServer) {
             self.workspace.write().projects[0].mcp_servers.push(server);
         }
 
@@ -860,8 +860,8 @@ pub mod mcp {
         /// handed (Python: `svc._queue_mcp_provisioning` as a mock), so a
         /// queued pass never runs for real behind the test's back.
         pub fn record_provisioning(&self) -> Arc<Mutex<Vec<(String, String)>>> {
-            use smartloop::tasks::base_task::TaskOptions;
-            use smartloop::tasks::mcp_task::MCPTask;
+            use lantern::tasks::base_task::TaskOptions;
+            use lantern::tasks::mcp_task::MCPTask;
 
             let queued: Arc<Mutex<Vec<(String, String)>>> = Arc::new(Mutex::new(Vec::new()));
             let seen = queued.clone();
@@ -879,22 +879,22 @@ pub mod mcp {
         }
 
         /// The connections stored on the first project.
-        pub fn servers(&self) -> Vec<smartloop::workspace::MCPServer> {
+        pub fn servers(&self) -> Vec<lantern::workspace::MCPServer> {
             self.workspace.read().projects[0].mcp_servers.clone()
         }
     }
 
     impl Drop for ServiceEnv {
         fn drop(&mut self) {
-            smartloop::workspace::workspace::Workspace::set_config_file(None);
-            smartloop::workspace::workspace::set_settings_home_dir(None);
+            lantern::workspace::workspace::Workspace::set_config_file(None);
+            lantern::workspace::workspace::set_settings_home_dir(None);
         }
     }
 
     /// A task logger that drops everything.
     pub struct QuietLogger;
 
-    impl smartloop::utils::log_utils::LoggerLike for QuietLogger {
+    impl lantern::utils::log_utils::LoggerLike for QuietLogger {
         fn info(&self, _msg: &str) {}
         fn warning(&self, _msg: &str) {}
         fn debug(&self, _msg: &str) {}
@@ -915,7 +915,7 @@ pub mod mcp {
 
     /// Reset the router's process-wide OAuth state and test hooks.
     pub fn reset_router_state() {
-        use smartloop::api::routers::mcp_servers::{
+        use lantern::api::routers::mcp_servers::{
             set_hooks, McpRouteHooks, COMPLETED_OAUTH_RESPONSES, PENDING_OAUTH_SESSIONS,
         };
         PENDING_OAUTH_SESSIONS.lock().clear();
@@ -926,8 +926,8 @@ pub mod mcp {
     /// What the register endpoint's OAuth branch produced.
     pub struct OAuthRegistration {
         pub response: Result<
-            smartloop::api::model::mcp::MCPRegisterResponse,
-            smartloop::api::routers::mcp_catalog::HTTPException,
+            lantern::api::model::mcp::MCPRegisterResponse,
+            lantern::api::routers::mcp_catalog::HTTPException,
         >,
         /// The authorization request's query (`build_authorization_url`'s
         /// keyword arguments, as they reached the URL).
@@ -947,14 +947,14 @@ pub mod mcp {
     pub fn register_via_oauth(
         prm: Option<Value>,
         as_metadata: Value,
-        request: smartloop::api::model::mcp::MCPRegisterRequest,
-        curated: Option<&smartloop::api::routers::mcp_catalog::MCPCatalogEntry>,
+        request: lantern::api::model::mcp::MCPRegisterRequest,
+        curated: Option<&lantern::api::routers::mcp_catalog::MCPCatalogEntry>,
     ) -> OAuthRegistration {
-        use smartloop::api::routers::mcp_servers::{
+        use lantern::api::routers::mcp_servers::{
             register_remote_mcp_server, set_hooks, McpRouteHooks, PENDING_OAUTH_SESSIONS,
         };
-        use smartloop::api::services::model_service::ModelService;
-        use smartloop::mcp::client::HttpTransportOverride;
+        use lantern::api::services::model_service::ModelService;
+        use lantern::mcp::client::HttpTransportOverride;
 
         reset_router_state();
         let registration_endpoint = as_metadata
@@ -1011,15 +1011,15 @@ pub mod mcp {
     /// every exchange that was attempted.
     pub fn run_callback(
         session: Option<Value>,
-        query: smartloop::api::routers::mcp_servers::OAuthCallbackQuery,
-        connect_result: smartloop::mcp::client::MCPConnectResult,
-        token: smartloop::mcp::oauth::TokenResponse,
-        model_service: Arc<smartloop::api::services::model_service::ModelService>,
+        query: lantern::api::routers::mcp_servers::OAuthCallbackQuery,
+        connect_result: lantern::mcp::client::MCPConnectResult,
+        token: lantern::mcp::oauth::TokenResponse,
+        model_service: Arc<lantern::api::services::model_service::ModelService>,
     ) -> (
-        smartloop::api::routers::mcp_servers::OAuthCallbackResponse,
-        Vec<smartloop::api::routers::mcp_servers::TokenExchangeParams>,
+        lantern::api::routers::mcp_servers::OAuthCallbackResponse,
+        Vec<lantern::api::routers::mcp_servers::TokenExchangeParams>,
     ) {
-        use smartloop::api::routers::mcp_servers::{
+        use lantern::api::routers::mcp_servers::{
             mcp_oauth_callback, set_hooks, McpRouteHooks, PENDING_OAUTH_SESSIONS,
         };
 
@@ -1046,8 +1046,8 @@ pub mod mcp {
     }
 
     /// A token response (`MagicMock(access_token="at", ...)`).
-    pub fn token_response(refresh_token: Option<&str>, expires_in: Option<i64>, scope: Option<&str>) -> smartloop::mcp::oauth::TokenResponse {
-        smartloop::mcp::oauth::TokenResponse {
+    pub fn token_response(refresh_token: Option<&str>, expires_in: Option<i64>, scope: Option<&str>) -> lantern::mcp::oauth::TokenResponse {
+        lantern::mcp::oauth::TokenResponse {
             access_token: "at".to_string(),
             token_type: "Bearer".to_string(),
             expires_in,
@@ -1064,7 +1064,7 @@ pub mod mcp {
     /// every call is recorded, in order, in the returned log.
     pub fn stub_transport(
         caller: &MCPToolCaller,
-        answer: impl Fn(&smartloop::workspace::MCPServer, &str, &Map<String, Value>) -> MCPToolCallResult
+        answer: impl Fn(&lantern::workspace::MCPServer, &str, &Map<String, Value>) -> MCPToolCallResult
             + Send
             + Sync
             + 'static,
@@ -1083,7 +1083,7 @@ pub mod mcp {
     /// (`side_effect=[...]` / `return_value=...`).
     pub fn in_order(
         results: Vec<MCPToolCallResult>,
-    ) -> impl Fn(&smartloop::workspace::MCPServer, &str, &Map<String, Value>) -> MCPToolCallResult + Send + Sync + 'static
+    ) -> impl Fn(&lantern::workspace::MCPServer, &str, &Map<String, Value>) -> MCPToolCallResult + Send + Sync + 'static
     {
         let queue = Mutex::new(std::collections::VecDeque::from(results));
         move |_, _, _| {
@@ -1095,14 +1095,14 @@ pub mod mcp {
     /// A token endpoint, installed process-wide, that answers every refresh
     /// with `access_token` (or with `status` when that is not 200), counting
     /// what it was sent.
-    pub fn token_endpoint(status: u16, access_token: &str) -> (Arc<FakeHttp>, smartloop::mcp::client::HttpTransportOverride) {
+    pub fn token_endpoint(status: u16, access_token: &str) -> (Arc<FakeHttp>, lantern::mcp::client::HttpTransportOverride) {
         let body = json!({"access_token": access_token, "token_type": "Bearer", "expires_in": 3600});
         let fake = if status == 200 {
             FakeHttp::always(ok_json(body))
         } else {
             FakeHttp::always(HttpResponse::new(status, "upstream unavailable"))
         };
-        let guard = smartloop::mcp::client::HttpTransportOverride::install(fake.clone());
+        let guard = lantern::mcp::client::HttpTransportOverride::install(fake.clone());
         (fake, guard)
     }
 
@@ -1110,21 +1110,21 @@ pub mod mcp {
     /// `ex.mcp_agent.resolve.side_effect = ...`); counts its calls.
     pub struct FakeResolver {
         pub answer: Box<
-            dyn Fn(&smartloop::workspace::MCPServer) -> Option<smartloop::agents::mcp::mcp_agent::ResolvedCall>
+            dyn Fn(&lantern::workspace::MCPServer) -> Option<lantern::agents::mcp::mcp_agent::ResolvedCall>
                 + Send
                 + Sync,
         >,
         pub calls: Mutex<usize>,
     }
 
-    impl smartloop::agents::mcp::explorer::ToolResolver for FakeResolver {
+    impl lantern::agents::mcp::explorer::ToolResolver for FakeResolver {
         fn resolve(
             &self,
             _directive: &str,
-            mcp_servers: &[smartloop::workspace::MCPServer],
+            mcp_servers: &[lantern::workspace::MCPServer],
             _context: Option<&str>,
-            _llm: Option<&dyn smartloop::llms::BaseLLM>,
-        ) -> Option<smartloop::agents::mcp::mcp_agent::ResolvedCall> {
+            _llm: Option<&dyn lantern::llms::BaseLLM>,
+        ) -> Option<lantern::agents::mcp::mcp_agent::ResolvedCall> {
             *self.calls.lock() += 1;
             mcp_servers.first().and_then(|s| (self.answer)(s))
         }
@@ -1134,14 +1134,14 @@ pub mod mcp {
     /// False`).
     pub struct NoWebSearch;
 
-    impl smartloop::agents::mcp::explorer::WebSearcher for NoWebSearch {
+    impl lantern::agents::mcp::explorer::WebSearcher for NoWebSearch {
         fn is_enabled(&self) -> bool {
             false
         }
         fn search(
             &self,
             _query: &str,
-            _progress: Option<smartloop::agents::mcp::explorer::ProgressCallback>,
+            _progress: Option<lantern::agents::mcp::explorer::ProgressCallback>,
         ) -> anyhow::Result<String> {
             Ok(String::new())
         }
@@ -1158,14 +1158,14 @@ pub mod mcp {
     pub fn explorer(
         caller: Arc<MCPToolCaller>,
         resolver: Arc<FakeResolver>,
-        follow_up_calls: smartloop::agents::mcp::explorer::FollowUpPlanner,
-    ) -> smartloop::agents::mcp::explorer::Explorer {
-        smartloop::agents::mcp::explorer::Explorer {
+        follow_up_calls: lantern::agents::mcp::explorer::FollowUpPlanner,
+    ) -> lantern::agents::mcp::explorer::Explorer {
+        lantern::agents::mcp::explorer::Explorer {
             llm: None,
             tool_caller: Some(caller),
             arg_extractor: None,
             use_llm_history: false,
-            fetch_agent: Arc::new(smartloop::agents::fetch_agent::FetchAgent::new()),
+            fetch_agent: Arc::new(lantern::agents::fetch_agent::FetchAgent::new()),
             web_search_agent: Arc::new(NoWebSearch),
             mcp_agent: resolver,
             follow_up_calls,
@@ -1208,9 +1208,9 @@ pub mod platform_support {
     use once_cell::sync::Lazy;
     use parking_lot::{Mutex, MutexGuard};
     use serde_json::Value;
-    use smartloop::platform::service::{set_clock, system_now};
-    use smartloop::platform::token_agent;
-    use smartloop::workspace::context::pin_project;
+    use lantern::platform::service::{set_clock, system_now};
+    use lantern::platform::token_agent;
+    use lantern::workspace::context::pin_project;
 
     /// Everything the autouse fixtures touch is process-global, so tests that
     /// hold a [`Conftest`] run one at a time even without `#[serial]`.
@@ -1283,7 +1283,7 @@ pub mod platform_support {
     /// `_reset_mcp_refresh_state`: forget MCP redemption locks and cooldowns
     /// left by another test.
     pub fn reset_mcp_refresh_state() {
-        smartloop::agents::mcp::mcp_tool_caller::reset_refresh_state();
+        lantern::agents::mcp::mcp_tool_caller::reset_refresh_state();
     }
 
     /// `monkeypatch.setattr(time, "time", lambda: original_time() + offset)`;
@@ -1814,7 +1814,7 @@ pub mod agents_core;
 // Fixtures added by the `agents_mcp_explorer` unit.  Other units: add yours in
 // your own delimited block rather than editing this one.
 
-/// Fakes for driving `smartloop::agents::mcp::explorer::Explorer` without a
+/// Fakes for driving `lantern::agents::mcp::explorer::Explorer` without a
 /// model, a network or an MCP transport (Python: `Explorer.__new__(Explorer)`
 /// with the collaborators set by hand, plus `MagicMock`s).
 pub mod explorer_fixtures {
@@ -1825,20 +1825,20 @@ pub mod explorer_fixtures {
     use parking_lot::Mutex;
     use serde_json::{Map, Value};
 
-    use smartloop::agents::fetch_agent::FetchAgent;
-    use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-    use smartloop::agents::mcp::explorer::{
+    use lantern::agents::fetch_agent::FetchAgent;
+    use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+    use lantern::agents::mcp::explorer::{
         ConversationTurn, DocumentGroups, Explorer, ExplorerSearchService, FollowUpPlanner,
         ProgressCallback, ToolResolver, WebSearcher,
     };
-    use smartloop::agents::mcp::mcp_agent::ResolvedCall;
-    use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-    use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-    use smartloop::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
-    use smartloop::llms::BaseLLM;
-    use smartloop::mcp::client::MCPToolCallResult;
-    use smartloop::parsers::DocumentChunk;
-    use smartloop::workspace::workspace::MCPServer;
+    use lantern::agents::mcp::mcp_agent::ResolvedCall;
+    use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+    use lantern::agents::mcp::result_mapper::MCPResultMapper;
+    use lantern::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
+    use lantern::llms::BaseLLM;
+    use lantern::mcp::client::MCPToolCallResult;
+    use lantern::parsers::DocumentChunk;
+    use lantern::workspace::workspace::MCPServer;
 
     /// One `progress(step, status, message)` call.
     pub type ProgressEvent = (String, String, String);
@@ -2076,8 +2076,8 @@ pub mod agents_mcp_args {
     use std::collections::VecDeque;
 
     use parking_lot::Mutex;
-    use smartloop::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationStream};
-    use smartloop::llms::BaseLLM;
+    use lantern::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationStream};
+    use lantern::llms::BaseLLM;
 
     /// `MagicMock` LLM: `get_num_tokens -> num_tokens`, `invoke -> next reply`.
     pub struct ScriptedLLM {
@@ -2136,7 +2136,7 @@ pub mod agents_mcp_args {
         }
         fn stream<'a>(&'a self, prompt: &str, _options: CallOptions) -> GenerationStream<'a> {
             let text = self.invoke(prompt, None, None);
-            Box::new(std::iter::once(smartloop::llms::base_llm::GenerationChunk::text(text)))
+            Box::new(std::iter::once(lantern::llms::base_llm::GenerationChunk::text(text)))
         }
         fn invoke(&self, prompt: &str, _max_tokens: Option<usize>, _thinking: Option<bool>) -> String {
             self.prompts.lock().push(prompt.to_string());
@@ -2173,7 +2173,7 @@ pub mod agents_mcp_agent {
     use std::sync::Arc;
 
     use parking_lot::Mutex;
-    use smartloop::llms::base_llm::{
+    use lantern::llms::base_llm::{
         BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream,
     };
 
@@ -2365,8 +2365,8 @@ pub mod orch_exec {
 
     use parking_lot::Mutex;
 
-    use smartloop::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
-    use smartloop::llms::BaseLLM;
+    use lantern::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
+    use lantern::llms::BaseLLM;
 
     /// Stand-in for the `MagicMock()` LLMs the Python tests pass around: it
     /// answers every prompt with a fixed reply and records what it was asked.
@@ -2442,13 +2442,13 @@ pub mod orch_steps {
 
     use parking_lot::Mutex;
 
-    use smartloop::llms::base_llm::{
+    use lantern::llms::base_llm::{
         CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream,
     };
-    use smartloop::llms::llama::{
+    use lantern::llms::llama::{
         ChatCompletionOutput, ChatCompletionRequest, LlamaModel, LlamaState, LlamaToken,
     };
-    use smartloop::llms::BaseLLM;
+    use lantern::llms::BaseLLM;
 
     /// A llama.cpp model whose only readable surface is its GGUF metadata.
     pub struct MetadataModel {
@@ -2620,7 +2620,7 @@ pub mod orch_steps {
         }
 
         /// The callback to hand to `ModelRouter::begin_request`.
-        pub fn callback(&self) -> smartloop::agents::orchestration::model_router::ProgressCallback {
+        pub fn callback(&self) -> lantern::agents::orchestration::model_router::ProgressCallback {
             let calls = self.calls.clone();
             Arc::new(move |step: &str, status: &str, message: &str| {
                 calls.lock().push((step.to_string(), status.to_string(), message.to_string()));
@@ -2643,7 +2643,7 @@ pub mod orch_steps {
 // ============================================================================
 #[allow(dead_code)]
 pub mod api_core {
-    use smartloop::workspace::context::pin_project;
+    use lantern::workspace::context::pin_project;
 
     /// Unpin the process around a test (`_reset_project_pin`).
     ///
@@ -2692,13 +2692,13 @@ pub mod api_chat {
 
     use parking_lot::{Condvar, Mutex};
 
-    use smartloop::api::routers::chat::{
+    use lantern::api::routers::chat::{
         ChatService, CitationDict, HistoryTurn, ImageAttachment, OrchestrateArgs,
         OrchestrateOutcome, ProgressCallback,
     };
-    use smartloop::llms::base_llm::{CancelEvent, GenerationChunk};
-    use smartloop::model_host::client::{InProcessModelClient, LocalModelService, ModelClient};
-    use smartloop::workspace::types::Skill;
+    use lantern::llms::base_llm::{CancelEvent, GenerationChunk};
+    use lantern::model_host::client::{InProcessModelClient, LocalModelService, ModelClient};
+    use lantern::workspace::types::Skill;
 
     /// Python's `threading.Event`.
     #[derive(Clone, Default)]
@@ -3074,7 +3074,7 @@ pub mod api_chat {
         fn draw_written_images(&self, text: &str) -> String {
             self.drawn.lock().push(text.to_string());
             let dir = tempfile::tempdir().unwrap();
-            let drawn = smartloop::agents::image_tools::drawn(text, dir.path(), 1);
+            let drawn = lantern::agents::image_tools::drawn(text, dir.path(), 1);
             match (drawn.find("![Image]("), drawn.find(".svg)")) {
                 (Some(start), Some(end)) => format!("{}![Image](drawn){}", &drawn[..start], &drawn[end + 5..]),
                 _ => drawn,
@@ -3082,12 +3082,12 @@ pub mod api_chat {
         }
         fn mend_image_addresses(&self, text: &str, made: &[String]) -> String {
             match &*self.image_made.lock() {
-                Some((dir, _)) => smartloop::agents::image_tools::mended(text, made, dir),
+                Some((dir, _)) => lantern::agents::image_tools::mended(text, made, dir),
                 None => text.to_string(),
             }
         }
         fn run_framework_tool(&self, name: &str, arguments: &str, said: Box<dyn Fn(&str) + Send + Sync>) -> String {
-            use smartloop::agents::image_tools;
+            use lantern::agents::image_tools;
             self.framework_tool_calls.lock().push((name.to_string(), arguments.to_string()));
             if image_tools::is_image_tool(name)
                 && let Some((dir, image)) = &*self.image_made.lock()
@@ -3104,7 +3104,7 @@ pub mod api_chat {
             arguments: &str,
             said: Box<dyn Fn(&str) + Send + Sync>,
         ) -> (String, Vec<CitationDict>) {
-            let found = if smartloop::agents::document_tools::is_document_tool(name) {
+            let found = if lantern::agents::document_tools::is_document_tool(name) {
                 self.framework_tool_citations.lock().clone()
             } else {
                 Vec::new()
@@ -3210,8 +3210,8 @@ pub mod api_chat {
 /// Tests using it must be `#[serial]`: the redirection is an environment
 /// variable (`SLP_HOME`), which is process-global.
 pub mod misc_isolation {
-    use smartloop::search::providers;
-    use smartloop::workspace::context::pin_project;
+    use lantern::search::providers;
+    use lantern::workspace::context::pin_project;
 
     /// Environment variables the isolation sets or clears, restored on drop.
     const ISOLATED_VARS: &[&str] = &["SLP_HOME", "SLP_DEVELOPER_TOKEN", "SLP_CONFIG_FILE"];
@@ -3283,13 +3283,13 @@ pub mod model_service_a {
 
     use parking_lot::{Mutex, RwLock};
 
-    use smartloop::agents::orchestration::model_router::ProgressCallback;
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
-    use smartloop::llms::llama::{ChatCompletionOutput, ChatCompletionRequest, LlamaModel, LlamaState, LlamaToken};
-    use smartloop::model::model_manager::Model;
-    use smartloop::model_host::client::{InProcessModelClient, LocalModelService, ModelClient};
-    use smartloop::workspace::Workspace;
+    use lantern::agents::orchestration::model_router::ProgressCallback;
+    use lantern::api::services::model_service::ModelService;
+    use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationStream};
+    use lantern::llms::llama::{ChatCompletionOutput, ChatCompletionRequest, LlamaModel, LlamaState, LlamaToken};
+    use lantern::model::model_manager::Model;
+    use lantern::model_host::client::{InProcessModelClient, LocalModelService, ModelClient};
+    use lantern::workspace::Workspace;
 
     /// A llama.cpp model stand-in that only carries GGUF metadata.
     pub struct FakeLlamaModel {
@@ -3539,13 +3539,13 @@ pub mod model_service_b {
 
     use parking_lot::{Mutex, MutexGuard, RwLock};
 
-    use smartloop::api::config::api_settings;
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::db::store::{Chunk, ChunkResult, VectorStore};
-    use smartloop::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
-    use smartloop::llms::llama::{ChatCompletionOutput, ChatCompletionRequest, LlamaModel, LlamaState, LlamaToken};
-    use smartloop::model::model_manager::Model;
-    use smartloop::workspace::workspace::{Project, Workspace, WorkspaceModel};
+    use lantern::api::config::api_settings;
+    use lantern::api::services::model_service::ModelService;
+    use lantern::db::store::{Chunk, ChunkResult, VectorStore};
+    use lantern::llms::base_llm::{BaseLLM, CallOptions, CancelEvent, ChatMessage, GenerationChunk, GenerationStream};
+    use lantern::llms::llama::{ChatCompletionOutput, ChatCompletionRequest, LlamaModel, LlamaState, LlamaToken};
+    use lantern::model::model_manager::Model;
+    use lantern::workspace::workspace::{Project, Workspace, WorkspaceModel};
 
     /// Serializes tests that touch process-global state (the project pin,
     /// delegation flag, the workspace config-file override, `HOME`).

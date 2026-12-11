@@ -9,11 +9,11 @@
 use std::sync::Arc;
 
 use parking_lot::RwLock;
-use smartloop::tasks::base_task::{TaskLogger, TaskOptions};
-use smartloop::tasks::indexer_task::IndexerTask;
-use smartloop::utils::log_utils::LoggerLike;
-use smartloop::workspace::types::{Document, DocumentStatus};
-use smartloop::workspace::workspace::{Project, Workspace};
+use lantern::tasks::base_task::{TaskLogger, TaskOptions};
+use lantern::tasks::indexer_task::IndexerTask;
+use lantern::utils::log_utils::LoggerLike;
+use lantern::workspace::types::{Document, DocumentStatus};
+use lantern::workspace::workspace::{Project, Workspace};
 
 struct NullLogger;
 

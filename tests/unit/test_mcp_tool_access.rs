@@ -4,8 +4,8 @@
 //! cover tools without annotations.  Names below are real tools from the
 //! Linear, Notion, Trello and Clera servers.
 
-use smartloop::agents::mcp::explorer::ToolAccess;
-use smartloop::workspace::{MCPServer, MCPToolAnnotations, MCPToolDefinition};
+use lantern::agents::mcp::explorer::ToolAccess;
+use lantern::workspace::{MCPServer, MCPToolAnnotations, MCPToolDefinition};
 
 fn annotated(name: &str, read_only: Option<bool>, destructive: Option<bool>) -> MCPToolDefinition {
     MCPToolDefinition {

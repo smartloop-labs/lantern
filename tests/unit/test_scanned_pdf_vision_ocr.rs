@@ -19,10 +19,10 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 use serial_test::serial;
-use smartloop::parsers::document_parser::{
+use lantern::parsers::document_parser::{
     set_vision_available_override, set_vision_client_override, VisionClient, VisionClientPair, VisionRequest,
 };
-use smartloop::parsers::parser_factory::ParserFactory;
+use lantern::parsers::parser_factory::ParserFactory;
 
 // --- fakes for the in-process vision client ----------------------------------
 

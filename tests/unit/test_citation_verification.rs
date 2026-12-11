@@ -38,11 +38,11 @@ use ndarray::{Array1, Array2};
 use parking_lot::Mutex;
 use serde_json::{Map, Value};
 use serial_test::serial;
-use smartloop::api::routers::chat::{
+use lantern::api::routers::chat::{
     citation_sources, citation_used, figures, phrases, semantic_distances, verified_citations, windows,
     CITATION_CUTOFF_MARGIN, CITATION_MAX_DISTANCE, MAX_WINDOWS, WINDOW_CHARS,
 };
-use smartloop::db::embeddings::{self, blob_to_value, embedding_to_blob};
+use lantern::db::embeddings::{self, blob_to_value, embedding_to_blob};
 
 type Cit = Map<String, Value>;
 

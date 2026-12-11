@@ -16,7 +16,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use smartloop::db::llama_embeddings::{
+use lantern::db::llama_embeddings::{
     cdn_gguf_path, hf_cached_gguf_path, load_embedder_with, EmbedBackend, LlamaLoadParams,
 };
 use wiremock::matchers::{method, path};
@@ -197,7 +197,7 @@ impl FakeLlama {
         &self,
         cache_dir: &Path,
         base_url: &str,
-    ) -> Option<smartloop::db::llama_embeddings::LlamaEmbedder> {
+    ) -> Option<lantern::db::llama_embeddings::LlamaEmbedder> {
         let calls = self.calls.clone();
         load_embedder_with(
             Some(cache_dir.to_str().unwrap()),

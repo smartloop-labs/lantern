@@ -14,11 +14,11 @@ use std::sync::atomic::Ordering;
 
 use md5::{Digest, Md5};
 use parking_lot::Mutex;
-use smartloop::model::downloader::artifact_downloader::{
+use lantern::model::downloader::artifact_downloader::{
     self as ad, DownloadError, HttpError, MAX_DOWNLOAD_ATTEMPTS, SLPArtifactDownloader, TransportErrorKind,
     aggregate_error, is_retryable_error, is_transient_error,
 };
-use smartloop::model::downloader::cancellation::{CancelToken, DownloadCancelled};
+use lantern::model::downloader::cancellation::{CancelToken, DownloadCancelled};
 
 use crate::shared::model_fakes::{FakeResp, ScriptedHttp, connect_error, downloader, read_error};
 
@@ -360,7 +360,7 @@ mod test_the_head_probe {
 /// A shutdown interrupts every running download, which keeps its bytes.
 mod test_interrupt {
     use serial_test::serial;
-    use smartloop::model::downloader::cancellation;
+    use lantern::model::downloader::cancellation;
 
     /// Serial with the registry tests, which reset the shared registry.
     #[test]

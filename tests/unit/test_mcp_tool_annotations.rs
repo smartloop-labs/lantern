@@ -10,8 +10,8 @@ use std::sync::Arc;
 
 use serde_json::{json, Value};
 
-use smartloop::mcp::client::{HttpBody, HttpResponse, MCPClient};
-use smartloop::workspace::{MCPToolAnnotations, MCPToolDefinition};
+use lantern::mcp::client::{HttpBody, HttpResponse, MCPClient};
+use lantern::workspace::{MCPToolAnnotations, MCPToolDefinition};
 
 use crate::shared::mcp::{ok_json, FakeHttp};
 

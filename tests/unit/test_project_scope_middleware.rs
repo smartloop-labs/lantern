@@ -15,9 +15,9 @@ use http_body_util::BodyExt;
 use serde_json::{json, Value};
 use tower::ServiceExt;
 
-use smartloop::api::middleware::{project_from_scope, ProjectScopeMiddleware, COLLECTION_ACTIONS};
-use smartloop::supervisor::routing::{project_to_proxy, RequestScope};
-use smartloop::workspace::context::active_project_id;
+use lantern::api::middleware::{project_from_scope, ProjectScopeMiddleware, COLLECTION_ACTIONS};
+use lantern::supervisor::routing::{project_to_proxy, RequestScope};
+use lantern::workspace::context::active_project_id;
 
 fn scope(path: &str, query: &str) -> RequestScope {
     RequestScope {

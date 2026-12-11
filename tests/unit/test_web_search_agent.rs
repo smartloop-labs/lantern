@@ -6,8 +6,8 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::json;
 
-use smartloop::agents::fetch_agent::UrlFetcher;
-use smartloop::agents::web_search_agent::{normalize_search_query, WebSearchAgent};
+use lantern::agents::fetch_agent::UrlFetcher;
+use lantern::agents::web_search_agent::{normalize_search_query, WebSearchAgent};
 
 use crate::shared::agents_core::FakeLlm;
 
@@ -155,11 +155,11 @@ mod enablement {
     use super::*;
 
     use serial_test::serial;
-    use smartloop::config::ModelConfig;
+    use lantern::config::ModelConfig;
 
     use crate::shared::workspace_support::EnvGuard;
-    use smartloop::search::providers::{self, WebSearchCallError, WebSearchClient};
-    use smartloop::workspace::workspace::{Project, Workspace};
+    use lantern::search::providers::{self, WebSearchCallError, WebSearchClient};
+    use lantern::workspace::workspace::{Project, Workspace};
 
     /// The platform as the tests stub it: the status answer, how often it was
     /// asked, and every query searched.

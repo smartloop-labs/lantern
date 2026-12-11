@@ -49,18 +49,18 @@ jobs:
           VERSION="${{ steps.next.outputs.version }}"
           # Cargo.toml: only the first `version =` line, i.e. the [package] one.
           sed -i "0,/^version = .*/s//version = \"${VERSION}\"/" Cargo.toml
-          # Cargo.lock: the smartloop package entry (version follows its name).
-          sed -i "/^name = \"smartloop\"$/{n;s/^version = \".*\"/version = \"${VERSION}\"/}" Cargo.lock
+          # Cargo.lock: the lantern package entry (version follows its name).
+          sed -i "/^name = \"lantern\"$/{n;s/^version = \".*\"/version = \"${VERSION}\"/}" Cargo.lock
           sed -i "s/^VERSION=\".*\"/VERSION=\"${VERSION}\"/" install.sh
           sed -i "s/^\(\$Version *= *\)'.*'/\1'${VERSION}'/" install.ps1
           echo "Updated to v${VERSION}"
           awk -F'"' '/^\[package\]/{p=1;next} /^\[/{p=0} p && /^version *=/{print "Cargo.toml: " $2; exit}' Cargo.toml
-          grep -A1 '^name = "smartloop"$' Cargo.lock
+          grep -A1 '^name = "lantern"$' Cargo.lock
           grep '^VERSION=' install.sh
           grep '^\$Version' install.ps1
           # Fail the bump rather than open a PR with a half-updated version.
           grep -q "^version = \"${VERSION}\"" Cargo.toml
-          grep -A1 '^name = "smartloop"$' Cargo.lock | grep -q "^version = \"${VERSION}\"$"
+          grep -A1 '^name = "lantern"$' Cargo.lock | grep -q "^version = \"${VERSION}\"$"
           grep -q "^VERSION=\"${VERSION}\"" install.sh
           grep -q "^\$Version *= *'${VERSION}'" install.ps1
 

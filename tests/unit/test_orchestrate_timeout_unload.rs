@@ -13,7 +13,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use smartloop::api::routers::chat::{unload_when_idle, ChatService};
+use lantern::api::routers::chat::{unload_when_idle, ChatService};
 
 use crate::shared::api_chat::{Event, FakeChatService};
 

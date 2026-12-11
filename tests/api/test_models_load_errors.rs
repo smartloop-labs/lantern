@@ -14,10 +14,10 @@ use std::sync::Arc;
 use serde_json::json;
 use serial_test::serial;
 
-use smartloop::api::services::model_service::ModelServiceHooks;
-use smartloop::api::services::ModelService;
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::platform::{ModelAccessError, PlatformError};
+use lantern::api::services::model_service::ModelServiceHooks;
+use lantern::api::services::ModelService;
+use lantern::llms::base_llm::BaseLLM;
+use lantern::platform::{ModelAccessError, PlatformError};
 
 use crate::common::api_core::{ModelServiceOverride, NullLlm, TestClient};
 

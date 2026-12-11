@@ -11,8 +11,8 @@ use std::sync::Arc;
 
 use serde_json::{Map, Value};
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceError, ModelServiceHooks};
-use smartloop::workspace::{MCPServer, MCPServerStatus, MCPToolDefinition};
+use lantern::api::services::model_service::{ModelService, ModelServiceError, ModelServiceHooks};
+use lantern::workspace::{MCPServer, MCPServerStatus, MCPToolDefinition};
 
 use crate::shared::model_service_b::{project, service_with_workspace};
 

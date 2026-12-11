@@ -11,8 +11,8 @@ use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
-use smartloop::agents::orchestrator::SLPOrchestrator;
-use smartloop::agents::planner::{PlanStep, StepType};
+use lantern::agents::orchestrator::SLPOrchestrator;
+use lantern::agents::planner::{PlanStep, StepType};
 
 use crate::shared::agents_core::{llm_8k, orchestrator_over};
 
@@ -75,7 +75,7 @@ fn author_pinned_steps_stay_pinned() {
 fn legacy_fetch_server_steps_stay_pinned() {
     let orch = orchestrator();
     let mut steps = vec![PlanStep {
-        server_id: Some(smartloop::agents::planner::FETCH_SERVER_ID.to_string()),
+        server_id: Some(lantern::agents::planner::FETCH_SERVER_ID.to_string()),
         ..linear_step(1, "fetch")
     }];
     orch.pipeline().open_skill_tool_steps(&mut steps, LINEAR_SKILL);
@@ -127,9 +127,9 @@ fn non_tool_steps_are_untouched() {
 }
 
 mod step_servers {
-    use smartloop::agents::orchestration::pipeline_builder::step_servers;
-    use smartloop::agents::planner::{PlanStep, StepType};
-    use smartloop::workspace::workspace::MCPServer;
+    use lantern::agents::orchestration::pipeline_builder::step_servers;
+    use lantern::agents::planner::{PlanStep, StepType};
+    use lantern::workspace::workspace::MCPServer;
 
     fn server(id: &str) -> MCPServer {
         MCPServer { id: id.to_string(), name: id.to_string(), ..Default::default() }

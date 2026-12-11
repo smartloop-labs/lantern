@@ -5,7 +5,7 @@
 mod test_get_me {
     use serde_json::json;
     use serial_test::serial;
-    use smartloop::platform::PlatformError;
+    use lantern::platform::PlatformError;
 
     use crate::common::core_support::{get, obj, platform_service};
 
@@ -80,7 +80,7 @@ mod test_get_me {
 mod test_update_me {
     use serde_json::json;
     use serial_test::serial;
-    use smartloop::platform::PlatformError;
+    use lantern::platform::PlatformError;
 
     use crate::common::core_support::{obj, patch, platform_service};
 
@@ -123,8 +123,8 @@ mod test_update_me {
 mod test_delete_me {
     use axum::http::Method;
     use serial_test::serial;
-    use smartloop::auth::credential_store;
-    use smartloop::platform::PlatformError;
+    use lantern::auth::credential_store;
+    use lantern::platform::PlatformError;
 
     use crate::common::core_support::{platform_service, send};
 

@@ -24,17 +24,17 @@ use futures::StreamExt;
 use parking_lot::RwLock;
 use serde_json::{json, Value};
 use serial_test::serial;
-use smartloop::api::routers::downloads;
-use smartloop::api::routers::init::{self as init_router_module, InitRequest};
-use smartloop::api::services::ModelService;
-use smartloop::api::services::model_service::ModelServiceError;
-use smartloop::model::downloader::artifact_downloader::SLPArtifactDownloader;
-use smartloop::model::downloader::artifact_source::ArtifactMap;
-use smartloop::model::downloader::cancellation::{self, DownloadCancelled, Event};
-use smartloop::model::downloader::slp_downloader::{DownloadStubCall, SharedLogger};
-use smartloop::model::model_manager::Model;
-use smartloop::utils::log_utils::LoggerLike;
-use smartloop::workspace::Workspace;
+use lantern::api::routers::downloads;
+use lantern::api::routers::init::{self as init_router_module, InitRequest};
+use lantern::api::services::ModelService;
+use lantern::api::services::model_service::ModelServiceError;
+use lantern::model::downloader::artifact_downloader::SLPArtifactDownloader;
+use lantern::model::downloader::artifact_source::ArtifactMap;
+use lantern::model::downloader::cancellation::{self, DownloadCancelled, Event};
+use lantern::model::downloader::slp_downloader::{DownloadStubCall, SharedLogger};
+use lantern::model::model_manager::Model;
+use lantern::utils::log_utils::LoggerLike;
+use lantern::workspace::Workspace;
 use tower::ServiceExt;
 
 use crate::common::model_support::{NoRealDownloads, no_real_downloads};
@@ -465,7 +465,7 @@ mod test_the_init_stream_answers_a_cancel {
     #[tokio::test(flavor = "multi_thread")]
     #[serial]
     async fn test_a_failed_discard_does_not_become_an_error_frame() {
-        use smartloop::api::services::storage_service::{self, StorageError};
+        use lantern::api::services::storage_service::{self, StorageError};
 
         /// Restores the real `discard_partial_download` even if the test fails.
         struct DiscardPatch;

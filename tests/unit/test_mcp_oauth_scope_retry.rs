@@ -14,10 +14,10 @@ use std::collections::HashMap;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::api::routers::mcp_servers::{
+use lantern::api::routers::mcp_servers::{
     self as router_mod, OAuthCallbackQuery, OAuthCallbackResponse, OAuthSession,
 };
-use smartloop::api::services::ModelService;
+use lantern::api::services::ModelService;
 
 /// A pending session as `/mcp/oauth/start` leaves it, with *overrides* applied.
 fn session(overrides: Value) -> OAuthSession {

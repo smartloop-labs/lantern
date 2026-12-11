@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 
 use serial_test::serial;
 
-use smartloop::workspace::types::{Document, DocumentStatus, relative_document_path};
+use lantern::workspace::types::{Document, DocumentStatus, relative_document_path};
 
 use crate::shared::workspace_support::EnvGuard;
 

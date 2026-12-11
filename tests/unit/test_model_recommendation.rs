@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use serial_test::serial;
 
-use smartloop::api::routers::models::{self as router, mark_recommended, ModelEntry};
+use lantern::api::routers::models::{self as router, mark_recommended, ModelEntry};
 
 /// Parameter sizes (billions) of the fake models.
 fn sizes() -> HashMap<String, f64> {

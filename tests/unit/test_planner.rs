@@ -10,13 +10,13 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 
-use smartloop::agents::planner::{
+use lantern::agents::planner::{
     extract_paths, ClassificationResult, ClassifyOptions, ExecutionPlan, IntentType, MCPToolContext,
     MatchedTool, ModelTier, PlanContext, Planner, StepType, BASH_TOOL, EXPLORE_TOOL, FILE_WRITE_TOOL,
 };
-use smartloop::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationStream};
-use smartloop::llms::BaseLLM;
-use smartloop::types::ANSWER_TIER;
+use lantern::llms::base_llm::{CallOptions, CancelEvent, ChatMessage, GenerationStream};
+use lantern::llms::BaseLLM;
+use lantern::types::ANSWER_TIER;
 
 // ------------------------------------------------------------------ //
 // Fixtures                                                            //
@@ -378,11 +378,11 @@ fn test_detect_signals_coding_intent_from_the_folder_and_the_ask() {
     let here = dir.to_string_lossy().into_owned();
     let coding = |msg: &str| planner.detect_signals(msg, &[], Some(&here), None, false).has_coding_intent;
     // A plain folder: only outright coding phrases count.
-    assert!(!smartloop::agents::planner::is_code_project(&here));
+    assert!(!lantern::agents::planner::is_code_project(&here));
     assert!(!coding("add a greeting and call it from main"));
     assert!(coding("write a function that parses ISO dates"));
     std::fs::write(dir.join("Cargo.toml"), "[package]\nname = \"t\"\n").unwrap();
-    assert!(smartloop::agents::planner::is_code_project(&here));
+    assert!(lantern::agents::planner::is_code_project(&here));
     for msg in [
         "add a greeting and call it from main",
         "why does it panic on startup?",
@@ -873,7 +873,7 @@ fn test_extract_paths_no_match() {
 // ------------------------------------------------------------------ //
 
 mod promote_deferred {
-    use smartloop::agents::planner::{
+    use lantern::agents::planner::{
         promote_deferred_tool, promoted_instruction, ClassificationResult, IntentType, MatchedTool,
         PROMOTED_HISTORY_CHARS,
     };

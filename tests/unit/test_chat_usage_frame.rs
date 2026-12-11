@@ -5,7 +5,7 @@
 use serde_json::Value;
 use serial_test::serial;
 
-use smartloop::llms::base_llm::{GenerationChunk, LlmUsage};
+use lantern::llms::base_llm::{GenerationChunk, LlmUsage};
 
 use crate::shared::api_chat::chunk;
 use crate::test_stream_opening_buffer::{request, run, service_with};

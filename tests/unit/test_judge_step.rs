@@ -13,15 +13,15 @@ use std::sync::Arc;
 
 use serde_json::{json, Value};
 
-use smartloop::agents::mcp::explorer::SearchContext;
-use smartloop::agents::nodes::{LLMDecisionNode, NodeResult};
-use smartloop::agents::orchestration::context as octx;
-use smartloop::agents::orchestration::judge_step::JudgeStep;
-use smartloop::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions};
-use smartloop::agents::orchestration::step::Step;
-use smartloop::agents::orchestration::OrchestratorContext;
-use smartloop::agents::orchestrator::{SLPOrchestrator, SharedCell, SharedOrchestratorContext, SharedSearchContext};
-use smartloop::agents::planner::{PlanStep, StepType};
+use lantern::agents::mcp::explorer::SearchContext;
+use lantern::agents::nodes::{LLMDecisionNode, NodeResult};
+use lantern::agents::orchestration::context as octx;
+use lantern::agents::orchestration::judge_step::JudgeStep;
+use lantern::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions};
+use lantern::agents::orchestration::step::Step;
+use lantern::agents::orchestration::OrchestratorContext;
+use lantern::agents::orchestrator::{SLPOrchestrator, SharedCell, SharedOrchestratorContext, SharedSearchContext};
+use lantern::agents::planner::{PlanStep, StepType};
 
 use crate::shared::agents_core::{capture_logs, class_name, llm_8k, orchestrator_over, FakeLlm};
 
@@ -517,7 +517,7 @@ mod doc_reduce_all_irrelevant {
         let handler = orch.doc_fanout().make_reduce_handler(&ctx, shared, vec!["batch_0".to_string()]);
         let result = handler(HashMap::from([("batch_0".to_string(), batch)])).unwrap();
         result
-            .payload_as::<smartloop::agents::orchestration::step::SharedSearchContext>()
+            .payload_as::<lantern::agents::orchestration::step::SharedSearchContext>()
             .map(|shared| shared.lock().clone())
             .or_else(|| result.payload_as::<SearchContext>().cloned())
             .expect("the reduced search context")

@@ -12,10 +12,10 @@ use std::ops::Deref;
 use std::sync::Arc;
 use std::time::Duration;
 
-use smartloop::supervisor::pool::{
+use lantern::supervisor::pool::{
     ChildStartError, CommandFor, PoolOptions, ProjectAgentPool, ProjectDirFor, BACKOFF_MAX, BACKOFF_START,
 };
-use smartloop::supervisor::registry::{process_alive, AgentRegistry};
+use lantern::supervisor::registry::{process_alive, AgentRegistry};
 
 use crate::shared::{supervisor_http_status, supervisor_stub_agent};
 
@@ -118,7 +118,7 @@ pub fn kill9(pid: i64) {
         libc::kill(pid as libc::pid_t, libc::SIGKILL);
     }
     #[cfg(not(unix))]
-    smartloop::supervisor::pool::terminate_pid(pid, 0.0);
+    lantern::supervisor::pool::terminate_pid(pid, 0.0);
 }
 
 pub fn wait_dead(pid: i64) {
@@ -300,7 +300,7 @@ mod test_starting_on_demand {
 
 mod test_the_registry_tracks_them {
     use super::*;
-    use smartloop::supervisor::registry::read_project_agent;
+    use lantern::supervisor::registry::read_project_agent;
 
     #[test]
     fn test_a_started_agent_is_recorded() {
@@ -432,7 +432,7 @@ mod test_stopping {
 /// removed underneath it.
 mod test_releasing_a_deleted_project {
     use super::*;
-    use smartloop::supervisor::service::{release_project, Supervisor};
+    use lantern::supervisor::service::{release_project, Supervisor};
 
     fn supervisor(ws: &Workspace, pool: &PoolGuard) -> Supervisor {
         let made = Supervisor::new(Some(ws.home.clone()), None, None);
@@ -687,7 +687,7 @@ mod test_restart_backoff {
 /// on, or found again through the registry.
 mod test_nothing_is_left_behind {
     use super::*;
-    use smartloop::supervisor::parent_watch::{process_started_at, PARENT_PID_ENV, PARENT_STARTED_AT_ENV};
+    use lantern::supervisor::parent_watch::{process_started_at, PARENT_PID_ENV, PARENT_STARTED_AT_ENV};
 
     #[test]
     fn test_the_child_is_told_who_its_parent_is() {

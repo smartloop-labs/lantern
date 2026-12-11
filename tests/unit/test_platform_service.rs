@@ -10,9 +10,9 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 use serial_test::serial;
-use smartloop::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult};
-use smartloop::platform::service::{PlatformService, RELEASES_TTL, USER_TTL};
-use smartloop::platform::workspace_db::WorkspaceDB;
+use lantern::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult};
+use lantern::platform::service::{PlatformService, RELEASES_TTL, USER_TTL};
+use lantern::platform::workspace_db::WorkspaceDB;
 
 use crate::shared::platform_support::{advance_clock, obj};
 
@@ -297,7 +297,7 @@ mod test_list_models {
     #[test]
     #[serial]
     fn test_listed_models_hydrate_the_spec_registry() {
-        use smartloop::model::spec::MODEL_SPECS;
+        use lantern::model::spec::MODEL_SPECS;
 
         let row = obj(json!({
             "name": "spec-hydration-probe", "model_id": "org/spec-hydration-probe",

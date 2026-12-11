@@ -8,10 +8,10 @@ use parking_lot::RwLock;
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::api::services::ModelService;
-use smartloop::model::model_manager::Model;
-use smartloop::platform::PlatformError;
-use smartloop::workspace::workspace::{SharedWorkspace, Workspace, WorkspaceModel};
+use lantern::api::services::ModelService;
+use lantern::model::model_manager::Model;
+use lantern::platform::PlatformError;
+use lantern::workspace::workspace::{SharedWorkspace, Workspace, WorkspaceModel};
 
 use crate::common::api_core::{ModelServiceOverride, TestClient};
 
@@ -246,7 +246,7 @@ mod test_list_models {
         ]));
         let resp = client.get("/v1/models").await;
 
-        let expected = smartloop::config::app_settings::AppSettings::new().slp_api_base;
+        let expected = lantern::config::app_settings::AppSettings::new().slp_api_base;
         assert_eq!(resp.json()[0]["url"], json!(expected));
     }
 

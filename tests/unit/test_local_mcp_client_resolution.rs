@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 
 use serial_test::serial;
 
-use smartloop::mcp::local_client::LocalMCPClient;
+use lantern::mcp::local_client::LocalMCPClient;
 
 use crate::shared::mcp::EnvGuard;
 

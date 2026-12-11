@@ -20,12 +20,12 @@ use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent};
-use smartloop::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions, ProgressCallback};
-use smartloop::agents::planner::ModelTier;
-use smartloop::llms::BaseLLM;
-use smartloop::types::ModelCapability;
-use smartloop::workspace::workspace::{MCPServer, MCPToolDefinition};
+use lantern::agents::mcp::mcp_agent::{clear_resolution_cache, MCPAgent};
+use lantern::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions, ProgressCallback};
+use lantern::agents::planner::ModelTier;
+use lantern::llms::BaseLLM;
+use lantern::types::ModelCapability;
+use lantern::workspace::workspace::{MCPServer, MCPToolDefinition};
 
 use crate::shared::agents_mcp_agent::{same_llm, StubLLM};
 
@@ -413,7 +413,7 @@ fn promoting_router(
         router_llm.clone(),
         ModelRouterOptions {
             capability_llm_provider: Some(Arc::new(move |cap: &str| {
-                seen.lock().push((cap.to_string(), smartloop::llms::cloud_llm::local_only()));
+                seen.lock().push((cap.to_string(), lantern::llms::cloud_llm::local_only()));
                 Ok(capability_llm(cap))
             })),
             capability_available: Some(Arc::new(move |cap: &str| Ok(declared.contains(&cap)))),

@@ -11,12 +11,12 @@ use std::time::Duration;
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_tool_caller::reset_refresh_state;
-use smartloop::mcp::client::{
+use lantern::agents::mcp::mcp_tool_caller::reset_refresh_state;
+use lantern::mcp::client::{
     set_http_transport_override, shared_http_transport, HttpBody, HttpResponse, HttpTransport, HttpTransportOverride,
 };
-use smartloop::mcp::session_pool::{backdate_mcp_sessions, invalidate_mcp_sessions, reset_mcp_sessions};
-use smartloop::workspace::MCPServer;
+use lantern::mcp::session_pool::{backdate_mcp_sessions, invalidate_mcp_sessions, reset_mcp_sessions};
+use lantern::workspace::MCPServer;
 
 use crate::shared::mcp::{capture_logs, ok_json, oauth_server, tool_caller, EnvGuard, FakeHttp, ServiceEnv};
 

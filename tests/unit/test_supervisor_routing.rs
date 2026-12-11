@@ -21,8 +21,8 @@ use futures::StreamExt;
 use http_body_util::BodyExt;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
-use smartloop::supervisor::registry::AgentRecord;
-use smartloop::supervisor::routing::{
+use lantern::supervisor::registry::AgentRecord;
+use lantern::supervisor::routing::{
     forwardable_headers, project_from_body, project_to_proxy, read_body, replay_body, response_headers,
     routes_by_body, AgentPool, PoolProvider, ProjectRoutingMiddleware, RequestScope,
 };

@@ -10,7 +10,7 @@ use axum::http::{Method, Request};
 use http_body_util::BodyExt;
 use serde_json::Value;
 use serial_test::serial;
-use smartloop::speech;
+use lantern::speech;
 use tower::ServiceExt;
 
 use crate::common::core_support::get;
@@ -77,7 +77,7 @@ async fn transcribe(file: Option<&[u8]>) -> (u16, Value) {
         )
         .body(Body::from(body))
         .unwrap();
-    let response = smartloop::api::app()
+    let response = lantern::api::app()
         .oneshot(request)
         .await
         .expect("the app answers");
@@ -159,7 +159,7 @@ async fn test_status_says_speech_is_ready_when_it_is() {
 // ---------------------------------------------------------------------------
 
 use sha2::{Digest, Sha256};
-use smartloop::workspace::workspace::Workspace;
+use lantern::workspace::workspace::Workspace;
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
@@ -304,7 +304,7 @@ async fn call(method: Method, uri: &str) -> (u16, Value) {
         .uri(uri)
         .body(Body::empty())
         .unwrap();
-    let response = smartloop::api::app()
+    let response = lantern::api::app()
         .oneshot(request)
         .await
         .expect("the app answers");

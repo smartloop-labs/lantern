@@ -14,12 +14,12 @@ use std::sync::Arc;
 
 use serial_test::serial;
 
-use smartloop::api::routers::auth as auth_router;
-use smartloop::api::routers::auth::AuthPlatformService;
-use smartloop::auth::credential_store;
-use smartloop::platform::client::{JsonObject, PlatformResult};
-use smartloop::platform::PlatformError;
-use smartloop::workspace::context::pin_project;
+use lantern::api::routers::auth as auth_router;
+use lantern::api::routers::auth::AuthPlatformService;
+use lantern::auth::credential_store;
+use lantern::platform::client::{JsonObject, PlatformResult};
+use lantern::platform::PlatformError;
+use lantern::workspace::context::pin_project;
 
 use crate::shared::misc_isolation::IsolatedHome;
 

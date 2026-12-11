@@ -17,8 +17,8 @@ use std::time::Duration;
 use serde_json::{Map, Value, json};
 use serial_test::serial;
 
-use smartloop::workspace::context::pin_project;
-use smartloop::workspace::workspace::{Project, ProjectModel, Workspace, project_state_path};
+use lantern::workspace::context::pin_project;
+use lantern::workspace::workspace::{Project, ProjectModel, Workspace, project_state_path};
 
 use crate::shared::workspace_support::TempHome;
 
@@ -302,10 +302,10 @@ mod who_refreshes_the_registry {
     use std::sync::Arc;
 
     use parking_lot::RwLock;
-    use smartloop::api::services::model_service::ModelService;
-    use smartloop::config::app_settings::AppSettings;
-    use smartloop::model::model_manager::Model;
-    use smartloop::workspace::workspace::SharedWorkspace;
+    use lantern::api::services::model_service::ModelService;
+    use lantern::config::app_settings::AppSettings;
+    use lantern::model::model_manager::Model;
+    use lantern::workspace::workspace::SharedWorkspace;
 
     /// A bare service whose model pipeline is "initialized" over `workspace`
     /// (so `ensure_model` has nothing to do and `ensure_workspace` returns it).

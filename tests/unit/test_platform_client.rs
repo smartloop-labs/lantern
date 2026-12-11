@@ -9,11 +9,11 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Value};
 use serial_test::serial;
-use smartloop::auth::credential_store;
-use smartloop::platform::client::{
+use lantern::auth::credential_store;
+use lantern::platform::client::{
     Headers, JsonObject, PlatformError, CLOUD_USAGE_TIMEOUT, SEARCH_STATUS_TIMEOUT, SEARCH_TIMEOUT, SLPPlatformClient,
 };
-use smartloop::workspace::context::pin_project;
+use lantern::workspace::context::pin_project;
 
 use crate::shared::platform_support::{autouse, obj, StubServer};
 
@@ -1004,7 +1004,7 @@ mod test_telemetry_cannot_log_you_out {
         credential_store::set_refresh_token("rt");
 
         SLPPlatformClient::new(server.base_url())
-            .push_token_usage(&obj(json!({"tokens": 1})), smartloop::platform::client::PUSH_TOKEN_USAGE_TIMEOUT);
+            .push_token_usage(&obj(json!({"tokens": 1})), lantern::platform::client::PUSH_TOKEN_USAGE_TIMEOUT);
 
         assert!(!server.requests().iter().any(|r| r.path.contains("refresh")));
         assert_eq!(credential_store::get_refresh_token().as_deref(), Some("rt"));
@@ -1267,7 +1267,7 @@ mod test_create_checkout_session {
 /// error shape rather than `detail`.
 mod test_device_code {
     use super::*;
-    use smartloop::platform::client::{DevicePoll, DEVICE_GRANT_TYPE};
+    use lantern::platform::client::{DevicePoll, DEVICE_GRANT_TYPE};
 
     const CODE: &str = "/v1/auth/device/code";
     const TOKEN: &str = "/v1/auth/device/token";

@@ -12,8 +12,8 @@ use std::path::Path;
 use std::sync::Arc;
 
 use serial_test::serial;
-use smartloop::db::workspace_indexer::{WorkspaceIndexer, MANIFEST_FILENAME};
-use smartloop::workspace::workspace::PROJECT_STATE_FILE;
+use lantern::db::workspace_indexer::{WorkspaceIndexer, MANIFEST_FILENAME};
+use lantern::workspace::workspace::PROJECT_STATE_FILE;
 
 use crate::shared::db::RecordingStore;
 

@@ -11,14 +11,14 @@
 
 use std::sync::Arc;
 
-use smartloop::agents::mcp::explorer::Explorer;
-use smartloop::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions};
-use smartloop::agents::orchestration::skill_processor::SkillProcessor;
-use smartloop::agents::planner::ModelTier;
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::types::ModelCapability;
-use smartloop::workspace::{Project, Workspace, WorkspaceModel};
+use lantern::agents::mcp::explorer::Explorer;
+use lantern::agents::orchestration::model_router::{ModelRouter, ModelRouterOptions};
+use lantern::agents::orchestration::skill_processor::SkillProcessor;
+use lantern::agents::planner::ModelTier;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::types::ModelCapability;
+use lantern::workspace::{Project, Workspace, WorkspaceModel};
 
 use crate::shared::model_service_a::{FakeLLM, ProgressRecorder, attach_workspace, bare_service, same};
 

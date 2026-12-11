@@ -13,9 +13,9 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::workspace::Workspace;
-use smartloop::workspace::context::{delegate_projects, owned_project_id, pin_project};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::workspace::Workspace;
+use lantern::workspace::context::{delegate_projects, owned_project_id, pin_project};
 
 use serial_test::serial;
 

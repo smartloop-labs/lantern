@@ -3,8 +3,8 @@
 use std::sync::Arc;
 
 use serde_json::{json, Value};
-use smartloop::model::downloader::artifact_downloader::DownloadError;
-use smartloop::model::downloader::artifact_source::{
+use lantern::model::downloader::artifact_downloader::DownloadError;
+use lantern::model::downloader::artifact_source::{
     ArtifactMap, ArtifactPlatformClient, ArtifactSource, SLPBootstrapSource, SLPModelSource,
 };
 

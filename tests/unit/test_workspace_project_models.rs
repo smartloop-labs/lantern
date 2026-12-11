@@ -6,8 +6,8 @@ use std::collections::{BTreeSet, HashMap};
 
 use serial_test::serial;
 
-use smartloop::config::app_settings::AppSettings;
-use smartloop::workspace::workspace::{Project, ProjectModel, Workspace, WorkspaceModel};
+use lantern::config::app_settings::AppSettings;
+use lantern::workspace::workspace::{Project, ProjectModel, Workspace, WorkspaceModel};
 
 use crate::shared::workspace_support::ProcessScopeReset;
 

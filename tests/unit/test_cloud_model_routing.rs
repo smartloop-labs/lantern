@@ -9,11 +9,11 @@ use serial_test::serial;
 use wiremock::matchers::method;
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::llms::cloud_llm::CloudLLM;
-use smartloop::model::spec::MODEL_SPECS;
-use smartloop::workspace::{Workspace, WorkspaceModel};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::llms::cloud_llm::CloudLLM;
+use lantern::model::spec::MODEL_SPECS;
+use lantern::workspace::{Workspace, WorkspaceModel};
 
 use crate::shared::model_service_a::{FakeLLM, attach_workspace, bare_service, same};
 use crate::shared::workspace_support::EnvGuard;
@@ -100,7 +100,7 @@ fn test_the_response_uses_the_pinned_remote_model() {
 async fn test_a_cloud_failure_does_not_fall_back_to_the_local_model() {
     let server = MockServer::start().await;
     // A session cached by an earlier test could answer for this one.
-    smartloop::llms::cloud_session::clear();
+    lantern::llms::cloud_session::clear();
     Mock::given(method("POST"))
         .respond_with(ResponseTemplate::new(401).set_body_json(json!({"detail": "Unauthorized"})))
         .mount(&server)
@@ -139,7 +139,7 @@ async fn test_a_cloud_failure_does_not_fall_back_to_the_local_model() {
 async fn test_a_non_streamed_cloud_failure_is_an_error_not_answer_text() {
     let server = MockServer::start().await;
     // A session cached by an earlier test could answer for this one.
-    smartloop::llms::cloud_session::clear();
+    lantern::llms::cloud_session::clear();
     Mock::given(method("POST"))
         .respond_with(ResponseTemplate::new(429))
         .mount(&server)
@@ -209,7 +209,7 @@ fn test_a_mixed_selection_answers_remotely_only_on_the_remote_model() {
 /// ignored and the resident model answers; outside it the pin still holds.
 #[test]
 fn test_a_remote_pin_is_ignored_while_orchestrating() {
-    use smartloop::llms::cloud_llm::local_only_scope;
+    use lantern::llms::cloud_llm::local_only_scope;
 
     let svc = svc_with_remote_pin();
     {
@@ -288,7 +288,7 @@ fn test_a_local_model_that_does_not_fit_runs_in_the_cloud() {
 #[serial]
 fn test_no_cloud_fallback_while_orchestrating() {
     let _fallback = EnvGuard::set("SLP_CLOUD_FALLBACK", "true");
-    use smartloop::llms::cloud_llm::local_only_scope;
+    use lantern::llms::cloud_llm::local_only_scope;
 
     let tmp = tempfile::tempdir().unwrap();
     let (ws, model) = dual_local("dual-orchestrating", tmp.path());

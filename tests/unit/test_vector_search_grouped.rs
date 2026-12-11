@@ -14,9 +14,9 @@ use std::sync::Arc;
 
 use serde_json::{Map, Value, json};
 
-use smartloop::api::services::model_service::ModelService;
-use smartloop::db::store::{ChunkResult, VectorStore};
-use smartloop::workspace::types::Document;
+use lantern::api::services::model_service::ModelService;
+use lantern::db::store::{ChunkResult, VectorStore};
+use lantern::workspace::types::Document;
 
 use crate::shared::model_service_b::{FakeStore, project, service_with_workspace};
 

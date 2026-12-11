@@ -9,10 +9,10 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 use serial_test::serial;
 
-use smartloop::api::services::project_io::{self, export_project, import_project, ProjectIoError};
-use smartloop::config::app_settings::AppSettings;
-use smartloop::workspace::workspace::{self as ws_mod, MCPAuthType, MCPServerType};
-use smartloop::workspace::{
+use lantern::api::services::project_io::{self, export_project, import_project, ProjectIoError};
+use lantern::config::app_settings::AppSettings;
+use lantern::workspace::workspace::{self as ws_mod, MCPAuthType, MCPServerType};
+use lantern::workspace::{
     Document, DocumentStatus, MCPOAuthCredentials, MCPServer, MCPServerConfig, Project,
     RemoteMCPServerConfig, Skill, Workspace,
 };

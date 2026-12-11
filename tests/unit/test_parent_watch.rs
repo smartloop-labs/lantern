@@ -13,11 +13,11 @@
 use std::sync::Arc;
 
 use serial_test::serial;
-use smartloop::supervisor::parent_watch::{
+use lantern::supervisor::parent_watch::{
     parent_environment, parent_is_alive, process_started_at, start_parent_watch, OrphanCallback, ParentWatch,
     PARENT_PID_ENV, PARENT_STARTED_AT_ENV,
 };
-use smartloop::supervisor::registry::AgentRegistry;
+use lantern::supervisor::registry::AgentRegistry;
 
 use crate::shared::{supervisor_reap, supervisor_sacrificial, SupervisorFlag};
 

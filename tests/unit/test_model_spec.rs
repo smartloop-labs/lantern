@@ -1,9 +1,9 @@
 //! Model specs: the built-in seeds, and catalog rows laid over them.
 
 use serde_json::{json, Value};
-use smartloop::model::spec::{seed_specs, CatalogModel, ModelRegistry, ModelSpec};
-use smartloop::platform::client::JsonObject;
-use smartloop::types::{Attention, ModelCapability, ModelKind, ModelType};
+use lantern::model::spec::{seed_specs, CatalogModel, ModelRegistry, ModelSpec};
+use lantern::platform::client::JsonObject;
+use lantern::types::{Attention, ModelCapability, ModelKind, ModelType};
 
 use ModelCapability::{Reasoning, Text, Thinking, Tools, Vision};
 

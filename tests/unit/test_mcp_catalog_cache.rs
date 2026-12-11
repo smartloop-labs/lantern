@@ -13,9 +13,9 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::json;
 use serial_test::serial;
-use smartloop::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult};
-use smartloop::platform::service::PlatformService;
-use smartloop::platform::workspace_db::WorkspaceDB;
+use lantern::platform::client::{JsonObject, PlatformApi, PlatformError, PlatformResult};
+use lantern::platform::service::PlatformService;
+use lantern::platform::workspace_db::WorkspaceDB;
 
 use crate::shared::platform_support::obj;
 
@@ -161,8 +161,8 @@ mod test_serve_stale_when_platform_is_down {
 /// by the catalog.
 mod test_resolve_catalog_entry {
     use super::*;
-    use smartloop::api::routers::mcp_catalog as module;
-    use smartloop::platform::set_platform_service_override;
+    use lantern::api::routers::mcp_catalog as module;
+    use lantern::platform::set_platform_service_override;
 
     /// Removes the `get_platform_service` override when dropped.
     struct PatchedService;

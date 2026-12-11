@@ -17,9 +17,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use serde_json::json;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::llms::base_llm::BaseLLM;
-use smartloop::workspace::workspace::{MCPServer, MCPToolDefinition};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::llms::base_llm::BaseLLM;
+use lantern::workspace::workspace::{MCPServer, MCPToolDefinition};
 
 use crate::shared::model_service_b::FakeLLM;
 

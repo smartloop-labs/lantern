@@ -9,11 +9,11 @@
 mod test_list_mcp_catalog {
     use serde_json::{json, Value};
     use serial_test::serial;
-    use smartloop::platform::PlatformError;
+    use lantern::platform::PlatformError;
 
     use crate::common::core_support::{get, obj, platform_service};
 
-    fn entries(value: Value) -> Vec<smartloop::platform::client::JsonObject> {
+    fn entries(value: Value) -> Vec<lantern::platform::client::JsonObject> {
         value.as_array().expect("a JSON array").iter().cloned().map(obj).collect()
     }
 

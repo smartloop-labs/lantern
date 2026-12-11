@@ -10,8 +10,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use serial_test::serial;
 
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::workspace::{Workspace, WorkspaceModel};
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::workspace::{Workspace, WorkspaceModel};
 
 use crate::shared::model_service_a::{attach_workspace, bare_service, capture_logs};
 

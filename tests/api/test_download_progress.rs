@@ -4,11 +4,11 @@ use std::sync::Arc;
 
 use futures::StreamExt;
 use serial_test::serial;
-use smartloop::api::routers::init::{self as init_router, InitDownloader};
-use smartloop::api::services::ModelService;
-use smartloop::model::downloader::artifact_source::ArtifactMap;
-use smartloop::model::downloader::cancellation::{self, CancelToken};
-use smartloop::model::downloader::slp_downloader::{DownloadProgress, ProgressCallback};
+use lantern::api::routers::init::{self as init_router, InitDownloader};
+use lantern::api::services::ModelService;
+use lantern::model::downloader::artifact_source::ArtifactMap;
+use lantern::model::downloader::cancellation::{self, CancelToken};
+use lantern::model::downloader::slp_downloader::{DownloadProgress, ProgressCallback};
 
 /// Reports a little progress, then a long verification, then completion.
 struct VerifyingDownloader;

@@ -10,8 +10,8 @@
 //! today?" — instead of answering, while the retrieved sources still rendered
 //! as references.
 
-use smartloop::api::model::chat::{ChatMessage, Role};
-use smartloop::api::routers::chat::format_messages_to_prompt;
+use lantern::api::model::chat::{ChatMessage, Role};
+use lantern::api::routers::chat::format_messages_to_prompt;
 
 const QUESTION: &str = "who is john hobaika at rhino.ai";
 const CONTEXT: &str = concat!(

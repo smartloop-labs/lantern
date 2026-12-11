@@ -9,18 +9,18 @@ use std::sync::Arc;
 
 use parking_lot::{Mutex, RwLock};
 
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::dependency_analyzer::MCPDependencyAnalyzer;
-use smartloop::agents::mcp::explorer::Explorer;
-use smartloop::agents::mcp::mcp_agent::MCPAgent;
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::agents::orchestration::context::OrchestratorContext;
-use smartloop::agents::orchestration::response_builder::ResponseBuilder;
-use smartloop::agents::orchestration::step_executor::StepExecutor;
-use smartloop::agents::planner::{PlanStep, StepType};
-use smartloop::llms::BaseLLM;
-use smartloop::utils::mcp_result_formatter::ResultFormatter;
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::dependency_analyzer::MCPDependencyAnalyzer;
+use lantern::agents::mcp::explorer::Explorer;
+use lantern::agents::mcp::mcp_agent::MCPAgent;
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::agents::orchestration::context::OrchestratorContext;
+use lantern::agents::orchestration::response_builder::ResponseBuilder;
+use lantern::agents::orchestration::step_executor::StepExecutor;
+use lantern::agents::planner::{PlanStep, StepType};
+use lantern::llms::BaseLLM;
+use lantern::utils::mcp_result_formatter::ResultFormatter;
 
 use crate::shared::orch_exec::StubLLM;
 

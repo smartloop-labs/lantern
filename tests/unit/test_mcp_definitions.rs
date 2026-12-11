@@ -17,11 +17,11 @@ use std::path::{Path, PathBuf};
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::mcp::definition_loader::{
+use lantern::mcp::definition_loader::{
     definitions, definitions_shared, load_definitions, parse_definitions, reload_definitions,
     reload_definitions_shared, user_definition_paths,
 };
-use smartloop::mcp::definitions::{retired_fields, MCPDefinition};
+use lantern::mcp::definitions::{retired_fields, MCPDefinition};
 
 use crate::shared::mcp::{capture_logs, EnvGuard};
 
@@ -384,9 +384,9 @@ fn test_the_registry_is_cached_and_reloadable() {
 mod finding_the_file_for_a_server {
     use std::sync::Arc;
 
-    use smartloop::mcp::definition_loader::{set_definitions_override, DefinitionRegistry};
-    use smartloop::mcp::definitions::definition_for;
-    use smartloop::workspace::MCPServer;
+    use lantern::mcp::definition_loader::{set_definitions_override, DefinitionRegistry};
+    use lantern::mcp::definitions::definition_for;
+    use lantern::workspace::MCPServer;
 
     use super::*;
 
@@ -450,7 +450,7 @@ mod finding_the_file_for_a_server {
 /// swap `uvx` for `uv tool run` — so the command in the config was not the
 /// command that ran, invisibly, and only ever correctly for uv.
 mod nothing_rewrites_the_command {
-    use smartloop::workspace::workspace::MCPServerConfig;
+    use lantern::workspace::workspace::MCPServerConfig;
 
     use super::*;
     use crate::shared::mcp::ServiceEnv;
@@ -524,7 +524,7 @@ mod nothing_rewrites_the_command {
 mod the_command_is_resolved_to_its_path {
     use std::collections::HashMap;
 
-    use smartloop::mcp::local_client::LocalMCPClient;
+    use lantern::mcp::local_client::LocalMCPClient;
 
     use super::*;
 

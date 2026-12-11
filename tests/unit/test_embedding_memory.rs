@@ -12,8 +12,8 @@ use std::sync::Arc;
 use ndarray::{Array2, Axis};
 use parking_lot::Mutex;
 use serial_test::serial;
-use smartloop::db::embeddings::{self, EmbeddingModel};
-use smartloop::db::llama_embeddings::{EmbedBackend, LlamaEmbedder, MAX_ENCODE_BATCH};
+use lantern::db::embeddings::{self, EmbeddingModel};
+use lantern::db::llama_embeddings::{EmbedBackend, LlamaEmbedder, MAX_ENCODE_BATCH};
 
 /// Records the size of each embed() call.
 #[derive(Clone, Default)]
@@ -187,8 +187,8 @@ mod test_unload {
 /// No sequence may exceed n_ubatch — llama.cpp ggml_abort()s rather than
 /// degrading, which takes the process with it.
 mod test_input_clamp {
-    use smartloop::db::llama_embeddings::{EMBED_N_CTX, MAX_INPUT_CHARS};
-    use smartloop::db::workspace_indexer::CHUNK_SIZE;
+    use lantern::db::llama_embeddings::{EMBED_N_CTX, MAX_INPUT_CHARS};
+    use lantern::db::workspace_indexer::CHUNK_SIZE;
 
     use super::*;
 
@@ -224,7 +224,7 @@ mod test_input_clamp {
 }
 
 mod test_unload_after_response {
-    use smartloop::api::services::model_service::ModelService;
+    use lantern::api::services::model_service::ModelService;
 
     use super::*;
 

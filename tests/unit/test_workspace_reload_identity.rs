@@ -19,7 +19,7 @@ use std::path::Path;
 use serde_json::{Map, Value};
 use serial_test::serial;
 
-use smartloop::workspace::workspace::{
+use lantern::workspace::workspace::{
     Document, MCPServer, MCPServerStatus, MCPServerType, Project, RemoteMCPServerConfig, Workspace,
     project_state_path, set_settings_home_dir,
 };

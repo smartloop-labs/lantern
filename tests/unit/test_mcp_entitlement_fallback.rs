@@ -22,18 +22,18 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 use serial_test::serial;
-use smartloop::agents::fetch_agent::FetchAgent;
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::explorer::{Explorer, ProgressCallback, ToolResolver, WebSearcher};
-use smartloop::agents::mcp::mcp_agent::{
+use lantern::agents::fetch_agent::FetchAgent;
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::explorer::{Explorer, ProgressCallback, ToolResolver, WebSearcher};
+use lantern::agents::mcp::mcp_agent::{
     self as mcp_agent, forget_unavailable_tools, is_entitlement_notice, mark_tool_unavailable,
     unavailable_tools, MCPAgent, ResolvedCall,
 };
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::llms::BaseLLM;
-use smartloop::mcp::MCPToolCallResult;
-use smartloop::workspace::workspace::{
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::llms::BaseLLM;
+use lantern::mcp::MCPToolCallResult;
+use lantern::workspace::workspace::{
     MCPServer, MCPServerType, MCPToolDefinition, RemoteMCPServerConfig,
 };
 

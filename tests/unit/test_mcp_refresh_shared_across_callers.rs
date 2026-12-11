@@ -23,10 +23,10 @@ use parking_lot::Mutex;
 use serde_json::json;
 use serial_test::serial;
 
-use smartloop::agents::mcp::mcp_tool_caller::{reset_refresh_state, MCPToolCaller, ServerChange};
-use smartloop::mcp::client::{HttpBody, HttpResponse, HttpTransportOverride};
-use smartloop::workspace::workspace::MCPServerStatus;
-use smartloop::workspace::MCPServer;
+use lantern::agents::mcp::mcp_tool_caller::{reset_refresh_state, MCPToolCaller, ServerChange};
+use lantern::mcp::client::{HttpBody, HttpResponse, HttpTransportOverride};
+use lantern::workspace::workspace::MCPServerStatus;
+use lantern::workspace::MCPServer;
 
 use crate::shared::mcp::{ok_json, oauth_server, tool_caller, FakeHttp};
 

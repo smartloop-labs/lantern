@@ -21,9 +21,9 @@ use parking_lot::{Mutex, RwLock};
 use serde_json::{json, Value};
 use serial_test::serial;
 
-use smartloop::api::main::{bootstrap_orchestrator_model_with, BootstrapError, OrchestratorDownloader};
-use smartloop::workspace::context::pin_project;
-use smartloop::workspace::workspace::{SharedWorkspace, Workspace};
+use lantern::api::main::{bootstrap_orchestrator_model_with, BootstrapError, OrchestratorDownloader};
+use lantern::workspace::context::pin_project;
+use lantern::workspace::workspace::{SharedWorkspace, Workspace};
 
 use crate::shared::api_core::ProjectPinReset;
 

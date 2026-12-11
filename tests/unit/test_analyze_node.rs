@@ -7,12 +7,12 @@ use std::sync::Arc;
 
 use serde_json::json;
 
-use smartloop::agents::mcp::explorer::SearchContext;
-use smartloop::agents::mcp::server_selector::EXPLORE_TOOL;
-use smartloop::agents::nodes::NodeResult;
-use smartloop::agents::orchestration::OrchestratorContext;
-use smartloop::agents::orchestrator::{SLPOrchestrator, SharedCell, SharedOrchestratorContext, SharedSearchContext};
-use smartloop::agents::planner::{PlanStep, StepType};
+use lantern::agents::mcp::explorer::SearchContext;
+use lantern::agents::mcp::server_selector::EXPLORE_TOOL;
+use lantern::agents::nodes::NodeResult;
+use lantern::agents::orchestration::OrchestratorContext;
+use lantern::agents::orchestrator::{SLPOrchestrator, SharedCell, SharedOrchestratorContext, SharedSearchContext};
+use lantern::agents::planner::{PlanStep, StepType};
 
 use crate::shared::agents_core::{orchestrator_over, FakeLlm};
 

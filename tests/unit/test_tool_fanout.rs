@@ -12,15 +12,15 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
 
-use smartloop::agents::mcp::explorer::SearchContext;
-use smartloop::agents::nodes::LLMDecisionNode;
-use smartloop::agents::orchestration::tool_fanout::ToolFanout;
-use smartloop::agents::orchestration::OrchestratorContext;
-use smartloop::agents::orchestrator::{
+use lantern::agents::mcp::explorer::SearchContext;
+use lantern::agents::nodes::LLMDecisionNode;
+use lantern::agents::orchestration::tool_fanout::ToolFanout;
+use lantern::agents::orchestration::OrchestratorContext;
+use lantern::agents::orchestrator::{
     ExecuteOptions, SLPOrchestrator, SharedCell, SharedOrchestratorContext, SharedSearchContext,
 };
-use smartloop::agents::planner::{PlanStep, StepType};
-use smartloop::workspace::workspace::MCPServer;
+use lantern::agents::planner::{PlanStep, StepType};
+use lantern::workspace::workspace::MCPServer;
 
 use crate::shared::agents_core::{class_name, failed_result, llm_8k, orchestrator_over, remote_server, text_result, tool, FakeLlm};
 
@@ -251,7 +251,7 @@ mod fanout_handler {
         servers: &[MCPServer],
         step: &PlanStep,
         vector_context: &str,
-    ) -> smartloop::agents::nodes::NodeResult {
+    ) -> lantern::agents::nodes::NodeResult {
         let ctx: SharedOrchestratorContext = SharedCell::wrap(ctx_value(orch, servers));
         let search_ctx: SharedSearchContext =
             SharedCell::wrap(SearchContext { vector_context: vector_context.to_string(), ..Default::default() });
@@ -267,7 +267,7 @@ mod fanout_handler {
         }
     }
 
-    fn content(result: &smartloop::agents::nodes::NodeResult) -> String {
+    fn content(result: &lantern::agents::nodes::NodeResult) -> String {
         result.data["content"].as_str().unwrap_or("").to_string()
     }
 

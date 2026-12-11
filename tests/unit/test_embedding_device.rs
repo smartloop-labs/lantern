@@ -13,7 +13,7 @@
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use smartloop::db::llama_embeddings::{
+use lantern::db::llama_embeddings::{
     self, BUNDLE_SUBDIR, EmbedBackend, LlamaEmbedder, LlamaLoadParams, POOLING_TYPE_UNSPECIFIED,
 };
 
@@ -179,7 +179,7 @@ mod test_get_model_wiring {
     /// test observed through its stub.
     #[test]
     fn test_get_model_uses_llama_backend() {
-        let settings = smartloop::config::AppSettings::defaults();
+        let settings = lantern::config::AppSettings::defaults();
         assert_eq!(settings.embedding_gguf_repo, "gpustack/bge-m3-GGUF");
         assert_eq!(settings.embedding_gguf_file, "bge-m3-Q4_K_M.gguf");
         // The GGUF comes from our bucket, not the token-gated Hub.
@@ -202,7 +202,7 @@ mod test_active_identity {
             unsafe { std::env::remove_var(k) };
         }
 
-        let ident = smartloop::db::embeddings::active_embedding_identity();
+        let ident = lantern::db::embeddings::active_embedding_identity();
 
         for (k, v) in saved {
             // SAFETY: `#[serial]`.

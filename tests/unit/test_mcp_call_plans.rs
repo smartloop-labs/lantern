@@ -15,11 +15,11 @@
 
 use serde_json::{json, Map, Value};
 
-use smartloop::mcp::call_plans::{
+use lantern::mcp::call_plans::{
     coerce_argument, filter_arguments, follow_up_calls, plan_for, plans, record_ids, resolve_argument,
     resolve_tool, CallPlan, DEFAULT_MAX_RECORDS,
 };
-use smartloop::workspace::{MCPServer, MCPToolDefinition};
+use lantern::workspace::{MCPServer, MCPToolDefinition};
 
 fn obj(value: Value) -> Map<String, Value> {
     value.as_object().cloned().expect("an object")

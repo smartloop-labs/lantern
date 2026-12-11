@@ -17,15 +17,15 @@ use parking_lot::Mutex;
 use serde_json::{Map, Value, json};
 use serial_test::serial;
 
-use smartloop::agents::mcp::argument_extractor::MCPArgumentExtractor;
-use smartloop::agents::mcp::mcp_tool_caller::MCPToolCaller;
-use smartloop::agents::mcp::result_mapper::MCPResultMapper;
-use smartloop::api::config::api_settings;
-use smartloop::api::services::model_service::{ModelService, ModelServiceHooks};
-use smartloop::mcp::account::{extract_account, probe_account, resolve_account_tool};
-use smartloop::mcp::client::MCPToolCallResult;
-use smartloop::mcp::read_only_calls::ReadOnlyToolCaller;
-use smartloop::workspace::{MCPOAuthCredentials, MCPServer, MCPServerStatus, MCPToolDefinition, Project, Workspace};
+use lantern::agents::mcp::argument_extractor::MCPArgumentExtractor;
+use lantern::agents::mcp::mcp_tool_caller::MCPToolCaller;
+use lantern::agents::mcp::result_mapper::MCPResultMapper;
+use lantern::api::config::api_settings;
+use lantern::api::services::model_service::{ModelService, ModelServiceHooks};
+use lantern::mcp::account::{extract_account, probe_account, resolve_account_tool};
+use lantern::mcp::client::MCPToolCallResult;
+use lantern::mcp::read_only_calls::ReadOnlyToolCaller;
+use lantern::workspace::{MCPOAuthCredentials, MCPServer, MCPServerStatus, MCPToolDefinition, Project, Workspace};
 
 use crate::shared::model_service_a::{FakeLLM, ScratchConfig, attach_workspace, bare_service};
 

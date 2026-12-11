@@ -12,7 +12,7 @@
 
 use serde_json::Value;
 
-use smartloop::constants::display_model_name;
+use lantern::constants::display_model_name;
 
 // --------------------------------------------------------------------------
 // The mapping itself
@@ -338,9 +338,9 @@ fn test_token_usage_still_reports_the_internal_id() {
 #[serial_test::serial]
 async fn test_init_load_stream_shows_public_name() {
     use futures::StreamExt;
-    use smartloop::api::config::API_SETTINGS;
-    use smartloop::api::routers::init;
-    use smartloop::api::services::ModelService;
+    use lantern::api::config::API_SETTINGS;
+    use lantern::api::routers::init;
+    use lantern::api::services::ModelService;
 
     struct Env {
         _home: crate::shared::misc_isolation::IsolatedHome,
